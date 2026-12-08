@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Galena Tour</name>
+    
+    <!-- Host Hotel Style (High-Contrast Crimson & Gold Star Badge) -->
+    <Style id="style-host-hotel">
+      <IconStyle>
+        <scale>1.25</scale>
+        <Icon>
+          <href>data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACs0lEQVR4nO1bO1bDMBAc86hzhFQ0LlNxDHqnzhk4A2egJj3HoEqZJhVHyAVCkecg9CRrpZ2VDWiqfGxpZ3ZX2sgboKGhoeEfo6s94eWIS+qarq9nl/lEEsIpWApiNjCDuA8LIegDpoi/PD4lx3j+eJ/8nikEbaAYcQnhFGKCMISgCBAizyDuIySEVgS1AD55C+I+fCE0ItxpDJmDfGgezYJbLMBc5GPzlYpQFDruZFrip/MBD6uNagw3JXLTITsCLPZ3JnLtyxKAHfan8wGvx0+czgfVOJp0KF4Daud8CqX2iAVg5j3w7X0AlCgAftoljQLVNvgXIBLA0vts5EbBYiKAlQa5SArwm7w/IicKFhMBwDxRcG81cIyIxPuhe7XVYgxqATREc+7b9eHrtcJM1s3S/K+R1z52/TpJXvIbgZICD6vNzUPWQuz69W1OBmhrwGjQrrcTQeL1XNB3gWs0rNnDmpAHjHYBZkqwQ96H2TbISAkrr7swL4RKU6IGeWBhleAcMBegtEaoVRZPCtD12I6vU4+rlgavCNrGrmspkPh+b23A1AJJTIMoD7NtEJjOf3d/r1VGh5AUoOuxvRzxBlzzSnsoEips3JoB0AshzX/AOAJcSCo6thASSB8jDWMUALKjsTH8NaWsm//S+wPen1zHTCNAW82N91rWAzkPErOjoDZyvQ8o6oClFUal9uQIsPdX1KWIEOgYEXkfKIiA1LYyN3LtK2mQGADAXQ+AedaEiOeBjAq2ZA3Ye5MFjbEGgzxQvgjOKgKLPKBvkwumA1C1T7CYPMBplIyKAJh3iqrIA7xW2WF8ERNiBKlX2E091U92ZrP04L5JCVGCwBanPq+waJenC2FB/DY2a6AAhtCHEkEmihn6CVWNv6YEhciE2dFc9f8MQSaI+VlkQ0NDQ0MD8AWQrkQzXAp2AAAAAABJRU5ErkJggg==</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <color>ff241ca6</color>
+        <scale>1.1</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[
+          <div style="font-family: Arial, sans-serif; min-width: 200px;">
+            <h3 style="margin: 0 0 6px 0; color: #a61c24;">★ $[name]</h3>
+            <p style="margin: 0 0 4px 0;"><b>Address:</b> $[address]</p>
+            <p style="margin: 0;"><b>Info:</b> $[description]</p>
+          </div>
+        ]]></text>
+      </BalloonStyle>
+    </Style>
+
+    <!-- Standard Hotel Style (Deep Royal Blue) -->
+    <Style id="style-hotel">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1.05</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/lodging.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1.0</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[
+          <div style="font-family: Arial, sans-serif; min-width: 200px;">
+            <h3 style="margin: 0 0 6px 0; color: #0288D1;">$[name]</h3>
+            <p style="margin: 0 0 4px 0;"><b>Address:</b> $[address]</p>
+            <p style="margin: 0;"><b>Info:</b> $[description]</p>
+          </div>
+        ]]></text>
+      </BalloonStyle>
+    </Style>
+
+    <!-- Town Hall Style -->
+    <Style id="style-townhall">
+      <IconStyle>
+        <color>ff2e7d32</color>
+        <scale>1.05</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/ranger_station.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1.0</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[
+          <div style="font-family: Arial, sans-serif; min-width: 200px;">
+            <h3 style="margin: 0 0 6px 0; color: #2e7d32;">$[name]</h3>
+            <p style="margin: 0 0 4px 0;"><b>Address:</b> $[address]</p>
+            <p style="margin: 0;"><b>Info:</b> $[description]</p>
+          </div>
+        ]]></text>
+      </BalloonStyle>
+    </Style>
+
+    <!-- Parking Style -->
+    <Style id="style-parking">
+      <IconStyle>
+        <color>ff00838f</color>
+        <scale>1.05</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/parking_lot.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1.0</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[
+          <div style="font-family: Arial, sans-serif; min-width: 200px;">
+            <h3 style="margin: 0 0 6px 0; color: #00838f;">$[name]</h3>
+            <p style="margin: 0 0 4px 0;"><b>Address:</b> $[address]</p>
+            <p style="margin: 0;"><b>Info:</b> $[description]</p>
+          </div>
+        ]]></text>
+      </BalloonStyle>
+    </Style>
+
+    <!-- Camping Style -->
+    <Style id="style-camping">
+      <IconStyle>
+        <color>ff388e3c</color>
+        <scale>1.05</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/shapes/campground.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1.0</scale>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[
+          <div style="font-family: Arial, sans-serif; min-width: 200px;">
+            <h3 style="margin: 0 0 6px 0; color: #388e3c;">$[name]</h3>
+            <p style="margin: 0 0 4px 0;"><b>Address:</b> $[address]</p>
+            <p style="margin: 0;"><b>Info:</b> $[description]</p>
+          </div>
+        ]]></text>
+      </BalloonStyle>
+    </Style>
+
+    <Placemark>
+      <name>DeSoto House Hotel</name>
+      <address>230 S Main St, Galena, IL 61036</address>
+      <description><![CDATA[<b>Address:</b> 230 S Main St, Galena, IL 61036<br><b>Description:</b> Host Hotel]]></description>
+      <styleUrl>#style-host-hotel</styleUrl>
+      <Point>
+        <coordinates>-90.4296417,42.41466,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>East Galena Town Hall</name>
+      <address>725 Park Ave, Galena, IL 61036</address>
+      <description><![CDATA[<b>Address:</b> 725 Park Ave, Galena, IL 61036<br><b>Description:</b> Registration, Limited Trailer Parking]]></description>
+      <styleUrl>#style-townhall</styleUrl>
+      <Point>
+        <coordinates>-90.4281869,42.4123805,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Galena Municipal Swimming Pool</name>
+      <address>1811 Field St, Galena, IL 61036</address>
+      <description><![CDATA[<b>Address:</b> 1811 Field St, Galena, IL 61036<br><b>Description:</b> Trailer Parking]]></description>
+      <styleUrl>#style-parking</styleUrl>
+      <Point>
+        <coordinates>-90.414229,42.4169951,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name><![CDATA[Palace Campground & RV Resort]]></name>
+      <address>11357 US Hwy 20 W, Galena, IL 61036</address>
+      <description><![CDATA[<b>Address:</b> 11357 US Hwy 20 W, Galena, IL 61036<br><b>Description:</b> Camping &amp; RV Resort]]></description>
+      <styleUrl>#style-camping</styleUrl>
+      <Point>
+        <coordinates>-90.4494661,42.4349538,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name><![CDATA[Country Inn & Suites by Radisson, Galena, IL]]></name>
+      <address>11334 Oldenburg Ln, Galena, IL 61036</address>
+      <description><![CDATA[<b>Address:</b> 11334 Oldenburg Ln, Galena, IL 61036<br><b>Description:</b> Hotel]]></description>
+      <styleUrl>#style-hotel</styleUrl>
+      <Point>
+        <coordinates>-90.4495203,42.4374125,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Placemark>
+      <name><![CDATA[Wyndham Garden Galena Hotel & Day Spa]]></name>
+      <address>11383 US Hwy 20 W, Galena, IL 61036</address>
+      <description><![CDATA[<b>Address:</b> 11383 US Hwy 20 W, Galena, IL 61036<br><b>Description:</b> Hotel]]></description>
+      <styleUrl>#style-hotel</styleUrl>
+      <Point>
+        <coordinates>-90.4516035,42.4385037,0</coordinates>
+      </Point>
+    </Placemark>
+
+  </Document>
+</kml>

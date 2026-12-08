@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "fingerprint": "0e6b195409b000aa5ac566c759e865a4866bb99d25910a2e26f124f6624b4d3f",
+      "image": "/turn-maps/galena-to-potosi/step-01.svg"
+    },
+    {
+      "id": "step-02",
+      "fingerprint": "065b5b32f21d4d90cbb0ef2c01eac5290735e4a74f3a3156feb6202b8203e830",
+      "image": "/turn-maps/galena-to-potosi/step-02.svg"
+    },
+    {
+      "id": "step-03",
+      "fingerprint": "f3f0c66f8d1d649b2d269083000e944b0f8c8a668264535a1ab14265183c7175",
+      "image": "/turn-maps/galena-to-potosi/step-03.svg"
+    },
+    {
+      "id": "step-04",
+      "fingerprint": "6721d027f5896a0c67cc72c62ddc33c3cf6740ef9053863f24bc73ac63fd16aa",
+      "image": "/turn-maps/galena-to-potosi/step-04.svg"
+    },
+    {
+      "id": "step-05",
+      "fingerprint": "e9314677c61d2bf78ed4f4ac25699e7ff440ced5b3c35221e087059b3d113197",
+      "image": "/turn-maps/galena-to-potosi/step-05.svg"
+    },
+    {
+      "id": "step-06",
+      "fingerprint": "5df3c92c0a23e97133d9c0dfcfa21ad6ac6928283ca045e2f1863dd2966b5c2f",
+      "image": "/turn-maps/galena-to-potosi/step-06.svg"
+    },
+    {
+      "id": "step-07",
+      "fingerprint": "519d6e41a3121ef6a3c6888ad4b13ba5076312380606a73c61432cbe9a7383b5",
+      "image": "/turn-maps/galena-to-potosi/step-07.svg"
+    },
+    {
+      "id": "step-08",
+      "fingerprint": "68c90eb2259d63a08e5bb208f22b555e61bee24d7f9d4268260e7a1bde622a1a",
+      "image": "/turn-maps/galena-to-potosi/step-08.svg"
+    },
+    {
+      "id": "step-09",
+      "fingerprint": "523c4dcb8ed568176eb6da285e1263872ecc1a689f77326f38f54446d90aa67a",
+      "image": "/turn-maps/galena-to-potosi/step-09.svg"
+    },
+    {
+      "id": "step-10",
+      "fingerprint": "212546f67f315c4df0e259612eb2d5fdaf04d996d8ce29ab6ba414e963cb4584",
+      "image": "/turn-maps/galena-to-potosi/step-10.svg"
+    },
+    {
+      "id": "step-11",
+      "fingerprint": "1aa24c7cb42bfca13a8bb78eb16a506cfac1d66e780f01ab2d623cee7f794372",
+      "image": "/turn-maps/galena-to-potosi/step-11.svg"
+    },
+    {
+      "id": "step-12",
+      "fingerprint": "a04a17eb5f7ac0901c273f858465c1b3abd8d90b48b76fe7f631733c63f04f92",
+      "image": null
+    },
+    {
+      "id": "step-13",
+      "fingerprint": "b5ed5a89b6537fe96b4a8bfa3e67c14b228e6667a1eaef5f309b1b19636e875b",
+      "image": "/turn-maps/galena-to-potosi/step-13.svg"
+    },
+    {
+      "id": "step-14",
+      "fingerprint": "eac470eead80992a137eea44c376bc5bd7924d7f608b313b552a31b495f6cf59",
+      "image": "/turn-maps/galena-to-potosi/step-14.svg"
+    },
+    {
+      "id": "step-15",
+      "fingerprint": "bb2ba663e796b5c3e82ef59e0aaaae48d940c5a4aa14c7d665d5030f5afabf0b",
+      "image": "/turn-maps/galena-to-potosi/step-15.svg"
+    },
+    {
+      "id": "step-16",
+      "fingerprint": "b9adbe29bb1f15500407500418b2a92fd2aa4d213293089e99c071aca7499ffe",
+      "image": "/turn-maps/galena-to-potosi/step-16.svg"
+    }
+  ]
+}

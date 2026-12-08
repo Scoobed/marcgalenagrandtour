@@ -1,0 +1,77 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { extractTurns, readTurnMapManifest } from '../lib/turns';
+import { withBase } from '../lib/tours';
+interface Props {
+  tourId: string;
+  title: string;
+  markdown: string;
+  kmlFile: string;
+}
+const { tourId, title, markdown, kmlFile } = Astro.props;
+const steps = extractTurns(markdown);
+const manifest = readTurnMapManifest(
+  tourId,
+  steps,
+  readFileSync(resolve(`public${kmlFile}`), 'utf8'),
+);
+const pages = Array.from({ length: Math.ceil(steps.length / 4) }, (_, index) =>
+  steps.slice(index * 4, index * 4 + 4),
+);
+---
+
+<div class="turn-map-appendix" aria-label="Step-by-step driving map appendix">
+  {pages.map((page, pageIndex) => (
+    <section
+      class="turn-appendix-page"
+      aria-label={`Turn-map appendix ${pageIndex + 1} of ${pages.length}`}
+    >
+      <header class="turn-appendix-header">
+        <h2>{title} · Turn-by-turn maps</h2>
+        <span>
+          Appendix {pageIndex + 1} / {pages.length}
+        </span>
+      </header>
+      <div class="turn-card-grid">
+        {page.map((step) => {
+          const image = manifest.steps[step.number - 1]?.image;
+          return (
+            <article class="turn-card" data-turn-card={step.id}>
+              <div class="turn-card-copy">
+                <p class="turn-card-leg">
+                  {step.leg} · Turn {step.legNumber}
+                </p>
+                <h3>{step.title}</h3>
+                {step.note && <p class="turn-card-note">{step.note}</p>}
+              </div>
+              {image ? (
+                <img
+                  data-turn-map-src={withBase(image)}
+                  width="600"
+                  height="220"
+                  alt={`North-up street close-up for ${step.title}. The circle marks the supplied turn location.`}
+                />
+              ) : (
+                <div class="turn-map-unavailable">
+                  <strong>Turn location not supplied</strong>
+                  <p>
+                    No coordinate was provided for this step. Follow the written
+                    instruction and road signs; no intersection has been
+                    guessed.
+                  </p>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+      <footer class="turn-appendix-footer">
+        North is up · Circle = supplied turn coordinate · Arrows follow saved
+        KML geometry, not a recalculated route · Streets © OpenStreetMap
+        contributors (ODbL), openstreetmap.org/copyright · Follow club signs and
+        current conditions.
+      </footer>
+    </section>
+  ))}
+</div>

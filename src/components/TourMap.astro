@@ -1,0 +1,268 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { navigationLinks, withBase } from '../lib/tours';
+import { iconSVG } from '../lib/icons';
+import QRCode from 'qrcode';
+import TurnAppendix from './TurnAppendix.astro';
+interface Props {
+  tour: CollectionEntry<'tours'>['data'];
+  tourId: string;
+  markdown: string;
+}
+const { tour, tourId, markdown } = Astro.props;
+const links = navigationLinks(tour.navigation);
+const scenicMap = tour.navigation.scenicMapUrl;
+const qr = scenicMap
+  ? await QRCode.toString(scenicMap, {
+      type: 'svg',
+      margin: 4,
+      errorCorrectionLevel: 'M',
+    })
+  : undefined;
+---
+
+<tour-map
+  data-route={withBase(tour.kmlFile)}
+  data-legend={JSON.stringify(tour.legendItems)}
+  data-scenic-map={scenicMap}
+>
+  <div class="tour-toolbar">
+    <div>
+      <span class="eyebrow">YOUR COMPANION ON THE ROAD</span>
+      <p>Explore the map. Keep the memories.</p>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="button" data-print>
+        {tour.printLayout === 'letter-landscape'
+          ? 'Print Letter landscape sheet'
+          : 'Print route sheet'}
+      </button>
+      {tour.turnMapAppendix && (
+        <button type="button" class="button button-outline" data-print-turns>
+          Print with turn maps
+        </button>
+      )}
+      <a class="button button-outline" href={withBase(tour.kmlFile)} download>
+        Download KML ↓
+      </a>
+    </div>
+  </div>
+  <p class="route-notice">{tour.notice}</p>
+  <div class="tour-split">
+    <section class="map-column" aria-label="Tour map">
+      <div class="map-tools">
+        <span class="eyebrow">THE LAY OF THE LAND</span>
+        <button type="button" class="text-button" data-fit disabled>
+          Show all locations ↗
+        </button>
+      </div>
+      <div
+        class="map-canvas"
+        data-map
+        role="region"
+        aria-label={`${tour.title} interactive map`}
+        tabindex="0"
+      ></div>
+      <p class="map-status" data-status role="status">
+        Loading map and locations…
+      </p>
+      <noscript>
+        <style is:inline>
+          .map-canvas,
+          .map-tools,
+          .map-status,
+          [data-print] {
+            display: none !important;
+          }
+          [data-print-turns] {
+            display: none !important;
+          }
+        </style>
+        <p class="route-notice">
+          Enable JavaScript for the interactive map. All locations and
+          directions remain readable below; the KML download works without
+          JavaScript.
+        </p>
+      </noscript>
+      <div class="map-key">
+        <h2>Map legend</h2>
+        <p class="legend-hint">Select a category to show or hide it.</p>
+        <ul class="legend-list">
+          {tour.legendItems.map((item) => (
+            <li>
+              <button
+                type="button"
+                data-category={item.id}
+                aria-pressed="true"
+                disabled
+              >
+                <span
+                  class="legend-icon"
+                  style={`--marker-color:${item.color}`}
+                  set:html={iconSVG(item.iconType)}
+                />
+                <span>{item.label}</span>
+                <span class="legend-state" aria-hidden="true">
+                  ✓
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="navigation-box">
+        <p class="eyebrow">READY TO ROLL?</p>
+        <h2>{tour.navigation.label}</h2>
+        {scenicMap && (
+          <div class="scenic-navigation">
+            <a
+              class="button"
+              data-scenic-link
+              href={scenicMap}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open scenic route in My Maps ↗
+            </a>
+            <p>
+              <strong>Keep the scenic route:</strong> My Maps shows the saved
+              club route; it does not provide voice-guided navigation along it.
+              Follow the written turns and CLUB SIGN! markers.
+            </p>
+          </div>
+        )}
+        <div class="navigation-links">
+          <a
+            class="button"
+            href={links.google}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {scenicMap ? 'Google Maps · direct GPS ↗' : 'Google Maps ↗'}
+          </a>
+          <a
+            class="button button-outline"
+            href={links.apple}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {scenicMap ? 'Apple Maps · direct GPS ↗' : 'Apple Maps ↗'}
+          </a>
+        </div>
+        <p>
+          {scenicMap
+            ? 'Direct GPS links may choose a shorter or faster route and skip the scenic backroads. They are not the club tour. Apple Maps uses the start and finish only.'
+            : 'External services calculate their own routes, which may differ from the KML. Apple Maps uses the start and finish only.'}
+        </p>
+      </div>
+    </section>
+    <section class="directions" aria-label="Locations and route sheet">
+      <slot />
+    </section>
+  </div>
+  {(tour.printMap || scenicMap) && (
+    <div class="print-overview">
+      {tour.printMap && (
+        <img
+          class="print-route-image"
+          src={withBase(tour.printMap)}
+          alt="Saved scenic outbound and return route overview. Use the written directions for each turn."
+          width="600"
+          height="350"
+        />
+      )}
+      <div class="print-route-notes">
+        <strong>Follow the scenic route, not a GPS shortcut.</strong>
+        <p>
+          Use the written turns and club signs. Google/Apple GPS can recalculate
+          a shorter or faster route; My Maps shows the saved route without voice
+          guidance.
+        </p>
+        {scenicMap && (
+          <a href={scenicMap}>{scenicMap.replace('https://www.', '')}</a>
+        )}
+        <p>
+          Print: US Letter · Landscape · 100% scale · browser headers/footers
+          off.
+        </p>
+      </div>
+      {qr && (
+        <div class="print-qr">
+          <div set:html={qr} />
+          <span>Scan for the custom scenic map</span>
+        </div>
+      )}
+    </div>
+  )}
+  {tour.printLayout === 'letter-landscape' && (
+    <section
+      class="expanded-print-map"
+      aria-label={
+        tour.kind === 'basecamp'
+          ? 'Full-page locations map'
+          : 'Full-page scenic route map'
+      }
+    >
+      <header>
+        <div>
+          <h2>
+            {tour.title} ·{' '}
+            {tour.kind === 'basecamp' ? 'Locations map' : 'Route map'}
+          </h2>
+          <p>
+            {tour.totalDistance} ·{' '}
+            {tour.kind === 'basecamp'
+              ? 'Hotels, registration, parking and camping'
+              : 'Saved scenic route — not a GPS shortcut'}
+          </p>
+        </div>
+        {qr && (
+          <div class="expanded-map-qr">
+            <div set:html={qr} />
+            <span>Open custom My Maps route</span>
+          </div>
+        )}
+      </header>
+      <div class="print-map-wrapper">
+        <div
+          data-print-map
+          class="print-map-canvas"
+          role="img"
+          aria-label={
+            tour.kind === 'basecamp'
+              ? 'Full-page OpenStreetMap with all event locations'
+              : 'Full-page OpenStreetMap with all saved scenic route lines and club waypoints'
+          }
+        ></div>
+        <p class="print-map-message" data-print-map-message>
+          Use the website’s Print Letter landscape sheet button while online to
+          load this OpenStreetMap before printing.
+        </p>
+      </div>
+      <footer>
+        <strong>
+          {tour.kind === 'basecamp'
+            ? 'Use the location notes on page 1 for addresses and arrival information.'
+            : 'Overview only — use the directions on page 1 for turns and CLUB SIGN! locations.'}
+        </strong>
+        <p>
+          {tour.kind === 'basecamp'
+            ? 'OpenStreetMap roads and place names with the supplied event locations. Independent destinations — no connecting driving route is implied.'
+            : 'OpenStreetMap roads and place names with the saved KML route. Red: outbound. Blue dashed: return. Follow page 1 for club signs and exact turns.'}
+        </p>
+        {scenicMap && <a href={scenicMap}>{scenicMap}</a>}
+      </footer>
+    </section>
+  )}
+  {tour.turnMapAppendix && (
+    <TurnAppendix
+      tourId={tourId}
+      title={tour.title}
+      markdown={markdown}
+      kmlFile={tour.kmlFile}
+    />
+  )}
+</tour-map>
+<script>
+  import '../scripts/tour-map';
+</script>

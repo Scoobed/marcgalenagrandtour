@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import '../styles/editorial.css';
+import '../styles/route-sheet.css';
+import '../styles/turn-appendix.css';
+import { withBase } from '../lib/tours';
+interface Props {
+  title: string;
+  description: string;
+  printLayout?: 'standard' | 'letter-landscape';
+}
+const { title, description, printLayout = 'standard' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#702e2a" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <title>{title} · Galena Grand Tour</title>
+  </head>
+  <body data-print-layout={printLayout}>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <a class="brand" href={withBase('/')}>
+        <span class="brand-mark" aria-hidden="true">
+          G
+        </span>
+        <span>
+          GALENA <b>GRAND TOUR</b>
+          <small>MARC · MAY 16–20, 2027 · GALENA, ILLINOIS</small>
+        </span>
+      </a>
+      <nav aria-label="Main">
+        <a href={withBase('/')}>
+          The tour collection <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>MARC Galena Grand Tour · Model A country, at a Model A pace.</span>
+      <span>Built for the road · Powered by open maps</span>
+    </footer>
+  </body>
+</html>

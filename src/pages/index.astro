@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/tours';
+import { programme, excursions } from '../data/event';
+const tours = (await getCollection('tours')).sort(
+  (a, b) =>
+    a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+);
+---
+
+<Layout
+  title="A Grand Tour in Galena"
+  description="MARC Galena Grand Tour, May 16–20, 2027. Event highlights, open-map tour guides, and printable route sheets for Model A adventures."
+>
+  <div class="edition-line">
+    <span>THE MODEL A TOURING EDITION</span>
+    <span>GALENA, ILLINOIS · MAY 16–20, 2027</span>
+    <span>YOUR COMPLIMENTARY ROAD BOOK</span>
+  </div>
+  <div class="newspaper-masthead">
+    <p>Extra! Extra! Take the long way round.</p>
+    <h1>
+      The Galena <em>Touring Gazette</em>
+    </h1>
+    <div>
+      <span>MODEL A RESTORERS CLUB</span>
+      <span>HISTORY. HIGHWAYS. GOOD COMPANY.</span>
+    </div>
+  </div>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">NATIONAL TOUR & MEMBERSHIP MEET</p>
+      <h2>
+        “A” Grand Tour
+        <br />
+        <em>in Galena.</em>
+      </h2>
+      <p class="hero-deck">
+        Bring the Model A.
+        <br />
+        We’ll take the scenic way.
+      </p>
+      <p class="hero-intro">
+        Historic streets. Rolling hills. The wide Mississippi. Join fellow Model
+        A enthusiasts for a grand adventure in the heart of the Driftless.
+      </p>
+      <div class="event-date">
+        <span>MAY</span>
+        <strong>16–20</strong>
+        <span>2027 · GALENA, ILLINOIS</span>
+      </div>
+      <a class="button button-light" href="#tours">
+        Open your road book <span aria-hidden="true">↓</span>
+      </a>
+      <p class="hero-small">
+        Tour maps, arrival essentials, and route sheets to tuck in the glovebox.
+      </p>
+    </div>
+    <figure class="event-poster">
+      <img
+        src={withBase('/images/galena-tour-poster.jpg')}
+        width="1000"
+        height="1061"
+        fetchpriority="high"
+        alt="Vintage-style MARC National Tour and Membership Meeting poster for May 16–20, 2027, with Grant, Lincoln, and a Model A on Galena’s historic Main Street."
+      />
+      <figcaption>
+        From the supplied Galena tour announcement · A little history. A grand
+        adventure.
+      </figcaption>
+    </figure>
+  </section>
+  <section class="collection" id="tours" aria-labelledby="collection-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR ROAD BOOK</p>
+        <h2 id="collection-title">Choose a chapter.</h2>
+      </div>
+      <p>{tours.length} guides · One grand adventure</p>
+    </div>
+    <div class="tour-cards">
+      {tours.map((tour, index) => (
+        <a class="tour-card" href={withBase(`/tours/${tour.id}/`)}>
+          <span class="card-number">{String(index + 1).padStart(2, '0')}</span>
+          <p class="eyebrow">
+            {tour.data.kind === 'basecamp'
+              ? 'ARRIVAL & ESSENTIALS'
+              : tour.data.demonstration
+                ? 'ILLUSTRATIVE DRIVING LEG'
+                : 'SCENIC DRIVING TOUR'}
+          </p>
+          <h3>{tour.data.title}</h3>
+          <p>{tour.data.subtitle}</p>
+          <div class="card-bottom">
+            <span>{tour.data.totalDistance}</span>
+            <span>Explore guide ↗</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <aside class="travel-note">
+      <strong>A guide, not a distraction.</strong> Plan before you leave, print
+      your route sheet, and let a passenger handle the map. Always follow road
+      signs and local conditions.
+    </aside>
+  </section>
+  <section class="programme-section" aria-labelledby="programme-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">FIVE DAYS · COUNTLESS STORIES</p>
+        <h2 id="programme-title">In good company.</h2>
+      </div>
+      <span class="programme-stamp">
+        MAY 16–20
+        <br />
+        <b>2027</b>
+      </span>
+    </div>
+    <p class="programme-note">
+      A preview from the printed event programme you supplied. Confirm the final
+      schedule, registration, access, and reservations with the organizer. This
+      website does not accept registrations or payments.
+    </p>
+    <ol class="programme-list">
+      {programme.map((item) => (
+        <li>
+          <div class="programme-day">
+            <span>{item.day}</span>
+            <strong>{item.date}</strong>
+          </div>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="dispatches" aria-labelledby="dispatches-title">
+    <p class="eyebrow">COME EARLY. STAY LATE.</p>
+    <h2 id="dispatches-title">Tours of all kinds.</h2>
+    <div class="dispatch-columns">
+      {excursions.map((item) => (
+        <article>
+          <p class="eyebrow">{item.kicker}</p>
+          <h3>{item.title}</h3>
+          <p>{item.detail}</p>
+        </article>
+      ))}
+    </div>
+    <p class="dispatch-note">
+      More route guides can be added as verified KML files become available.
+      These destination notes are not turn-by-turn driving directions.
+    </p>
+  </section>
+</Layout>

@@ -1,0 +1,315 @@
+.expanded-print-map {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  left: -100000px;
+  top: 0;
+  width: 10.4in;
+  visibility: hidden;
+}
+.print-map-wrapper {
+  position: relative;
+  flex: 0 0 6.15in;
+  height: 6.15in;
+}
+.print-map-canvas {
+  width: 100%;
+  height: 100%;
+  background: #eef0e8;
+}
+.print-symbol {
+  width: 24px;
+  height: 24px;
+}
+.print-map-message {
+  position: absolute;
+  inset: 35% 12% auto;
+  z-index: 1000;
+  background: white;
+  color: #702e2a;
+  border: 1px solid;
+  padding: 12pt;
+  text-align: center;
+  font-size: 11pt;
+}
+.expanded-print-map[data-ready='true'] .print-map-message {
+  display: none;
+}
+.print-overview {
+  display: none;
+}
+.route-leg h2 small {
+  display: block;
+  font:
+    12px system-ui,
+    sans-serif;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.outbound-leg h2 {
+  border-bottom: 3px solid #a61c24;
+  padding-bottom: 12px;
+}
+.return-leg h2 {
+  border-bottom: 3px solid #245c9a;
+  padding-bottom: 12px;
+}
+.club-sign {
+  color: #764600;
+  background: #f8e6a8;
+  padding: 1px 4px;
+}
+.lunch-note {
+  padding: 16px;
+  border: 1px solid var(--line);
+  margin-top: 18px;
+}
+.lunch-note h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+.lunch-note p {
+  margin: 0;
+}
+.source-note {
+  font-size: 11px !important;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.scenic-navigation p {
+  font-size: 12px;
+}
+@page tour-landscape {
+  size: letter landscape;
+  margin: 0.3in;
+}
+@media print {
+  .expanded-print-map {
+    display: flex;
+    flex-direction: column;
+    page: tour-landscape;
+    break-before: page;
+    break-inside: avoid;
+    height: 7.85in;
+    position: static;
+    width: 100%;
+    visibility: visible;
+    color: #000;
+  }
+  .expanded-print-map .leaflet-control-container {
+    display: block !important;
+  }
+  .expanded-print-map .leaflet-control-attribution {
+    display: block !important;
+    font-size: 7pt !important;
+    background: #fffffff0;
+  }
+  .print-map-canvas .print-symbol {
+    width: 24px !important;
+    height: 24px !important;
+    color: #fff !important;
+    background: var(--marker-color) !important;
+    border: 2px solid #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .expanded-print-map header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16pt;
+    border-bottom: 1px solid #888;
+    padding-bottom: 5pt;
+  }
+  .expanded-print-map h2 {
+    font-size: 21pt;
+    margin: 0 0 5pt;
+  }
+  .expanded-print-map header p {
+    font-size: 10pt;
+    margin: 0;
+  }
+  .expanded-map-qr {
+    display: flex;
+    align-items: center;
+    gap: 5pt;
+    font-size: 8pt;
+    max-width: 1.9in;
+  }
+  .expanded-map-qr svg {
+    width: 0.75in;
+    height: 0.75in;
+  }
+  .expanded-print-map footer {
+    font-size: 8pt;
+    line-height: 1.3;
+    border-top: 1px solid #888;
+    padding-top: 5pt;
+  }
+  .expanded-print-map footer p {
+    margin: 4pt 0;
+  }
+  .expanded-print-map footer a {
+    overflow-wrap: anywhere;
+  }
+  body[data-print-layout='letter-landscape'] {
+    page: tour-landscape;
+    font-size: 9pt;
+    line-height: 1.2;
+  }
+  [data-print-layout='letter-landscape'] .site-header {
+    display: none !important;
+  }
+  [data-print-layout='letter-landscape'] .tour-heading {
+    padding: 0 0 5pt !important;
+  }
+  [data-print-layout='letter-landscape'] .tour-heading .eyebrow,
+  [data-print-layout='letter-landscape'] .tour-heading .subtitle {
+    display: none !important;
+  }
+  [data-print-layout='letter-landscape'] .tour-heading h1 {
+    font-size: 21pt !important;
+    margin: 0 0 4pt !important;
+  }
+  [data-print-layout='letter-landscape'] .tour-meta {
+    font-size: 9pt !important;
+    gap: 8pt;
+  }
+  [data-print-layout='letter-landscape'] .route-notice {
+    margin: 5pt 0 !important;
+    padding: 5pt 7pt !important;
+    font-size: 8.5pt !important;
+    line-height: 1.25;
+  }
+  [data-print-layout='letter-landscape'] .tour-split {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0 !important;
+    margin: 0 !important;
+  }
+  [data-print-layout='letter-landscape'] .map-column {
+    order: 2;
+  }
+  [data-print-layout='letter-landscape'] .directions {
+    order: 1;
+  }
+  [data-print-layout='letter-landscape'] .route-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14pt;
+  }
+  [data-print-layout='letter-landscape'] .route-leg h2 {
+    font:
+      bold 11pt/1.2 system-ui,
+      sans-serif !important;
+    margin: 4pt 0 !important;
+    padding: 4pt 0 !important;
+    break-after: avoid;
+  }
+  [data-print-layout='letter-landscape'] .route-leg h2 small {
+    display: inline;
+    font-size: 9pt;
+    color: #000;
+  }
+  [data-print-layout='letter-landscape'] .turn-list {
+    margin: 3pt 0 !important;
+    padding-left: 14pt !important;
+  }
+  [data-print-layout='letter-landscape'] .turn-list li {
+    padding: 0;
+  }
+  [data-print-layout='letter-landscape'] .turn-step {
+    padding: 4pt 1pt !important;
+    line-height: 1.22 !important;
+    min-height: 0;
+  }
+  [data-print-layout='letter-landscape'] .turn-step strong {
+    font-size: 9pt !important;
+    margin: 0 !important;
+  }
+  [data-print-layout='letter-landscape'] .turn-step > span:last-child {
+    font-size: 8pt !important;
+    line-height: 1.23 !important;
+    margin-top: 2pt;
+  }
+  [data-print-layout='letter-landscape'] .lunch-note {
+    padding: 5pt;
+    margin-top: 6pt;
+    break-inside: avoid;
+  }
+  [data-print-layout='letter-landscape'] .lunch-note h3 {
+    font-size: 10pt;
+    margin: 0 0 3pt;
+  }
+  [data-print-layout='letter-landscape'] .lunch-note p {
+    font-size: 8pt !important;
+    line-height: 1.25;
+  }
+  [data-print-layout='letter-landscape'] .source-note {
+    font-size: 7pt !important;
+    margin: 5pt 0 !important;
+    padding: 4pt 0 0;
+    line-height: 1.2;
+  }
+  [data-print-layout='letter-landscape'] .map-key {
+    border: 0 !important;
+    padding: 3pt 0 !important;
+  }
+  [data-print-layout='letter-landscape'] .map-key h2 {
+    display: none;
+  }
+  [data-print-layout='letter-landscape'] .legend-list {
+    gap: 12pt !important;
+    margin: 0 !important;
+  }
+  [data-print-layout='letter-landscape'] .legend-list button {
+    font-size: 8pt !important;
+    gap: 4pt;
+  }
+  [data-print-layout='letter-landscape'] .legend-icon {
+    flex-basis: 14pt;
+    width: 14pt !important;
+    height: 14pt !important;
+  }
+  [data-print-layout='letter-landscape'] .legend-icon svg {
+    width: 10pt;
+    height: 10pt;
+  }
+  .print-overview {
+    display: flex;
+    align-items: center;
+    gap: 12pt;
+    border-top: 1px solid #888;
+    padding-top: 5pt;
+    margin-top: 4pt;
+    break-inside: avoid;
+  }
+  .print-route-image {
+    width: 2.7in;
+    height: 1.575in;
+    object-fit: contain;
+  }
+  .print-route-notes {
+    flex: 1;
+    font-size: 8pt;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .print-route-notes p {
+    margin: 4pt 0;
+  }
+  .print-route-notes a {
+    overflow-wrap: anywhere;
+    font-size: 7pt;
+  }
+  .print-qr {
+    flex: 0 0 0.95in;
+    text-align: center;
+    font-size: 7pt;
+    line-height: 1.2;
+  }
+  .print-qr svg {
+    width: 0.95in;
+    height: 0.95in;
+  }
+}

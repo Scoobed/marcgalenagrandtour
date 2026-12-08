@@ -1,0 +1,285 @@
+# Galena Grand Tour
+
+A static, multi-tour scenic-driving field guide built with Astro 7, validated Markdown content collections, Leaflet, and vanilla CSS. No server, Jekyll, paid APIs, map keys, externally hosted fonts, or Google Maps SDK. Google/Apple navigation links work without API keys.
+
+## Run locally
+
+Use Node 24 LTS (see `.nvmrc`; minimum Node 22.23.4).
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Astro. `npm run build` writes the static site to `dist/`; `npm run preview` serves the result.
+
+## Everyday commands
+
+`make help` lists the supported workflow. No Make dependency is required if you prefer the underlying npm scripts.
+
+```sh
+make setup                         # npm ci
+make dev                           # local development
+make build                         # check local map assets, then build dist/
+make verify                        # type checks, unit tests, production build
+TEST_PORT=4337 make test            # browser/PDF smoke tests
+make browser-setup                 # install Chromium once for PDF previews
+make pdf TOUR=galena-to-potosi      # build + six-page PDF in artifacts/
+```
+
+Routine builds do not contact Overpass or generate raster-tile archives. Checked-in source data and local close-up SVGs make site rebuilding reproducible. The full-page OpenStreetMap view still loads its normal viewport while preparing an actual print/PDF.
+
+## Your supplied Galena KMLs
+
+- `public/routes/galena-basecamp.kml` is an unchanged copy of **Galena_Tour_Updated-v4.kml**. It powers **Welcome to Galena**, with all six source locations, original coordinates, addresses, and ExtendedData `Callout` labels.
+- Five earlier/original exports, including v4, are preserved byte-for-byte under `public/routes/source/`. They are downloadable static files, not duplicate tours.
+- The source contains **Point placemarks only**, not a road route. The site does not fabricate connecting lines. East Galena Town Hall is categorized as Registration; its popup and guide also describe limited trailer parking.
+- **Welcome to Galena** uses the same Letter-landscape two-page format as Potosi: location notes on page 1, then a full-width OpenStreetMap with all six category symbols on page 2. It does not invent a route between the locations.
+- Source icon URLs, base64 images, KML balloons, and styles are not executed or fetched. Local SVG markers replace them. The `kmlStyles` mappings in Markdown associate each source `styleUrl` with a category.
+- **Potosi, WI Driving Tour** uses the supplied MARC 2027 handout and the actual My Maps route export, not the old illustrative line. It contains 17 unique source waypoints, three club-sign locations, and separate outbound/return road lines with all 2,086 geometry coordinates preserved.
+
+### Potosi route sources
+
+The supplied `On Your Own Tours - Tour Potosi Wisconsin.kml` is a **NetworkLink wrapper**, not embedded road geometry. Its link resolves to the same public My Maps tour referenced by the handout:
+
+<https://www.google.com/maps/d/viewer?mid=1bf048lUM-oMMF1JI-GHd-OStpfyVhhI>
+
+`public/routes/imports/potosi-network-link.kml` preserves the supplied wrapper; `potosi-my-maps-original.kml` in that directory preserves the resolved export. The published `public/routes/galena-to-potosi.kml` removes duplicate directions-layer pins by name and adds explicit category metadata, without changing route-line coordinates or the original waypoint coordinates. Outbound is red, return is blue; each legend button toggles its route line and category pins.
+
+The import is a local snapshot; it is not refreshed automatically at build time. To update it, download the link's full KML to a temporary file and run `python3 scripts/import-potosi.py /path/to/full-export.kml`. Python 3 is needed only for this optional authoring step, not normal builds. The importer also regenerates the tile-free SVG print overview. If the upstream map changes its place names or legs, review the import categories and Markdown directions before publishing.
+
+The handout's approximate distances/timing are retained as supplied; its segment totals do not exactly match its headline totals. One US-61 → CR-HH transition has no supplied coordinate and remains text-only. No independent road survey or current opening-hours verification is implied.
+
+## Visual references and programme content
+
+The supplied `IMG_1882.HEIC`–`IMG_1888.HEIC` booklet photographs informed the cream-paper newspaper design, serif masthead, ruled columns, burgundy/gold accents, Model A theme, and event overview for **May 16–20, 2027**. Only a web-sized, metadata-stripped crop of the supplied event poster is published at `public/images/galena-tour-poster.jpg`; full registration pages and contact details are not published.
+
+Edit `src/data/event.ts` for programme summaries and destination notes, `src/pages/index.astro` and `src/layouts/Layout.astro` for event branding/dates, and `src/styles/editorial.css` for the newspaper treatment. These are independent of the automatic tour collection. Programme summaries are based on the printed references, not a live schedule; confirm details with the organizer. Prices, availability, and registration/payment processing are intentionally omitted.
+
+## Add any number of tours
+
+Each `.md` file under `src/content/tours/` becomes a tour page automatically and appears on the home page. No page or map code changes are needed. Use unique, lowercase, hyphenated filenames; `river-loop.md` becomes `/tours/river-loop/`.
+
+1. Place a plain, uncompressed KML file at `public/routes/river-loop.kml`.
+2. Copy an existing Markdown guide to `src/content/tours/river-loop.md`.
+3. Change the title, metadata, KML path, categories, navigation coordinates, and body.
+4. Run `npm run validate` and preview the result. Review every turn and check road access before publishing.
+5. Push the files to your GitHub repository’s `main` branch.
+
+### Recommended: scaffold a guide from a new KML
+
+```sh
+make add-tour KML="/path/to/new tour.kml" SLUG=river-loop TITLE="River Loop"
+```
+
+This copies the KML to `public/routes/river-loop.kml` and creates `src/content/tours/river-loop.md`. Existing files are never overwritten. You may also point it at a KML already dropped into the matching `public/routes/` path. The equivalent npm command is `npm run tour:add -- --kml "/path/to/new tour.kml" --slug river-loop --title "River Loop"`.
+
+The generated guide is deliberately labeled **DRAFT**. A route line and unordered placemarks do not provide reliable driving maneuvers: author/review the directions, mileage, endpoints, public access, and categories before publishing. The helper does not invent turn instructions or silently follow embedded NetworkLinks.
+
+For a Google My Maps NetworkLink-only export, resolve it explicitly first:
+
+```sh
+make resolve-kml KML="/path/to/wrapper.kml" OUTPUT="/path/to/full-tour.kml"
+make add-tour KML="/path/to/full-tour.kml" SLUG=river-loop TITLE="River Loop"
+```
+
+The resolver permits only public HTTPS Google My Maps KML URLs and refuses to overwrite its output. Other providers should be exported directly as full KML. No arbitrary embedded URL is fetched by normal builds or browsers.
+
+The minimum frontmatter structure is:
+
+```yaml
+---
+title: 'River Loop'
+subtitle: 'Your description of this tour.'
+totalDistance: 'Organizer-verified distance'
+estimatedTime: 'Organizer-verified travel time'
+kmlFile: '/routes/river-loop.kml'
+kind: driving
+demonstration: false
+order: 3
+notice: 'Confirm current road conditions before departure.'
+navigation:
+  origin: [42.41466, -90.4296417]
+  destination: [42.4123805, -90.4281869]
+  waypoints: []
+legendItems:
+  - id: host-hotel
+    label: Host Hotel
+    iconType: star
+    color: '#a61c24'
+    kmlStyles: [style-host-hotel]
+---
+```
+
+Use `kind: basecamp` for a locations-only guide. `demonstration` defaults to `false`; `order` defaults to `10` and controls home-page ordering. Lower numbers come first. `notice` is required and appears both on screen and in print. All coordinates in Markdown and navigation metadata are **[latitude, longitude]**. Colors must be quoted six-digit hex strings; legend IDs must be unique. Supported icons: `star`, `flag`, `parking`, `camp`, `view`, `bed`, `pin`, `warning`.
+
+For scenic tours, add `navigation.scenicMapUrl` with the HTTPS custom map URL; it becomes the primary map link and generates a local QR code at build time. Add `printLayout: letter-landscape` and optionally `printMap: /images/your-route-overview.svg` for a compact static overview on page 1. Copy the Potosi `.route-columns` / `.route-leg` structure for outbound and return directions. The shared print layout keeps the route sheet compact on page 1 and adds a full-width OpenStreetMap with the saved KML route on page 2. Long guides may need additional pages; check every new tour's print preview rather than clipping or shrinking directions indiscriminately.
+
+### Directions in plain Markdown
+
+Use ordinary Markdown headings, paragraphs, and lists. To make a step interactive, add an HTML button with `data-turn`, `data-lat`, and `data-lng`. Do not use JSX expressions or `<TurnStep>` in `.md` files.
+
+```html
+<ol class="turn-list">
+  <li>
+    <button data-turn data-lat="42.4123805" data-lng="-90.4281869">
+      <span class="step-distance">0.4 MI</span
+      ><strong>Turn toward registration</strong
+      ><span>Add your verified turn note here.</span>
+    </button>
+  </li>
+</ol>
+```
+
+Keep each HTML list block unindented, with a blank line before and after it. HTML text must escape `&` as `&amp;` and `<` as `&lt;`. A build-time plugin validates coordinate ranges and adds `type="button"` and the `turn-step` class. Clicking or keyboard-activating a step flies to its coordinates and opens its text. Reduced-motion preferences are honored.
+
+The guide remains readable and printable without JavaScript. KML downloads and external navigation links also work without JavaScript. Markdown is trusted repository content: do not accept unreviewed HTML from public submissions.
+
+### Printable step-by-step maps
+
+Potosi now has two print choices:
+
+- **Print Letter landscape sheet** keeps the existing two-page directions and full-map export.
+- **Print with turn maps** adds four pages of numbered cards, four cards per landscape page: **six pages total**, suitable for printing and carrying without GPS. All 16 written steps remain present; 15 include a close-up, while the one step without coordinates is explicitly marked instead of guessing its location.
+
+Cards are extracted from the same `.turn-list` HTML as the on-screen guide. There is no separate list of directions to keep synchronized. They retain leg order, instruction text, segment distances, and club-sign warnings.
+
+For another driving guide:
+
+1. Set `printLayout: letter-landscape` and `turnMapAppendix: true` in its frontmatter.
+2. Wrap each leg in `<section class="route-leg" data-route-category="outbound">`, using the actual KML category (`outbound`, `return`, or your own ID). Its `h2` supplies the leg label. The route overlay is taken from that category, not calculated by a GPS service.
+3. Put every reviewed step in an `<ol class="turn-list">`. Use a coordinate-backed `data-turn` button, or a `.turn-step` div when the location is unknown.
+4. Run the explicit authoring command:
+
+```sh
+make maps TOUR=river-loop
+make verify
+```
+
+`make maps` fetches **road geometry and names**, not map tiles, from the free Overpass API only for new/changed frames. It stores a reusable OSM extract at `data/turn-maps/river-loop.osm.json` and attributed SVGs plus a fingerprint manifest under `public/turn-maps/river-loop/`. Include **both directories** when committing/pushing your tour. Normal `make build` and GitHub Actions only validate these local assets; neither needs access to the Overpass service. Re-running `make maps` after editing instruction text or KML can reuse the cached geometry.
+
+Each map is north-up, with street labels, a scale bar, a circle at the supplied turn coordinate, and arrows following the saved KML point order. These are street diagrams—not Street View photos, live traffic, or independently surveyed turn verification. Review the supplied route/coordinates and written maneuvers together before distribution.
+
+The default view extends 250 metres north/south of the turn and proportionally farther east/west. To show more context, add `data-map-radius="400"` to that step’s button; values from 75 to 1500 metres are supported. The current framing supports latitudes within 85° of the equator. Regenerate after a framing change.
+
+Builds fail with an actionable message if a turn's text, coordinates, leg category, framing or KML has changed without regenerating its assets, or if a local map is missing. This prevents stale close-ups silently entering a PDF.
+
+To explicitly refresh existing road data:
+
+```sh
+make refresh-maps TOUR=river-loop
+```
+
+The public Overpass service is best-effort. If it returns an error, retry later; previously generated maps remain available. `OVERPASS_URL` may select another HTTPS Overpass endpoint or your own instance. No API key or paid service is required, and CI never calls this endpoint.
+
+### Export a PDF from the command line
+
+```sh
+make pdf TOUR=galena-to-potosi
+make pdf TOUR=galena-basecamp
+```
+
+`make pdf` builds first, starts an isolated temporary preview server, waits for print assets, writes a PDF under ignored `artifacts/`, and shuts its server down. It does not interrupt an existing development server. Run `make browser-setup` once if Chromium is missing. The Potosi output is `artifacts/galena-to-potosi-turns.pdf`; Galena has no turn appendix and remains a two-page guide.
+
+The equivalent command after a build is `npm run pdf:preview -- --tour galena-to-potosi --turn-maps`. Omit `--turn-maps` for the compact export, or provide `--output /path/to/file.pdf`. Because page 2 still uses OpenStreetMap tiles, full PDF preparation needs internet access. The appendix itself uses only local SVG files and makes no map-service requests.
+
+### KML categories and supported geometry
+
+KML supports Points, LineStrings, folders, and MultiGeometry containing those types, with standard or prefixed XML namespaces. Altitude is ignored. Category resolution:
+
+1. An ExtendedData `Data` or SchemaData `SimpleData` named `category`, whose value matches a Markdown legend `id`.
+2. A placemark `styleUrl` mapped by a legend item’s `kmlStyles` list (IDs without `#`), including a StyleMap’s `normal` pair.
+3. A neutral uncategorized pin, always visible and reported in the map status.
+
+For predictable exports, explicitly add:
+
+```xml
+<ExtendedData>
+  <Data name="category"><value>host-hotel</value></Data>
+</ExtendedData>
+```
+
+Unknown categories do not disappear. Names, addresses, callouts, and descriptions are inserted as text, not executable HTML. Remote styles, NetworkLinks, GroundOverlays, polygons, `gx:Track`, and KMZ archives are not supported. Export as KML, not KMZ. Separate LineStrings remain separate; the parser never joins unrelated lines.
+
+LineStrings can use the same `category` metadata as markers: their category's legend color and visibility toggle apply to the line too. A NetworkLink-only file produces a helpful error; download the actual linked KML once and store it locally. Browser fetches never follow arbitrary embedded NetworkLinks.
+
+### Export from Google My Maps
+
+1. Open your map in [Google My Maps](https://www.google.com/mymaps).
+2. Open the map’s three-dot menu next to the title and choose **Export to KML/KMZ**.
+3. Select the full map or desired layer. Enable **Export as KML instead of KMZ** and download the actual data, not a network-link-only export.
+4. Rename the file to a URL-safe name and drop it into `public/routes/`.
+5. Open it as text to check for `<LineString>` if you expect a driving line. A pins-only export cannot supply a road route. Use a verified directions layer or a separate verified route export.
+6. Set `kmlStyles` to match exported style IDs, or add explicit category ExtendedData. Check all locations, instructions, and measured distances against the real road route.
+
+KML coordinate order is **longitude,latitude,altitude**, unlike the Markdown latitude/longitude order.
+
+### GPS links
+
+Google Maps opens start → up to three intermediate waypoints → finish, using the driving mode. Three is a conservative limit for mobile-browser URLs; some clients may still omit intermediate stops. Apple Maps opens **start → finish only**. Neither imports the KML shape or guarantees the scenic alignment. Supply appropriate waypoints and verify the launched route. The Galena basecamp link goes from the host hotel to registration, not all six places. Each map marker also links to navigation to that individual location.
+
+**A custom scenic route is not an endpoint GPS request.** Google/Apple navigation may choose shorter or faster roads and skip the planned backroads. When `navigation.scenicMapUrl` is set, the primary button opens the saved My Maps route, while the secondary direct-GPS buttons and marker popups explicitly warn about recalculation. My Maps displays the custom alignment but does not provide voice-guided navigation along it. Follow the printed turns and club signs; do not handle maps while driving.
+
+## GitHub Pages deployment
+
+1. Create a GitHub repository and push this project (including `package-lock.json`) to its `main` branch. If you choose a different default branch, update `.github/workflows/deploy.yml`.
+2. In GitHub **Settings → Pages → Build and deployment**, choose **GitHub Actions**.
+3. Push to `main`, or run **Deploy to GitHub Pages** manually from Actions.
+
+The workflow checks types, runs unit tests, reads your Pages URL, builds static HTML, runs Chromium smoke tests, uploads `dist/`, and deploys. Pull requests validate and build without deployment permissions. `public/.nojekyll` is intentionally empty and copied into the published artifact. There is no Jekyll build step.
+
+Actions supplies `PAGES_URL`, so `astro.config.mjs` automatically uses the correct hostname and repository subpath (including user/organization sites). Internal links, bundled assets, and runtime KML fetches respect that base.
+
+To reproduce a project-site deployment locally:
+
+```sh
+PAGES_URL=https://your-name.github.io/your-repository npm run build
+BASE_PATH=/your-repository npm run preview
+TEST_BASE_PATH=/your-repository BASE_PATH=/your-repository npm run test:e2e
+```
+
+For a custom domain, configure it in Pages, add your domain to `public/CNAME`, and let Actions read the configured Pages URL. For non-GitHub static hosts, set `SITE_URL=https://your-domain.example` and optionally `BASE_PATH=/subdirectory` at build time.
+
+## Checks and maintenance
+
+```sh
+npm run validate
+npx playwright install chromium
+npm run test:e2e
+npm audit
+npm run format:check
+```
+
+The browser suite uses a production preview and substitutes tiny fixture tiles by default; ordinary tests do not consume community map-server capacity. It verifies the two-page compact PDFs, six-page Potosi appendix, full text and image presence, no overflowing turn cards, correct leg order, visible attribution, and failure behavior. Its expanded fixture PDF is `test-results/potosi-turn-maps.pdf` (page-2 background tiles are intentionally fixtures; appendix street diagrams are the real local assets). Unit tests also cover extraction, framing, stale-map detection, SVG safety, and safe scaffolding.
+
+Use `TEST_PORT=4337 npm run test:e2e` if port 4321 is already serving your development site. For an occasional visual verification with real tiles, run `LIVE_MAP_TILES=1 TEST_PORT=4337 npm run test:e2e -- --grep 'prints directions then'`. This renders a normal map for one PDF; do not run live-tile tests in a load test or routine CI.
+
+Map backgrounds are internet-dependent third-party services: OpenStreetMap, OpenTopoMap, and CARTO Positron. No availability guarantee or offline tile caching is provided. Keep required attributions visible and follow each provider’s usage policy; do not bulk-download tiles. Heavy traffic may require another compliant provider or self-hosted tiles, configured in `src/scripts/tour-map.ts`. On tile failure, route geometry and static directions remain available.
+
+## Project structure
+
+- `src/content.config.ts` — validated tour schema and collection loader
+- `src/content/tours/*.md` — all guide content
+- `public/routes/*.kml` — route geometry and placemarks
+- `src/components/TourMap.astro` — reusable map, legend, navigation, and directions layout
+- `src/scripts/tour-map.ts` — browser-only Leaflet integration
+- `src/lib/kml.ts` — native XML parsing and safe text extraction
+- `src/plugins/turn-steps.mjs` — build-time Markdown turn validation
+- `src/styles/global.css`, `src/styles/print.css` — responsive and print styles
+- `src/components/TurnAppendix.astro`, `src/styles/turn-appendix.css` — printable turn cards
+- `src/lib/turns.ts` — shared extraction and freshness checks
+- `scripts/turn-maps.ts`, `data/turn-maps/`, `public/turn-maps/` — cached OSM street diagrams
+- `Makefile`, `scripts/add-tour.ts`, `scripts/export-pdf.ts` — authoring and rebuild commands
+- `.github/workflows/deploy.yml` — GitHub Pages deployment
+
+Both compact guides use **two US Letter landscape pages**. Potosi page 1 has the full outbound/return directions, compact static overview, stop notes and QR code; page 2 has a full-width OpenStreetMap with roads, place names, saved outbound/return KML lines, club-sign markers, and required attribution. **Print with turn maps** additionally appends four card pages for Potosi. Galena page 1 has the arrival notes and addresses, followed by its full-page locations map. All categories appear in print even if hidden on screen.
+
+Interactive and print maps fit a bounding rectangle around the supplied route and waypoints. Fractional zoom avoids rounding down to an unnecessarily wide view; the print view keeps a small safety margin and does not crop points or stretch geography to fill the paper. A north–south route naturally leaves more context at its sides on a landscape sheet. The page-2 map is initialized only on demand for printing; there is no bulk tile download or offline tile cache.
+
+**While online, use the website’s “Print Letter landscape sheet” button.** It waits for the OpenStreetMap tiles before opening the print dialog. If tiles fail or time out, it reports the problem and lets you retry rather than silently printing a blank map. Browser Ctrl+P cannot reliably wait for asynchronous tiles: use the site button first. Without JavaScript or internet access, the directions and compact static overview remain available, but the expanded OpenStreetMap cannot load.
+
+Choose **US Letter**, **Landscape**, **100% scale**, and turn browser **headers and footers off** in the print dialog. The named CSS page rule requests the paper size automatically where supported. Save as PDF or print both pages for the glovebox. This is not an offline navigation app.
+
+## License
+
+Website code is MIT-licensed; see `LICENSE`. Supplied KML source data and the supplied poster artwork remain the property of their original authors; confirm redistribution rights before publishing. Cached street geometry and names are © OpenStreetMap contributors under ODbL 1.0 (see `data/turn-maps/LICENSE`); generated diagrams include visible attribution. Map data and tiles retain their respective providers’ licenses and attribution requirements.

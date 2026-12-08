@@ -1,0 +1,171 @@
+@page {
+  size: auto;
+  margin: 14mm;
+}
+@media print {
+  :root {
+    font-size: 10pt !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .site-header nav,
+  .skip-link,
+  .back-link,
+  .tour-toolbar,
+  .map-tools,
+  .map-canvas,
+  .map-status,
+  noscript,
+  .navigation-box,
+  .legend-hint,
+  .legend-state,
+  .site-footer,
+  .leaflet-control-container {
+    display: none !important;
+  }
+  .site-header {
+    padding: 0 0 10pt !important;
+    border-bottom: 1px solid #000;
+    max-width: none !important;
+  }
+  .brand {
+    color: #000 !important;
+  }
+  .brand-mark {
+    width: 32pt !important;
+    height: 32pt !important;
+  }
+  .tour-heading {
+    padding: 14pt 0 !important;
+    max-width: none !important;
+  }
+  .tour-heading h1 {
+    font-size: 28pt !important;
+  }
+  .tour-heading .subtitle {
+    font-size: 10pt !important;
+  }
+  .tour-meta {
+    font-size: 9pt !important;
+  }
+  tour-map {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .tour-split {
+    display: block !important;
+    margin-top: 10pt !important;
+  }
+  .map-key {
+    padding: 8pt !important;
+    background: none !important;
+    border: 1px solid #888 !important;
+    break-inside: avoid;
+  }
+  .map-key h2 {
+    font-size: 13pt !important;
+  }
+  .legend-list {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 5pt 15pt !important;
+    margin: 3pt 0 !important;
+  }
+  .legend-list button {
+    opacity: 1 !important;
+    font-size: 9pt !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    color: #000 !important;
+  }
+  .legend-icon {
+    color: #000 !important;
+    background: none !important;
+    border: 1px solid #000;
+    width: 20pt !important;
+    height: 20pt !important;
+  }
+  .route-notice {
+    background: none !important;
+    border: 1px solid #555 !important;
+    font-size: 9pt !important;
+    color: #000 !important;
+    padding: 8pt !important;
+    break-inside: avoid;
+  }
+  .directions {
+    padding: 0 !important;
+  }
+  .directions h2 {
+    font-size: 16pt !important;
+    margin: 15pt 0 7pt !important;
+    break-after: avoid;
+  }
+  .directions p {
+    font-size: 9pt !important;
+    color: #000 !important;
+  }
+  .turn-list {
+    padding-left: 20pt !important;
+  }
+  .turn-list li {
+    break-inside: avoid;
+    border-color: #aaa !important;
+  }
+  .turn-step {
+    background: none !important;
+    padding: 9pt 4pt !important;
+    color: #000 !important;
+    outline: none !important;
+  }
+  .turn-step strong {
+    font-size: 11pt !important;
+  }
+  .turn-step > span:last-child {
+    font-size: 9pt !important;
+    color: #000 !important;
+  }
+  .turn-step .step-distance {
+    font-size: 8pt !important;
+    color: #000 !important;
+  }
+  a {
+    text-decoration: none !important;
+    color: #000 !important;
+  }
+  .hero {
+    display: block !important;
+    min-height: 0 !important;
+    background: none !important;
+    color: black !important;
+  }
+  .hero-copy {
+    padding: 15pt 0 !important;
+  }
+  .hero h1 {
+    font-size: 28pt !important;
+  }
+  .hero h1 em,
+  .hero-intro,
+  .hero .eyebrow {
+    color: black !important;
+  }
+  .landscape,
+  .hero .button {
+    display: none !important;
+  }
+  .collection {
+    padding: 15pt 0 !important;
+  }
+  .tour-cards {
+    display: block !important;
+  }
+  .tour-card {
+    break-inside: avoid;
+    margin-bottom: 10pt;
+  }
+}

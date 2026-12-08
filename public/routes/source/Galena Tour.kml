@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Galena Tour</name>
+    <Style id="icon-seq2-0-0-0288D1-labelson-nodesc">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-1.png</href>
+        </Icon>
+      </IconStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="icon-seq2-0-1-0288D1-labelson-nodesc">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-2.png</href>
+        </Icon>
+      </IconStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="icon-seq2-0-2-0288D1-labelson-nodesc">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-3.png</href>
+        </Icon>
+      </IconStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="icon-seq2-0-3-0288D1-labelson-nodesc">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-4.png</href>
+        </Icon>
+      </IconStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="icon-seq2-0-4-0288D1-labelson-nodesc">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-5.png</href>
+        </Icon>
+      </IconStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Style id="icon-seq2-0-5-0288D1-labelson-nodesc">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>images/icon-6.png</href>
+        </Icon>
+      </IconStyle>
+      <BalloonStyle>
+        <text><![CDATA[<h3>$[name]</h3>]]></text>
+      </BalloonStyle>
+    </Style>
+    <Placemark>
+      <name>DeSoto House Hotel</name>
+      <styleUrl>#icon-seq2-0-0-0288D1-labelson-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          -90.4296417,42.41466,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>East Galena Town Hall</name>
+      <styleUrl>#icon-seq2-0-1-0288D1-labelson-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          -90.4281869,42.4123805,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Galena Municipal Swimming Pool</name>
+      <styleUrl>#icon-seq2-0-2-0288D1-labelson-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          -90.414229,42.4169951,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name><![CDATA[Palace Campground & RV Resort]]></name>
+      <styleUrl>#icon-seq2-0-3-0288D1-labelson-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          -90.4494661,42.4349538,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name><![CDATA[Country Inn & Suites by Radisson, Galena, IL]]></name>
+      <styleUrl>#icon-seq2-0-4-0288D1-labelson-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          -90.4495203,42.4374125,0
+        </coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name><![CDATA[Wyndham Garden Galena Hotel & Day Spa]]></name>
+      <styleUrl>#icon-seq2-0-5-0288D1-labelson-nodesc</styleUrl>
+      <Point>
+        <coordinates>
+          -90.4516035,42.4385037,0
+        </coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

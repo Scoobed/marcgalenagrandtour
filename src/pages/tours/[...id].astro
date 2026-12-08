@@ -1,0 +1,50 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+import TourMap from '../../components/TourMap.astro';
+import { withBase } from '../../lib/tours';
+export async function getStaticPaths() {
+  return (await getCollection('tours')).map((tour) => {
+    if (!existsSync(resolve('public', tour.data.kmlFile.slice(1)))) {
+      throw new Error(`Missing KML for ${tour.id}: ${tour.data.kmlFile}`);
+    }
+    return { params: { id: tour.id }, props: { tour } };
+  });
+}
+interface Props {
+  tour: CollectionEntry<'tours'>;
+}
+const { tour } = Astro.props;
+const { Content } = await render(tour);
+---
+
+<Layout
+  title={tour.data.title}
+  description={tour.data.subtitle}
+  printLayout={tour.data.printLayout}
+>
+  <section class="tour-heading">
+    <a class="back-link" href={withBase('/')}>
+      ← All tour guides
+    </a>
+    <p class="eyebrow">
+      {tour.data.kind === 'basecamp'
+        ? 'ARRIVAL & ESSENTIALS'
+        : tour.data.demonstration
+          ? 'THE SCENIC ROUTE · DEMONSTRATION'
+          : 'THE SCENIC ROUTE'}
+    </p>
+    <h1>{tour.data.title}</h1>
+    <p class="subtitle">{tour.data.subtitle}</p>
+    <div class="tour-meta">
+      <span>{tour.data.totalDistance}</span>
+      <span>{tour.data.estimatedTime}</span>
+      <span>Print-friendly guide</span>
+    </div>
+  </section>
+  <TourMap tour={tour.data} tourId={tour.id} markdown={tour.body ?? ''}>
+    <Content />
+  </TourMap>
+</Layout>
