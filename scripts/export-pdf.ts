@@ -11,16 +11,34 @@ const { values } = parseArgs({
     tour: { type: 'string' },
     output: { type: 'string' },
     'turn-maps': { type: 'boolean' },
+    route: { type: 'string' },
   },
 });
 const id = values.tour || 'galena-to-potosi';
 const tour = loadTours().find((tour) => tour.id === id);
 if (!tour) throw new Error(`Unknown tour ${id}.`);
-const includeTurns = Boolean(values['turn-maps'] && tour.data.turnMapAppendix);
+const route = values.route;
+const includeTurns = Boolean(
+  values['turn-maps'] &&
+  tour.data.turnMapAppendix &&
+  (!tour.data.generatedDirections || route),
+);
+if (
+  route &&
+  (!tour.data.generatedDirections ||
+    !tour.data.legendItems.some(
+      (item: { id: string; lineStyle?: string }) =>
+        item.id === route && item.lineStyle,
+    ))
+) {
+  throw new Error(
+    'Choose a generated direction route category, such as outbound-scenic, outbound-direct, or return.',
+  );
+}
 const output = resolve(
   values.output ||
     process.env.OUTPUT ||
-    `artifacts/${id}-${includeTurns ? 'turns' : 'guide'}.pdf`,
+    `artifacts/${id}-${route ? `${route}-` : ''}${includeTurns ? 'turns' : 'guide'}.pdf`,
 );
 const port = await new Promise<number>((resolvePort, reject) => {
   const server = createServer();
@@ -86,9 +104,12 @@ try {
   await page.evaluate(() => {
     window.print = () => {};
   });
-  await page
-    .locator(includeTurns ? '[data-print-turns]' : '[data-print]')
-    .click();
+  const printSelector = route
+    ? `button[data-print-route="${route}"]${includeTurns ? '[data-with-turn-maps]' : ':not([data-with-turn-maps])'}`
+    : includeTurns
+      ? '[data-print-turns]'
+      : '[data-print]';
+  await page.locator(printSelector).click();
   await page.waitForFunction(
     () =>
       ['ready', 'error'].includes(

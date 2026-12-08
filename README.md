@@ -54,6 +54,63 @@ The import is a local snapshot; it is not refreshed automatically at build time.
 
 The handout's approximate distances/timing are retained as supplied; its segment totals do not exactly match its headline totals. One US-61 → CR-HH transition has no supplied coordinate and remains text-only. No independent road survey or current opening-hours verification is implied.
 
+### Farewell dinner routes
+
+`src/content/tours/farewell-dinner.md` adds the Thursday, May 20 farewell dinner at Chestnut Mountain Resort, 6 PM–8:30 PM, with a link from the event schedule. Its saved map has **two alternative outbound routes**, not two consecutive legs:
+
+- **Great River Road outbound:** red solid line, including the Casper Bluff and River/Sand Hill source landmarks.
+- **Direct outbound:** blue solid line, labeled “Shortest” in the original export.
+- **Return to Galena:** a separate green dashed line to DeSoto House Hotel.
+
+Route buttons isolate one option in the interactive map; **Show all locations** restores the full view. The two-page Letter-landscape printout includes all three lines and an explicit color/pattern legend, even if one route was isolated on screen. Shared roads can overlap.
+
+The source export contains geometry and places but no written driving maneuvers or travel times. The site now includes **draft, automatically generated directions** for all three routes, recovered by matching the saved trace to OpenStreetMap roads with OSRM—not by asking for a new shortest route. Every list and route-specific PDF remains labeled **DRAFT — organizer review required**. The scenic access-spur movement that could not be resolved reliably is a marked manual-instructions step, not a guessed turn. Unnamed resort/connector roads are also flagged.
+
+The original full export and supplied NetworkLink are archived under `public/routes/imports/farewell-dinner-*`. The normalized `public/routes/farewell-dinner.kml` preserves all 1,640 line coordinates, keeps the four original base locations, and removes duplicate directions-layer pins. To refresh from a newly exported full KML:
+
+```sh
+node scripts/import-farewell-dinner.ts --source /path/to/full-export.kml --wrapper "/path/to/original-link.kml"
+make directions TOUR=farewell-dinner
+make maps TOUR=farewell-dinner
+make verify
+make pdf TOUR=farewell-dinner
+```
+
+The generic NetworkLink resolver also accepts Google My Maps `/maps/d/u/0/kml`-style links, while keeping the same HTTPS/Google-host restrictions.
+
+### Generate or refresh dinner directions
+
+```sh
+make directions TOUR=farewell-dinner
+make maps TOUR=farewell-dinner
+make verify
+```
+
+Directions are an explicit authoring step. The generator uses at most 10 simplified trace coordinates per request, with overlapping sections, at no more than one request per second. It caches all OSRM responses under `data/directions/farewell-dinner/matches/` and writes a source-fingerprinted `manifest.json`. Re-running the command uses those cached responses; regular builds and CI make no matching requests.
+
+Checks reject dropped trace points, excessive snapping, low confidence, gaps, reversed travel order, and geometry that deviates from the complete saved KML. Maneuvers from overlapping sections are merged, artificial chunk departures/arrivals are removed, and distances are approximate miles/feet along the source line. The original KML coordinates are never replaced. A matcher-collapsed access spur is explicitly marked for manual instructions; a shape check is not proof of safe or legal property access.
+
+Generated instructions are not field-verified. An organizer must confirm entrances, parking access, turnarounds, street names, access restrictions, and current conditions before distribution. `draft` means the automated matching checks passed, not organizer approval; `needs-review` additionally marks unresolved maneuvers. The data validator does not accept a field-approved status.
+
+To intentionally request new road-matching results rather than reuse snapshots, run `make refresh-directions TOUR=farewell-dinner`, then regenerate maps and review every changed step. The default service is the free FOSSGIS OSRM endpoint; `DIRECTIONS_MATCH_URL` can select another HTTPS OSRM matching service without URL-embedded credentials. Public service limits and availability apply. Attribution and a map-issue link appear with the drafts.
+
+Enable this workflow for a reviewed source route using `generatedDirections: true`, `turnMapAppendix: true`, `kind: driving`, and `printLayout: letter-landscape`. Give route legend entries a `lineStyle`, and optionally add a `directionNotes` mapping from route category to organizer-review notes. Keep generated manifests, cached responses, road extracts, and SVGs in the repository.
+
+### Print one dinner route
+
+The top print button preserves the two-page route-comparison guide. Each draft route section has:
+
+- **Print this route:** that route's numbered directions and full-page map, with other alternatives omitted.
+- **Print this route with turn maps:** the same route plus its own close-up cards. The scenic manual-review step has a review card instead of a fabricated map/instruction.
+
+```sh
+make pdf TOUR=farewell-dinner ROUTE=outbound-scenic
+make pdf TOUR=farewell-dinner ROUTE=outbound-direct
+make pdf TOUR=farewell-dinner ROUTE=return
+```
+
+These save route-specific `*-turns.pdf` files under `artifacts/`. After a build, `npm run pdf:preview -- --tour farewell-dinner --route outbound-direct` exports the directions/map without turn cards; add `--turn-maps` for cards. Without `ROUTE`, the dinner command still exports the original comparison guide.
+
 ## Visual references and program content
 
 The supplied `IMG_1882.HEIC`–`IMG_1888.HEIC` booklet photographs informed the cream-paper newspaper design, serif masthead, ruled columns, burgundy/gold accents, Model A theme, and event overview for **May 16–20, 2027**. Only a web-sized, metadata-stripped crop of the supplied event poster is published at `public/images/galena-tour-poster.jpg`; full registration pages and contact details are not published.
@@ -178,6 +235,8 @@ make refresh-maps TOUR=river-loop
 
 The public Overpass service is best-effort. If it returns an error, retry later; previously generated maps remain available. `OVERPASS_URL` may select another HTTPS Overpass endpoint or your own instance. No API key or paid service is required, and CI never calls this endpoint.
 
+**“Missing turn maps” during authoring:** generate directions first (for a generated-directions guide), then run `make maps TOUR=your-tour`. If the main Overpass service returns HTTP 502, a public alternative is `OVERPASS_URL=https://overpass.private.coffee/api/interpreter make maps TOUR=your-tour`. Include the generated `public/turn-maps/` assets and cached `data/turn-maps/` extract in your repository. Do not disable freshness checks to hide missing or stale maps.
+
 ### Export a PDF from the command line
 
 ```sh
@@ -187,7 +246,7 @@ make pdf TOUR=galena-basecamp
 
 `make pdf` builds first, starts an isolated temporary preview server, waits for print assets, writes a PDF under ignored `artifacts/`, and shuts its server down. It does not interrupt an existing development server. Run `make browser-setup` once if Chromium is missing. The Potosi output is `artifacts/galena-to-potosi-turns.pdf`; Galena has no turn appendix and remains a two-page guide.
 
-The equivalent command after a build is `npm run pdf:preview -- --tour galena-to-potosi --turn-maps`. Omit `--turn-maps` for the compact export, or provide `--output /path/to/file.pdf`. Because page 2 still uses OpenStreetMap tiles, full PDF preparation needs internet access. The appendix itself uses only local SVG files and makes no map-service requests.
+The equivalent command after a build is `npm run pdf:preview -- --tour galena-to-potosi --turn-maps`. Omit `--turn-maps` for the compact export, use `--route` for a dinner direction sequence, or provide `--output /path/to/file.pdf`. Because page 2 still uses OpenStreetMap tiles, full PDF preparation needs internet access. The appendix itself uses only local SVG files and makes no map-service requests.
 
 ### KML categories and supported geometry
 
@@ -208,6 +267,8 @@ For predictable exports, explicitly add:
 Unknown categories do not disappear. Names, addresses, callouts, and descriptions are inserted as text, not executable HTML. Remote styles, NetworkLinks, GroundOverlays, polygons, `gx:Track`, and KMZ archives are not supported. Export as KML, not KMZ. Separate LineStrings remain separate; the parser never joins unrelated lines.
 
 LineStrings can use the same `category` metadata as markers: their category's legend color and visibility toggle apply to the line too. A NetworkLink-only file produces a helpful error; download the actual linked KML once and store it locally. Browser fetches never follow arbitrary embedded NetworkLinks.
+
+For route legend entries, set `lineStyle: solid` or `lineStyle: dashed`. The interactive map, full-page print map, and route keys use that entry's actual color and pattern; there is no fixed red/blue assumption. An optional `printNote` overrides the full-page map's route-choice note. A Markdown button with `data-focus-route="the-category-id"` can isolate a route option; these controls are hidden in print.
 
 ### Export from Google My Maps
 
@@ -276,6 +337,7 @@ Map backgrounds are internet-dependent third-party services: OpenStreetMap, Open
 - `src/lib/turns.ts` — shared extraction and freshness checks
 - `scripts/turn-maps.ts`, `data/turn-maps/`, `public/turn-maps/` — cached OSM street diagrams
 - `Makefile`, `scripts/add-tour.ts`, `scripts/export-pdf.ts` — authoring and rebuild commands
+- `scripts/generate-directions.ts`, `scripts/lib/matching.ts`, `data/directions/` — cached route matching, integrity checks, and draft maneuvers
 - `.github/workflows/deploy.yml` — GitHub Pages deployment
 
 Both compact guides use **two US Letter landscape pages**. Potosi page 1 has the full outbound/return directions, compact static overview, stop notes and QR code; page 2 has a full-width OpenStreetMap with roads, place names, saved outbound/return KML lines, club-sign markers, and required attribution. **Print with turn maps** additionally appends four card pages for Potosi. Galena page 1 has the arrival notes and addresses, followed by its full-page locations map. All categories appear in print even if hidden on screen.

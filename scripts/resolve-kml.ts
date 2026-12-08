@@ -26,7 +26,7 @@ const mid = supplied.searchParams.get('mid');
 if (
   supplied.protocol !== 'https:' ||
   !['www.google.com', 'google.com'].includes(supplied.hostname) ||
-  supplied.pathname !== '/maps/d/kml' ||
+  !/^\/maps\/d\/(?:u\/\d+\/)?kml$/.test(supplied.pathname) ||
   !mid ||
   !/^[A-Za-z0-9_-]+$/.test(mid)
 ) {

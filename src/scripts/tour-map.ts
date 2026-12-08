@@ -3,6 +3,8 @@ import 'leaflet/dist/leaflet.css';
 import { parseKML, type RouteData } from '../lib/kml';
 import { iconSVG } from '../lib/icons';
 import type { Coordinate, LegendItem } from '../lib/tours';
+import { routeStyle } from '../lib/tours';
+import { projectToLine } from '../lib/route-geometry';
 
 class TourMap extends HTMLElement {
   private map?: L.Map;
@@ -14,10 +16,13 @@ class TourMap extends HTMLElement {
   private printMap?: L.Map;
   private printPromise?: Promise<void>;
   private printReady = false;
+  private printReadyFor = '';
 
-  private async prepareTurnImages(): Promise<void> {
+  private async prepareTurnImages(scope = 'overview'): Promise<void> {
     const images = Array.from(
       this.querySelectorAll<HTMLImageElement>('[data-turn-map-src]'),
+    ).filter(
+      (image) => scope === 'overview' || image.dataset.turnMapRoute === scope,
     );
     let timeout: number | undefined;
     try {
@@ -53,9 +58,10 @@ class TourMap extends HTMLElement {
     void this.initialize();
   }
 
-  private preparePrintMap(): Promise<void> {
+  private preparePrintMap(scope = 'overview'): Promise<void> {
     if (!this.querySelector('[data-print-map]')) return Promise.resolve();
-    if (this.printReady) return Promise.resolve();
+    if (this.printReady && this.printReadyFor === scope)
+      return Promise.resolve();
     if (this.printPromise) return this.printPromise;
     if (!this.routeData)
       return Promise.reject(
@@ -63,19 +69,44 @@ class TourMap extends HTMLElement {
           'Wait for the tour route to finish loading, then try Print again.',
         ),
       );
-    this.printPromise = this.loadPrintMap().finally(() => {
+    this.printPromise = this.loadPrintMap(scope).finally(() => {
       this.printPromise = undefined;
     });
     return this.printPromise;
   }
 
-  private async loadPrintMap(): Promise<void> {
+  private applyPrintScope(scope: string) {
+    if (
+      scope !== 'overview' &&
+      !this.routeData?.lines.some((line) => line.category === scope)
+    )
+      throw new Error('The requested saved route is unavailable.');
+    this.dataset.printRoute = scope;
+    document.body.dataset.printRoute = scope;
+    this.querySelectorAll<HTMLElement>('[data-direction-route]').forEach(
+      (section) => {
+        section.dataset.printSelected = String(
+          scope === section.dataset.directionRoute,
+        );
+      },
+    );
+    this.querySelectorAll<HTMLElement>('[data-appendix-route]').forEach(
+      (section) => {
+        section.dataset.printSelected = String(
+          scope === section.dataset.appendixRoute,
+        );
+      },
+    );
+  }
+
+  private async loadPrintMap(scope: string): Promise<void> {
     const canvas = this.querySelector<HTMLElement>('[data-print-map]')!;
     const sheet = this.querySelector<HTMLElement>('.expanded-print-map')!;
     const message = this.querySelector<HTMLElement>(
       '[data-print-map-message]',
     )!;
     sheet.dataset.ready = 'false';
+    this.printReady = false;
     message.textContent = 'Preparing printable OpenStreetMap…';
     this.printMap?.remove();
     const map = L.map(canvas, {
@@ -93,24 +124,62 @@ class TourMap extends HTMLElement {
     });
     this.printMap = map;
     const bounds = L.latLngBounds([]);
-    this.routeData!.lines.forEach((line) => {
-      const color =
-        this.legend.find((item) => item.id === line.category)?.color ??
-        '#a61c24';
-      const dashed = line.category === 'return';
+    const lines = this.routeData!.lines.filter(
+      (line) => scope === 'overview' || line.category === scope,
+    );
+    const waypoints = this.routeData!.waypoints.filter(
+      (point) =>
+        scope === 'overview' ||
+        lines.some(
+          (line) =>
+            projectToLine(point.coordinate, line.coordinates).distance < 100,
+        ),
+    );
+    const allowedCategories = new Set([
+      ...lines.map((line) => line.category),
+      ...waypoints.map((point) => point.category),
+    ]);
+    this.querySelectorAll<HTMLElement>('[data-key-category]').forEach(
+      (item) => {
+        item.hidden =
+          scope !== 'overview' &&
+          !allowedCategories.has(item.dataset.keyCategory!);
+      },
+    );
+    const label = this.legend.find((item) => item.id === scope)?.label ?? scope;
+    const labels: Record<string, string> = {
+      'data-print-map-title': `${this.dataset.title} · ${label} — DRAFT`,
+      'data-print-map-summary':
+        'Saved route only · Draft instructions — organizer approval required',
+      'data-print-map-note':
+        'DRAFT — organizer review required. Confirm access, entrances, parking, and any marked maneuver before travel.',
+      'data-print-map-context': `Only ${label} and nearby source locations are shown. Other route options are omitted from this printout. Matching uses cached OpenStreetMap data, not a field survey.`,
+    };
+    for (const [attribute, text] of Object.entries(labels)) {
+      const node = this.querySelector<HTMLElement>(`[${attribute}]`);
+      if (node)
+        node.textContent =
+          scope === 'overview'
+            ? (node.dataset.overviewText ?? node.textContent)
+            : text;
+    }
+    lines.forEach((line) => {
+      const { color, dashArray } = routeStyle(line.category, this.legend);
       L.polyline(line.coordinates, {
         color: '#fff',
         weight: 7,
         opacity: 0.9,
+        dashArray,
+        lineCap: dashArray ? 'butt' : 'round',
       }).addTo(map);
       L.polyline(line.coordinates, {
         color,
         weight: 4,
-        dashArray: dashed ? '9 6' : undefined,
+        dashArray,
       }).addTo(map);
       line.coordinates.forEach((point) => bounds.extend(point));
     });
-    this.routeData!.waypoints.forEach((point) => {
+    waypoints.forEach((point) => {
       bounds.extend(point.coordinate);
       const category = this.legend.find((item) => item.id === point.category);
       if (category) {
@@ -180,6 +249,7 @@ class TourMap extends HTMLElement {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       );
       this.printReady = true;
+      this.printReadyFor = scope;
       sheet.dataset.ready = 'true';
     } catch (error) {
       message.textContent =
@@ -198,6 +268,7 @@ class TourMap extends HTMLElement {
     this.printMap?.remove();
     this.printMap = undefined;
     this.printReady = false;
+    this.printReadyFor = '';
     this.map = undefined;
   }
 
@@ -205,15 +276,24 @@ class TourMap extends HTMLElement {
     if (this.map) return;
     const canvas = this.querySelector<HTMLElement>('[data-map]')!;
     const status = this.querySelector<HTMLElement>('[data-status]')!;
+    this.querySelectorAll<HTMLElement>(
+      '[data-print-map-title], [data-print-map-summary], [data-print-map-note], [data-print-map-context]',
+    ).forEach((node) => {
+      node.dataset.overviewText =
+        node.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    });
     const printButtons = Array.from(
       this.querySelectorAll<HTMLButtonElement>(
-        '[data-print], [data-print-turns]',
+        '[data-print], [data-print-turns], button[data-print-route]',
       ),
     );
     printButtons.forEach((printButton) =>
       printButton.addEventListener('click', async () => {
         const label = printButton.textContent;
-        const includeTurns = printButton.hasAttribute('data-print-turns');
+        const includeTurns =
+          printButton.hasAttribute('data-print-turns') ||
+          printButton.hasAttribute('data-with-turn-maps');
+        const scope = printButton.dataset.printRoute ?? 'overview';
         this.dataset.printAppendix = String(includeTurns);
         this.dataset.printState = 'loading';
         printButtons.forEach((button) => {
@@ -221,8 +301,9 @@ class TourMap extends HTMLElement {
         });
         printButton.textContent = 'Preparing print maps…';
         try {
-          if (includeTurns) await this.prepareTurnImages();
-          await this.preparePrintMap();
+          this.applyPrintScope(scope);
+          if (includeTurns) await this.prepareTurnImages(scope);
+          await this.preparePrintMap(scope);
           this.dataset.printState = 'ready';
           window.print();
         } catch (error) {
@@ -240,7 +321,9 @@ class TourMap extends HTMLElement {
       }),
     );
     const beforePrint = () => {
-      void this.preparePrintMap().catch(() => {});
+      void this.preparePrintMap(this.dataset.printRoute ?? 'overview').catch(
+        () => {},
+      );
     };
     window.addEventListener('beforeprint', beforePrint);
     this.cleanup.push(() =>
@@ -349,18 +432,20 @@ class TourMap extends HTMLElement {
       legend.forEach((item) => groups.set(item.id, L.layerGroup().addTo(map)));
       const bounds = L.latLngBounds([]);
       route.lines.forEach((line) => {
-        const color =
-          legend.find((item) => item.id === line.category)?.color ?? '#a61c24';
+        const { color, dashArray } = routeStyle(line.category, legend);
         const layer = groups.get(line.category) ?? map;
         L.polyline(line.coordinates, {
           color: '#fff',
           weight: 8,
           opacity: 0.9,
+          dashArray,
+          lineCap: dashArray ? 'butt' : 'round',
         }).addTo(layer);
         const routeLine = L.polyline(line.coordinates, {
           color,
           weight: 4,
           opacity: 1,
+          dashArray,
         }).addTo(layer);
         const title = document.createElement('span');
         title.textContent = line.name || 'Tour route';
@@ -397,17 +482,17 @@ class TourMap extends HTMLElement {
         }).toString();
         destination.href = url.href;
         destination.textContent =
-          'Direct GPS to this location (not the scenic route) ↗';
+          'Direct GPS to this location (route may differ) ↗';
         destination.target = '_blank';
         destination.rel = 'noopener noreferrer';
         popup.append(destination);
         if (this.dataset.scenicMap) {
           const warning = document.createElement('p');
           warning.textContent =
-            'GPS can recalculate away from the club route. Follow the written turns or open the custom scenic map.';
+            'GPS can recalculate away from the saved route. Follow organizer-provided instructions or open the saved tour map.';
           const scenic = document.createElement('a');
           scenic.href = this.dataset.scenicMap;
-          scenic.textContent = 'Open custom scenic map ↗';
+          scenic.textContent = 'Open saved tour map ↗';
           scenic.target = '_blank';
           scenic.rel = 'noopener noreferrer';
           popup.append(warning, scenic);
@@ -431,16 +516,70 @@ class TourMap extends HTMLElement {
         }
         bounds.extend(waypoint.coordinate);
       });
-      const fit = () =>
+      const updateLegend = () =>
+        this.querySelectorAll<HTMLButtonElement>('[data-category]').forEach(
+          (button) => {
+            const group = groups.get(button.dataset.category!);
+            if (group)
+              button.setAttribute('aria-pressed', String(map.hasLayer(group)));
+          },
+        );
+      const fit = () => {
+        groups.forEach((group) => group.addTo(map));
+        updateLegend();
+        this.dataset.activeRoute = 'all';
         map.fitBounds(bounds, {
           padding: [36, 36],
           maxZoom: 14,
           animate: false,
         });
+      };
       fit();
       const fitButton = this.querySelector<HTMLButtonElement>('[data-fit]')!;
       fitButton.disabled = false;
-      fitButton.addEventListener('click', fit);
+      fitButton.addEventListener('click', () => {
+        fit();
+        status.textContent = 'All saved routes and mapped places are shown.';
+      });
+      const routeCategories = new Set(route.lines.map((line) => line.category));
+      this.querySelectorAll<HTMLButtonElement>('[data-focus-route]').forEach(
+        (button) => {
+          const category = button.dataset.focusRoute!;
+          const selected = route.lines.filter(
+            (line) => line.category === category,
+          );
+          if (!groups.has(category) || !selected.length) return;
+          button.disabled = false;
+          button.addEventListener('click', () => {
+            routeCategories.forEach((id) => {
+              const group = groups.get(id);
+              if (!group) return;
+              if (id === category) group.addTo(map);
+              else map.removeLayer(group);
+            });
+            updateLegend();
+            this.dataset.activeRoute = category;
+            const selectedBounds = L.latLngBounds([]);
+            selected.forEach((line) =>
+              line.coordinates.forEach((point) => selectedBounds.extend(point)),
+            );
+            map.fitBounds(selectedBounds, {
+              padding: [36, 36],
+              maxZoom: 14,
+              animate: false,
+            });
+            status.textContent = `Showing ${legend.find((item) => item.id === category)?.label ?? 'the selected route'}. Other route lines are hidden; mapped places remain available. Use Show all locations to restore them.`;
+            if (window.matchMedia('(max-width: 850px)').matches)
+              canvas.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                  .matches
+                  ? 'instant'
+                  : 'smooth',
+                block: 'center',
+              });
+          });
+        },
+      );
       this.querySelectorAll<HTMLButtonElement>('[data-category]').forEach(
         (button) => {
           const group = groups.get(button.dataset.category!);

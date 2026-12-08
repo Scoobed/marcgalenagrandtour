@@ -22,7 +22,7 @@ const tours = (await getCollection('tours')).sort(
   <div class="newspaper-masthead">
     <p>Extra! Extra! Take the long way round.</p>
     <h1>
-      The Galena <em>Touring Gazette</em>
+      The Galena Guardian <em>- Touring Gazette</em>
     </h1>
     <div>
       <span>MODEL A RESTORERS CLUB</span>
@@ -142,6 +142,14 @@ const tours = (await getCollection('tours')).sort(
                     )}
                     {activity.note && (
                       <span class="activity-note">{activity.note}</span>
+                    )}
+                    {activity.guideId && (
+                      <a
+                        class="activity-guide"
+                        href={withBase(`/tours/${activity.guideId}/`)}
+                      >
+                        View dinner routes ↗
+                      </a>
                     )}
                   </div>
                 </li>

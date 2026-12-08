@@ -14,6 +14,7 @@ export interface TurnStep {
   note: string;
   coordinate: Coordinate | null;
   radius: number;
+  color?: string;
 }
 export interface TurnMapManifest {
   version: number;
@@ -36,6 +37,9 @@ export function extractTurns(markdown: string): TurnStep[] {
           `Direction ${index + 1} needs a data-turn button or .turn-step element.`,
         );
       const section = item.closest('.route-leg');
+      const color = section?.getAttribute('data-route-color');
+      if (color && !/^#[0-9a-fA-F]{6}$/.test(color))
+        throw new Error('Route-map colors must be six-digit hex values.');
       const legNumber = (counts.get(section) ?? 0) + 1;
       counts.set(section, legNumber);
       const lat = node.getAttribute('data-lat');
@@ -80,6 +84,7 @@ export function extractTurns(markdown: string): TurnStep[] {
         note,
         coordinate,
         radius,
+        ...(color ? { color } : {}),
       };
     });
   } finally {

@@ -4,8 +4,15 @@ import matter from 'gray-matter';
 import { JSDOM } from 'jsdom';
 import { parseKML } from '../../src/lib/kml.ts';
 import type { LegendItem } from '../../src/lib/tours.ts';
+import {
+  directionsMarkup,
+  readSavedDirections,
+} from '../../src/lib/directions.ts';
 
-export function loadTours(root = process.cwd()) {
+export function loadTours(
+  root = process.cwd(),
+  includeGeneratedDirections = true,
+) {
   const directory = resolve(root, 'src/content/tours');
   return readdirSync(directory)
     .filter((file) => file.endsWith('.md'))
@@ -16,14 +23,28 @@ export function loadTours(root = process.cwd()) {
       if (!/^\/routes\/[a-zA-Z0-9/_-]+\.kml$/.test(parsed.data.kmlFile ?? '')) {
         throw new Error(`Invalid local KML path for ${id}.`);
       }
+      const kml = readFileSync(
+        resolve(root, `public${parsed.data.kmlFile}`),
+        'utf8',
+      );
+      const generated =
+        includeGeneratedDirections && parsed.data.generatedDirections
+          ? directionsMarkup(
+              readSavedDirections(
+                id,
+                kml,
+                parsed.data.legendItems,
+                parsed.data.directionNotes ?? {},
+                root,
+              ),
+            )
+          : '';
       return {
         id,
-        body: parsed.content,
+        body: parsed.content + generated,
+        authoredBody: parsed.content,
         data: parsed.data,
-        kml: readFileSync(
-          resolve(root, `public${parsed.data.kmlFile}`),
-          'utf8',
-        ),
+        kml,
       };
     });
 }

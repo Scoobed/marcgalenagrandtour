@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/editorial.css';
 import '../styles/route-sheet.css';
 import '../styles/turn-appendix.css';
+import '../styles/generated-directions.css';
 import { withBase } from '../lib/tours';
 import { eventName } from '../data/event';
 interface Props {
@@ -34,13 +35,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       Skip to content
     </a>
     <header class="site-header">
-      <a class="brand" href={withBase('/')}>
+      <a
+        class="brand"
+        href={withBase('/')}
+        aria-label={
+          '"A" Grant Tour of Galena — 2027 National Tour and Membership Meet'
+        }
+      >
         <span class="brand-mark" aria-hidden="true">
           G
         </span>
-        <span>
-          GALENA <b>GRAND TOUR</b>
-          <small>MARC · MAY 16–20, 2027 · GALENA, ILLINOIS</small>
+        <span class="brand-copy">
+          <span class="brand-title">
+            "A" Gran<s class="brand-crossout">d</s>t Tour of Galena
+          </span>
+          <small>2027 National Tour and Membership Meet</small>
         </span>
       </a>
       <nav aria-label="Main">

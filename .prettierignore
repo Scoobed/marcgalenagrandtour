@@ -5,6 +5,7 @@ public/routes/
 public/images/
 public/turn-maps/
 data/turn-maps/
+data/directions/
 artifacts/
 test-results/
 playwright-report/

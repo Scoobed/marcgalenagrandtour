@@ -20,10 +20,12 @@ legendItems:
     label: Outbound route
     iconType: flag
     color: '#a61c24'
+    lineStyle: solid
   - id: return
     label: Return route
     iconType: flag
     color: '#245c9a'
+    lineStyle: dashed
   - id: club-sign
     label: 'CLUB SIGN!'
     iconType: warning
@@ -60,7 +62,7 @@ legendItems:
 <li><button data-turn data-lat="42.453356" data-lng="-90.457252"><strong>WI-80 South / IL-84 · 11.3 mi → Left on US-20</strong></button></li>
 <li><button data-turn data-lat="42.416674" data-lng="-90.429017"><strong>US-20 · 1.7 mi → Arrive back in Galena</strong></button></li>
 </ol>
-<aside class="lunch-note"><h3>Lunch &amp; museum stop</h3><p>Potosi Pub &amp; National Brewery Museum, <b>209 S Main St, Potosi, WI.</b> The handout notes that gift shops and the winery across the street are often closed mid-week, and guided brewery tours run Saturdays only. Confirm current hours before departure.</p></aside>
+<aside class="lunch-note"><h3>Lunch &amp; museum stop</h3><p>Potosi Pub &amp; National Brewery Museum, <b>209 S Main St, Potosi, WI.</b> Gift shops and the winery across the street are often closed mid-week, and guided brewery tours run Saturdays only. Confirm current hours before departure.</p></aside>
 </section>
 </div>
 <p class="source-note">Directions and approximate mileage: supplied MARC 2027 Potosi handout. Map geometry and turn coordinates: your custom My Maps export. No coordinate was supplied for the US-61 → CR-HH transition, so that step is intentionally text-only. The source’s segment distances do not exactly match its headline totals; treat all mileage and timing as approximate.</p>

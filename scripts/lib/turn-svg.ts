@@ -113,7 +113,8 @@ export function renderTurnSVG(
     (line) => !step.category || line.category === step.category,
   )) {
     const points = line.coordinates.map((point) => project(point[0], point[1]));
-    const color = line.category === 'return' ? '#245c9a' : '#a61c24';
+    const color =
+      step.color ?? (line.category === 'return' ? '#245c9a' : '#a61c24');
     parts.push(
       `<path d="${path(points)}" fill="none" stroke="#fff" stroke-width="7"/>`,
     );

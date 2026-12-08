@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "fingerprint": "dfd0df95a0977d728ba2a27a3ee99060214c574287dd746a2c4b8a17a00c0dc0",
+  "generatedAt": "2026-12-08T19:05:32.527Z",
+  "source": "https://routing.openstreetmap.de/routed-car/match/v1/driving",
+  "routes": [
+    {
+      "category": "outbound-scenic",
+      "label": "Great River Road outbound",
+      "color": "#a61c24",
+      "status": "needs-review",
+      "distanceMeters": 16833.686184706323,
+      "warnings": [
+        "Confirm the intended Casper Bluff entrance spur, any stop, and a safe legal turnaround with the organizer.",
+        "Confirm departure and resort parking access; the saved route endpoints are not necessarily building entrances.",
+        "A short access-spur or turnaround maneuver was collapsed by the matcher. Obtain manual instructions for the marked step before following this route."
+      ],
+      "steps": [
+        {
+          "instruction": "Start near DeSoto House Hotel on South Commerce Street.",
+          "note": "Begin at the saved route departure point; confirm your exit from parking and initial travel direction.",
+          "coordinate": [
+            42.414557,
+            -90.429373
+          ],
+          "progressMeters": 0,
+          "distanceMeters": 0,
+          "type": "depart"
+        },
+        {
+          "instruction": "Turn right onto Green Street.",
+          "note": "",
+          "coordinate": [
+            42.41438,
+            -90.429484
+          ],
+          "progressMeters": 20.94936577125607,
+          "distanceMeters": 20.94936577125607,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn left onto South Main Street.",
+          "note": "",
+          "coordinate": [
+            42.414527,
+            -90.430122
+          ],
+          "progressMeters": 70.90518818533289,
+          "distanceMeters": 49.95582241407682,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn left onto Decatur Street.",
+          "note": "",
+          "coordinate": [
+            42.410738,
+            -90.431578
+          ],
+          "progressMeters": 510.4264909927886,
+          "distanceMeters": 439.52130280745575,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn right onto 4th Street.",
+          "note": "",
+          "coordinate": [
+            42.410021,
+            -90.426287
+          ],
+          "progressMeters": 954.5866209997521,
+          "distanceMeters": 444.16013000696347,
+          "type": "turn"
+        },
+        {
+          "instruction": "Keep left at the fork onto North Blackjack Road.",
+          "note": "",
+          "coordinate": [
+            42.408467,
+            -90.426555
+          ],
+          "progressMeters": 1130.2090269720704,
+          "distanceMeters": 175.62240597231835,
+          "type": "fork"
+        },
+        {
+          "instruction": "Turn right onto North Pilot Knob Road.",
+          "note": "",
+          "coordinate": [
+            42.389192,
+            -90.40747
+          ],
+          "progressMeters": 4358.443113079451,
+          "distanceMeters": 3228.234086107381,
+          "type": "turn"
+        },
+        {
+          "instruction": "Continue slightly left on North Pilot Knob Road.",
+          "note": "",
+          "coordinate": [
+            42.37961,
+            -90.417649
+          ],
+          "progressMeters": 5747.593191303197,
+          "distanceMeters": 1389.1500782237463,
+          "type": "continue"
+        },
+        {
+          "instruction": "MANUAL INSTRUCTIONS REQUIRED: short access spur or turnaround.",
+          "note": "The saved route visits an access spur and returns to this junction, but the matcher collapsed its movement. Confirm entry, any stop, a legal turnaround, and rejoining instructions with the organizer.",
+          "coordinate": null,
+          "progressMeters": 8177.349871039357,
+          "distanceMeters": 2429.7566797361596,
+          "type": "gap"
+        },
+        {
+          "instruction": "Continue straight on South River Road.",
+          "note": "",
+          "coordinate": [
+            42.357406,
+            -90.417298
+          ],
+          "progressMeters": 8635.149682353704,
+          "distanceMeters": 457.7998113143467,
+          "type": "new name"
+        },
+        {
+          "instruction": "Continue left on South River Road.",
+          "note": "",
+          "coordinate": [
+            42.342522,
+            -90.406841
+          ],
+          "progressMeters": 10673.67325112923,
+          "distanceMeters": 2038.5235687755267,
+          "type": "continue"
+        },
+        {
+          "instruction": "Turn left onto West Sand Hill Road.",
+          "note": "",
+          "coordinate": [
+            42.334873,
+            -90.399938
+          ],
+          "progressMeters": 11745.369874874868,
+          "distanceMeters": 1071.6966237456381,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn sharply right onto South Blackjack Road.",
+          "note": "",
+          "coordinate": [
+            42.336609,
+            -90.390762
+          ],
+          "progressMeters": 12654.182820327873,
+          "distanceMeters": 908.8129454530044,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn right onto South Blanding Road.",
+          "note": "",
+          "coordinate": [
+            42.321979,
+            -90.373761
+          ],
+          "progressMeters": 14982.538005403247,
+          "distanceMeters": 2328.355185075374,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn right onto West Chestnut Mt Road.",
+          "note": "",
+          "coordinate": [
+            42.320403,
+            -90.374554
+          ],
+          "progressMeters": 15187.347112063862,
+          "distanceMeters": 204.80910666061573,
+          "type": "turn"
+        },
+        {
+          "instruction": "Keep right at the fork onto West Chestnut Mountain Road.",
+          "note": "",
+          "coordinate": [
+            42.319244,
+            -90.390333
+          ],
+          "progressMeters": 16523.414258982026,
+          "distanceMeters": 1336.0671469181634,
+          "type": "fork"
+        },
+        {
+          "instruction": "Arrive at the saved endpoint for Chestnut Mountain Resort.",
+          "note": "Confirm the authorized entrance and parking with the organizer.",
+          "coordinate": [
+            42.318864,
+            -90.393458
+          ],
+          "progressMeters": 16833.624757384063,
+          "distanceMeters": 310.21049840203705,
+          "type": "arrive"
+        }
+      ],
+      "checks": [
+        {
+          "chunk": 0,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.985902721,
+          "deviationMeters": 9.799557900283707
+        },
+        {
+          "chunk": 1,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9814913406,
+          "deviationMeters": 9.495376943353119
+        },
+        {
+          "chunk": 2,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9838104637,
+          "deviationMeters": 9.870478850327004
+        },
+        {
+          "chunk": 3,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9825151101,
+          "deviationMeters": 9.870478850327004
+        },
+        {
+          "chunk": 4,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9817671275,
+          "deviationMeters": 9.631448897932549
+        },
+        {
+          "chunk": 5,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9820981885,
+          "deviationMeters": 9.70838145171267
+        },
+        {
+          "chunk": 6,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9846996382,
+          "deviationMeters": 19.296431112027445
+        },
+        {
+          "chunk": 7,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9855072185,
+          "deviationMeters": 9.357858568784513
+        },
+        {
+          "chunk": 8,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9813963212,
+          "deviationMeters": 9.393860918466256
+        },
+        {
+          "chunk": 9,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9852422681,
+          "deviationMeters": 9.640019056643656
+        },
+        {
+          "chunk": 10,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9852007308,
+          "deviationMeters": 9.358841545160622
+        },
+        {
+          "chunk": 11,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9818056314,
+          "deviationMeters": 9.350977522946852
+        },
+        {
+          "chunk": 12,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9836434205,
+          "deviationMeters": 9.35892927494879
+        },
+        {
+          "chunk": 13,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9851553178,
+          "deviationMeters": 9.35892927494879
+        }
+      ]
+    },
+    {
+      "category": "outbound-direct",
+      "label": "Direct outbound",
+      "color": "#245c9a",
+      "status": "draft",
+      "distanceMeters": 14826.095618686584,
+      "warnings": [
+        "This is the source map’s “Shortest” option, not a guarantee of the fastest route under current conditions.",
+        "Confirm departure and resort parking access before using these draft directions."
+      ],
+      "steps": [
+        {
+          "instruction": "Start near DeSoto House Hotel on South Commerce Street.",
+          "note": "Begin at the saved route departure point; confirm your exit from parking and initial travel direction.",
+          "coordinate": [
+            42.414557,
+            -90.429373
+          ],
+          "progressMeters": 0,
+          "distanceMeters": 0,
+          "type": "depart"
+        },
+        {
+          "instruction": "Turn right onto Green Street.",
+          "note": "",
+          "coordinate": [
+            42.41438,
+            -90.429484
+          ],
+          "progressMeters": 20.94936577125607,
+          "distanceMeters": 20.94936577125607,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn left onto South Main Street.",
+          "note": "",
+          "coordinate": [
+            42.414527,
+            -90.430122
+          ],
+          "progressMeters": 70.90518818533289,
+          "distanceMeters": 49.95582241407682,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn left onto Decatur Street.",
+          "note": "",
+          "coordinate": [
+            42.410738,
+            -90.431578
+          ],
+          "progressMeters": 510.4264909927886,
+          "distanceMeters": 439.52130280745575,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn right onto 4th Street.",
+          "note": "",
+          "coordinate": [
+            42.410021,
+            -90.426287
+          ],
+          "progressMeters": 954.5866209997521,
+          "distanceMeters": 444.16013000696347,
+          "type": "turn"
+        },
+        {
+          "instruction": "Keep left at the fork onto North Blackjack Road.",
+          "note": "",
+          "coordinate": [
+            42.408467,
+            -90.426555
+          ],
+          "progressMeters": 1130.2090269720704,
+          "distanceMeters": 175.62240597231835,
+          "type": "fork"
+        },
+        {
+          "instruction": "Turn right onto South Blanding Road.",
+          "note": "",
+          "coordinate": [
+            42.321979,
+            -90.373761
+          ],
+          "progressMeters": 12974.983841602538,
+          "distanceMeters": 11844.774814630468,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn right onto West Chestnut Mt Road.",
+          "note": "",
+          "coordinate": [
+            42.320403,
+            -90.374554
+          ],
+          "progressMeters": 13179.78523592094,
+          "distanceMeters": 204.80139431840144,
+          "type": "turn"
+        },
+        {
+          "instruction": "Keep right at the fork onto West Chestnut Mountain Road.",
+          "note": "",
+          "coordinate": [
+            42.319244,
+            -90.390333
+          ],
+          "progressMeters": 14515.898176323011,
+          "distanceMeters": 1336.1129404020721,
+          "type": "fork"
+        },
+        {
+          "instruction": "Arrive at the saved endpoint for Chestnut Mountain Resort.",
+          "note": "Confirm the authorized entrance and parking with the organizer.",
+          "coordinate": [
+            42.318864,
+            -90.393458
+          ],
+          "progressMeters": 14826.034191364319,
+          "distanceMeters": 310.1360150413075,
+          "type": "arrive"
+        }
+      ],
+      "checks": [
+        {
+          "chunk": 0,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.985902721,
+          "deviationMeters": 9.799557900283707
+        },
+        {
+          "chunk": 1,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9814913406,
+          "deviationMeters": 9.495376943353119
+        },
+        {
+          "chunk": 2,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9836478613,
+          "deviationMeters": 9.870478850327004
+        },
+        {
+          "chunk": 3,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9820520225,
+          "deviationMeters": 9.870478850327004
+        },
+        {
+          "chunk": 4,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9829535098,
+          "deviationMeters": 9.912554103407771
+        },
+        {
+          "chunk": 5,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9827628211,
+          "deviationMeters": 10.034841330559171
+        },
+        {
+          "chunk": 6,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9828048583,
+          "deviationMeters": 9.989109228688342
+        },
+        {
+          "chunk": 7,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9842018907,
+          "deviationMeters": 9.596597525113754
+        },
+        {
+          "chunk": 8,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9820753631,
+          "deviationMeters": 9.358841545160622
+        },
+        {
+          "chunk": 9,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9823942444,
+          "deviationMeters": 9.350977522946852
+        },
+        {
+          "chunk": 10,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9827230266,
+          "deviationMeters": 9.115281763380297
+        },
+        {
+          "chunk": 11,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9859598408,
+          "deviationMeters": 9.115281763380297
+        }
+      ]
+    },
+    {
+      "category": "return",
+      "label": "Return to Galena",
+      "color": "#28633d",
+      "status": "needs-review",
+      "distanceMeters": 14810.432778608669,
+      "warnings": [
+        "Use this separate saved return route; do not assume the scenic outbound route should be reversed.",
+        "Confirm the resort exit and hotel arrival/parking arrangements with the organizer."
+      ],
+      "steps": [
+        {
+          "instruction": "Start near Chestnut Mountain Resort on the unnamed road shown on the map.",
+          "note": "Begin at the saved route departure point; confirm your exit from parking and initial travel direction.",
+          "coordinate": [
+            42.318864,
+            -90.393458
+          ],
+          "progressMeters": 0.06142732226480859,
+          "distanceMeters": 0.06142732226480859,
+          "type": "depart"
+        },
+        {
+          "instruction": "Continue straight on West Chestnut Mountain Road.",
+          "note": "",
+          "coordinate": [
+            42.319001,
+            -90.393345
+          ],
+          "progressMeters": 17.82577788229682,
+          "distanceMeters": 17.76435056003201,
+          "type": "new name"
+        },
+        {
+          "instruction": "Continue straight on West Chestnut Mt Road.",
+          "note": "",
+          "coordinate": [
+            42.319244,
+            -90.390333
+          ],
+          "progressMeters": 310.1974423635716,
+          "distanceMeters": 292.3716644812748,
+          "type": "new name"
+        },
+        {
+          "instruction": "Turn left onto South Blanding Road.",
+          "note": "",
+          "coordinate": [
+            42.320403,
+            -90.374554
+          ],
+          "progressMeters": 1645.0372088785539,
+          "distanceMeters": 1334.8397665149823,
+          "type": "end of road"
+        },
+        {
+          "instruction": "Turn left onto South Blackjack Road.",
+          "note": "",
+          "coordinate": [
+            42.321979,
+            -90.373761
+          ],
+          "progressMeters": 1851.1117770840506,
+          "distanceMeters": 206.0745682054967,
+          "type": "turn"
+        },
+        {
+          "instruction": "Continue straight on 4th Street.",
+          "note": "",
+          "coordinate": [
+            42.408467,
+            -90.426555
+          ],
+          "progressMeters": 13695.910459173743,
+          "distanceMeters": 11844.798682089693,
+          "type": "new name"
+        },
+        {
+          "instruction": "Turn left onto Decatur Street.",
+          "note": "",
+          "coordinate": [
+            42.410021,
+            -90.426287
+          ],
+          "progressMeters": 13871.53286514606,
+          "distanceMeters": 175.6224059723172,
+          "type": "turn"
+        },
+        {
+          "instruction": "Take the right exit onto the unnamed road shown on the map.",
+          "note": "Street name unavailable; confirm access-spur entry, any turnaround, and rejoining instructions with the organizer.",
+          "coordinate": [
+            42.410676,
+            -90.431356
+          ],
+          "progressMeters": 14294.930147152718,
+          "distanceMeters": 423.3972820066574,
+          "type": "off ramp"
+        },
+        {
+          "instruction": "Turn right onto South Main Street.",
+          "note": "",
+          "coordinate": [
+            42.410876,
+            -90.431463
+          ],
+          "progressMeters": 14318.643614195656,
+          "distanceMeters": 23.713467042938646,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn right onto Warren Street.",
+          "note": "",
+          "coordinate": [
+            42.413945,
+            -90.430343
+          ],
+          "progressMeters": 14672.012804724693,
+          "distanceMeters": 353.36919052903613,
+          "type": "turn"
+        },
+        {
+          "instruction": "Turn left onto South Commerce Street.",
+          "note": "",
+          "coordinate": [
+            42.413815,
+            -90.429717
+          ],
+          "progressMeters": 14722.283095249772,
+          "distanceMeters": 50.27029052507896,
+          "type": "turn"
+        },
+        {
+          "instruction": "Arrive at the saved endpoint for DeSoto House Hotel.",
+          "note": "Confirm the authorized entrance and parking with the organizer.",
+          "coordinate": [
+            42.414557,
+            -90.429373
+          ],
+          "progressMeters": 14810.432778608669,
+          "distanceMeters": 88.14968335889716,
+          "type": "arrive"
+        }
+      ],
+      "checks": [
+        {
+          "chunk": 0,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9837704036,
+          "deviationMeters": 9.115281763380297
+        },
+        {
+          "chunk": 1,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9841412556,
+          "deviationMeters": 8.986421198922597
+        },
+        {
+          "chunk": 2,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9809331137,
+          "deviationMeters": 9.350977522946852
+        },
+        {
+          "chunk": 3,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9839793106,
+          "deviationMeters": 9.358841545160622
+        },
+        {
+          "chunk": 4,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9832856421,
+          "deviationMeters": 9.989109228688342
+        },
+        {
+          "chunk": 5,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9826450499,
+          "deviationMeters": 10.034841330559171
+        },
+        {
+          "chunk": 6,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9835123272,
+          "deviationMeters": 10.034841330559171
+        },
+        {
+          "chunk": 7,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9825742917,
+          "deviationMeters": 9.364906919755082
+        },
+        {
+          "chunk": 8,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.983121524,
+          "deviationMeters": 9.870478850327004
+        },
+        {
+          "chunk": 9,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9828872378,
+          "deviationMeters": 9.495376943353119
+        },
+        {
+          "chunk": 10,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.9804188947,
+          "deviationMeters": 9.588801168368756
+        },
+        {
+          "chunk": 11,
+          "accepted": true,
+          "reason": "Coverage, snap distance, confidence and ordered shape checks passed.",
+          "confidence": 0.985296512,
+          "deviationMeters": 9.588801168368756
+        }
+      ]
+    }
+  ]
+}

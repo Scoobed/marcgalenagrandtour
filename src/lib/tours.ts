@@ -6,7 +6,20 @@ export interface LegendItem {
   label: string;
   iconType: IconType;
   color: string;
+  lineStyle?: 'solid' | 'dashed';
   kmlStyles: string[];
+}
+
+export function routeStyle(category: string, legend: LegendItem[]) {
+  const item = legend.find((item) => item.id === category);
+  return {
+    color: item?.color ?? '#a61c24',
+    dashArray:
+      item?.lineStyle === 'dashed' ||
+      (!item?.lineStyle && category === 'return')
+        ? '9 6'
+        : undefined,
+  };
 }
 
 export function withBase(

@@ -8,6 +8,7 @@ interface Activity {
   time?: string;
   location?: string;
   note?: string;
+  guideId?: string;
 }
 interface ProgramDay {
   day: string;
@@ -151,6 +152,7 @@ export const program: ProgramDay[] = [
         title: 'Farewell Dinner',
         time: '6 PM–8:30 PM',
         location: 'Chestnut Mountain Resort',
+        guideId: 'farewell-dinner',
       },
     ],
   },

@@ -25,6 +25,9 @@ test('Potosi prints directions then an expanded map on two US Letter landscape p
   page,
 }) => {
   await page.goto(`${base}/tours/galena-to-potosi/`);
+  await expect(page.locator('.lunch-note p')).toHaveText(
+    'Potosi Pub & National Brewery Museum, 209 S Main St, Potosi, WI. Gift shops and the winery across the street are often closed mid-week, and guided brewery tours run Saturdays only. Confirm current hours before departure.',
+  );
   await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
   await page.getByRole('button', { name: 'CLUB SIGN!', exact: true }).click();
   await page.evaluate(() => {
@@ -137,8 +140,26 @@ test('collection automatically lists all tours', async ({ page }) => {
     'en_US',
   );
   await expect(
-    page.getByRole('heading', { name: 'The Galena Touring Gazette' }),
+    page.getByRole('heading', {
+      name: 'The Galena Guardian - Touring Gazette',
+    }),
   ).toBeVisible();
+  const brand = page.locator('.site-header .brand');
+  await expect(brand.locator('.brand-mark')).toHaveText('G');
+  await expect(brand.locator('.brand-title')).toHaveText(
+    '"A" Grandt Tour of Galena',
+  );
+  await expect(brand.locator('small')).toHaveText(
+    '2027 National Tour and Membership Meet',
+  );
+  await expect(brand).toHaveAccessibleName(
+    '"A" Grant Tour of Galena — 2027 National Tour and Membership Meet',
+  );
+  await expect(brand.locator('.brand-crossout')).toHaveText('d');
+  await expect(brand.locator('.brand-crossout')).toHaveCSS(
+    'text-decoration-line',
+    'line-through',
+  );
   await expect(page.locator('.program-list > li')).toHaveCount(5);
   await expect(page.locator('.program-activities > li')).toHaveCount(25);
   await expect(
@@ -272,6 +293,9 @@ test('mobile stacks the map and directions without horizontal overflow', async (
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+  const logo = await page.locator('.brand-mark').boundingBox();
+  expect(logo).not.toBeNull();
+  expect(logo!.width).toBeCloseTo(logo!.height, 0);
   await page.screenshot({
     path: 'test-results/home-mobile.png',
     fullPage: true,

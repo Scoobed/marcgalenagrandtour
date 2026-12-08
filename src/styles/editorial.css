@@ -50,6 +50,11 @@
 .activity-note {
   font-style: italic;
 }
+.activity-guide {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 12px;
+}
 .edition-line {
   display: flex;
   justify-content: space-between;
@@ -62,6 +67,37 @@
 .newspaper-masthead {
   text-align: center;
   padding: 23px 0 0;
+}
+.site-header .brand {
+  min-width: 0;
+  letter-spacing: 0;
+}
+.brand-mark {
+  flex-shrink: 0;
+}
+.brand-copy {
+  display: block;
+  min-width: 0;
+}
+.site-header .brand-title {
+  display: block;
+  font:
+    700 clamp(18px, 2.1vw, 26px)/1.2 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.site-header .brand-copy small {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.brand-crossout {
+  text-decoration-line: line-through;
+  text-decoration-color: #a61c24;
+  text-decoration-thickness: 0.12em;
+  text-decoration-skip-ink: none;
 }
 .newspaper-masthead > p {
   font:
@@ -324,6 +360,16 @@
   }
 }
 @media (max-width: 700px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .site-header .brand {
+    flex-basis: 100%;
+  }
+  .site-header nav {
+    margin-left: auto;
+  }
   .edition-line {
     font-size: 8px;
   }

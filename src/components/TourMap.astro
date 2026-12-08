@@ -1,9 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { navigationLinks, withBase } from '../lib/tours';
-import { iconSVG } from '../lib/icons';
+import { iconSVG, routeSVG } from '../lib/icons';
 import QRCode from 'qrcode';
 import TurnAppendix from './TurnAppendix.astro';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { directionsMarkup, readSavedDirections } from '../lib/directions';
 interface Props {
   tour: CollectionEntry<'tours'>['data'];
   tourId: string;
@@ -12,6 +15,17 @@ interface Props {
 const { tour, tourId, markdown } = Astro.props;
 const links = navigationLinks(tour.navigation);
 const scenicMap = tour.navigation.scenicMapUrl;
+const savedDirections = tour.generatedDirections
+  ? readSavedDirections(
+      tourId,
+      readFileSync(resolve(`public${tour.kmlFile}`), 'utf8'),
+      tour.legendItems,
+      tour.directionNotes,
+    )
+  : undefined;
+const generatedMarkup = savedDirections
+  ? directionsMarkup(savedDirections)
+  : '';
 const qr = scenicMap
   ? await QRCode.toString(scenicMap, {
       type: 'svg',
@@ -25,6 +39,9 @@ const qr = scenicMap
   data-route={withBase(tour.kmlFile)}
   data-legend={JSON.stringify(tour.legendItems)}
   data-scenic-map={scenicMap}
+  data-title={tour.title}
+  data-print-route="overview"
+  data-generated-directions={String(tour.generatedDirections)}
 >
   <div class="tour-toolbar">
     <div>
@@ -37,7 +54,7 @@ const qr = scenicMap
           ? 'Print Letter landscape sheet'
           : 'Print route sheet'}
       </button>
-      {tour.turnMapAppendix && (
+      {tour.turnMapAppendix && !tour.generatedDirections && (
         <button type="button" class="button button-outline" data-print-turns>
           Print with turn maps
         </button>
@@ -77,6 +94,12 @@ const qr = scenicMap
           [data-print-turns] {
             display: none !important;
           }
+          [data-focus-route] {
+            display: none !important;
+          }
+          button[data-print-route] {
+            display: none !important;
+          }
         </style>
         <p class="route-notice">
           Enable JavaScript for the interactive map. All locations and
@@ -97,9 +120,16 @@ const qr = scenicMap
                 disabled
               >
                 <span
-                  class="legend-icon"
+                  class:list={[
+                    'legend-icon',
+                    { 'route-line-key': item.lineStyle },
+                  ]}
                   style={`--marker-color:${item.color}`}
-                  set:html={iconSVG(item.iconType)}
+                  set:html={
+                    item.lineStyle
+                      ? routeSVG(item.lineStyle)
+                      : iconSVG(item.iconType)
+                  }
                 />
                 <span>{item.label}</span>
                 <span class="legend-state" aria-hidden="true">
@@ -122,12 +152,13 @@ const qr = scenicMap
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open scenic route in My Maps ↗
+              Open saved tour in My Maps ↗
             </a>
             <p>
-              <strong>Keep the scenic route:</strong> My Maps shows the saved
-              club route; it does not provide voice-guided navigation along it.
-              Follow the written turns and CLUB SIGN! markers.
+              <strong>Keep the saved route:</strong> My Maps shows the saved
+              route options; it does not provide voice-guided navigation along
+              them. Follow organizer-provided instructions and current road
+              signs.
             </p>
           </div>
         )}
@@ -158,6 +189,7 @@ const qr = scenicMap
     </section>
     <section class="directions" aria-label="Locations and route sheet">
       <slot />
+      {generatedMarkup && <Fragment set:html={generatedMarkup} />}
     </section>
   </div>
   {(tour.printMap || scenicMap) && (
@@ -172,11 +204,11 @@ const qr = scenicMap
         />
       )}
       <div class="print-route-notes">
-        <strong>Follow the scenic route, not a GPS shortcut.</strong>
+        <strong>Follow the saved tour, not a GPS shortcut.</strong>
         <p>
-          Use the written turns and club signs. Google/Apple GPS can recalculate
-          a shorter or faster route; My Maps shows the saved route without voice
-          guidance.
+          Use organizer-provided instructions and current road signs.
+          Google/Apple GPS can recalculate a shorter or faster route; My Maps
+          shows the saved routes without voice guidance.
         </p>
         {scenicMap && (
           <a href={scenicMap}>{scenicMap.replace('https://www.', '')}</a>
@@ -189,7 +221,7 @@ const qr = scenicMap
       {qr && (
         <div class="print-qr">
           <div set:html={qr} />
-          <span>Scan for the custom scenic map</span>
+          <span>Scan for the saved tour map</span>
         </div>
       )}
     </div>
@@ -205,16 +237,32 @@ const qr = scenicMap
     >
       <header>
         <div>
-          <h2>
+          <h2 data-print-map-title>
             {tour.title} ·{' '}
             {tour.kind === 'basecamp' ? 'Locations map' : 'Route map'}
           </h2>
-          <p>
+          <p data-print-map-summary>
             {tour.totalDistance} ·{' '}
             {tour.kind === 'basecamp'
               ? 'Hotels, registration, parking and camping'
-              : 'Saved scenic route — not a GPS shortcut'}
+              : 'Saved route options — not recalculated GPS'}
           </p>
+          <ul class="expanded-map-key" aria-label="Printed map legend">
+            {tour.legendItems.map((item) => (
+              <li data-key-category={item.id}>
+                <span
+                  class="expanded-key-icon"
+                  style={`color:${item.color}`}
+                  set:html={
+                    item.lineStyle
+                      ? routeSVG(item.lineStyle)
+                      : iconSVG(item.iconType)
+                  }
+                />
+                <span>{item.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         {qr && (
           <div class="expanded-map-qr">
@@ -240,15 +288,16 @@ const qr = scenicMap
         </p>
       </div>
       <footer>
-        <strong>
-          {tour.kind === 'basecamp'
-            ? 'Use the location notes on page 1 for addresses and arrival information.'
-            : 'Overview only — use the directions on page 1 for turns and CLUB SIGN! locations.'}
+        <strong data-print-map-note>
+          {tour.printNote ??
+            (tour.kind === 'basecamp'
+              ? 'Use the location notes on page 1 for addresses and arrival information.'
+              : 'Overview only — use the route notes on page 1 and follow current road signs.')}
         </strong>
-        <p>
+        <p data-print-map-context>
           {tour.kind === 'basecamp'
             ? 'OpenStreetMap roads and place names with the supplied event locations. Independent destinations — no connecting driving route is implied.'
-            : 'OpenStreetMap roads and place names with the saved KML route. Red: outbound. Blue dashed: return. Follow page 1 for club signs and exact turns.'}
+            : 'OpenStreetMap roads and place names with the saved KML routes. Use the map legend above to identify each line. Shared roads can overlap; all saved route lines are included in print.'}
         </p>
         {scenicMap && <a href={scenicMap}>{scenicMap}</a>}
       </footer>
@@ -258,8 +307,10 @@ const qr = scenicMap
     <TurnAppendix
       tourId={tourId}
       title={tour.title}
-      markdown={markdown}
+      markdown={markdown + generatedMarkup}
       kmlFile={tour.kmlFile}
+      groupByRoute={tour.generatedDirections}
+      draft={tour.generatedDirections}
     />
   )}
 </tour-map>

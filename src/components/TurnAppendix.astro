@@ -8,33 +8,53 @@ interface Props {
   title: string;
   markdown: string;
   kmlFile: string;
+  groupByRoute?: boolean;
+  draft?: boolean;
 }
-const { tourId, title, markdown, kmlFile } = Astro.props;
+const {
+  tourId,
+  title,
+  markdown,
+  kmlFile,
+  groupByRoute = false,
+  draft = false,
+} = Astro.props;
 const steps = extractTurns(markdown);
 const manifest = readTurnMapManifest(
   tourId,
   steps,
   readFileSync(resolve(`public${kmlFile}`), 'utf8'),
 );
-const pages = Array.from({ length: Math.ceil(steps.length / 4) }, (_, index) =>
-  steps.slice(index * 4, index * 4 + 4),
+const groups = groupByRoute
+  ? [...new Set(steps.map((step) => step.category))].map((category) =>
+      steps.filter((step) => step.category === category),
+    )
+  : [steps];
+const pages = groups.flatMap((group) =>
+  Array.from({ length: Math.ceil(group.length / 4) }, (_, index) => ({
+    steps: group.slice(index * 4, index * 4 + 4),
+    category: groupByRoute ? group[0]!.category : undefined,
+    number: index + 1,
+    total: Math.ceil(group.length / 4),
+  })),
 );
 ---
 
 <div class="turn-map-appendix" aria-label="Step-by-step driving map appendix">
-  {pages.map((page, pageIndex) => (
+  {pages.map((page) => (
     <section
       class="turn-appendix-page"
-      aria-label={`Turn-map appendix ${pageIndex + 1} of ${pages.length}`}
+      aria-label={`Turn-map appendix ${page.number} of ${page.total}`}
+      data-appendix-route={page.category}
     >
       <header class="turn-appendix-header">
         <h2>{title} · Turn-by-turn maps</h2>
         <span>
-          Appendix {pageIndex + 1} / {pages.length}
+          {draft ? 'DRAFT · ' : ''}Appendix {page.number} / {page.total}
         </span>
       </header>
       <div class="turn-card-grid">
-        {page.map((step) => {
+        {page.steps.map((step) => {
           const image = manifest.steps[step.number - 1]?.image;
           return (
             <article class="turn-card" data-turn-card={step.id}>
@@ -48,17 +68,22 @@ const pages = Array.from({ length: Math.ceil(steps.length / 4) }, (_, index) =>
               {image ? (
                 <img
                   data-turn-map-src={withBase(image)}
+                  data-turn-map-route={step.category}
                   width="600"
                   height="220"
-                  alt={`North-up street close-up for ${step.title}. The circle marks the supplied turn location.`}
+                  alt={`North-up street close-up for ${step.title}. The circle marks ${draft ? 'a map-matched draft location requiring review' : 'the supplied turn location'}.`}
                 />
               ) : (
                 <div class="turn-map-unavailable">
-                  <strong>Turn location not supplied</strong>
+                  <strong>
+                    {draft
+                      ? 'Manual route instruction required'
+                      : 'Turn location not supplied'}
+                  </strong>
                   <p>
-                    No coordinate was provided for this step. Follow the written
-                    instruction and road signs; no intersection has been
-                    guessed.
+                    {draft
+                      ? 'The matching result does not provide a reliable maneuver for this step. Obtain organizer-reviewed instructions; no turn or intersection has been guessed.'
+                      : 'No coordinate was provided for this step. Follow the written instruction and road signs; no intersection has been guessed.'}
                   </p>
                 </div>
               )}
@@ -67,10 +92,17 @@ const pages = Array.from({ length: Math.ceil(steps.length / 4) }, (_, index) =>
         })}
       </div>
       <footer class="turn-appendix-footer">
-        North is up · Circle = supplied turn coordinate · Arrows follow saved
-        KML geometry, not a recalculated route · Streets © OpenStreetMap
-        contributors (ODbL), openstreetmap.org/copyright · Follow club signs and
-        current conditions.
+        {draft && (
+          <strong>
+            DRAFT — organizer review required. Entrances, access spurs, and
+            unnamed-road maneuvers are not field-verified.{' '}
+          </strong>
+        )}
+        North is up · Circle ={' '}
+        {draft ? 'map-matched draft location' : 'supplied turn coordinate'} ·
+        Arrows follow saved KML geometry, not a recalculated route · Streets ©
+        OpenStreetMap contributors (ODbL), openstreetmap.org/copyright · Follow
+        posted signs and current conditions.
       </footer>
     </section>
   ))}

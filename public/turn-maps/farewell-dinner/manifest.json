@@ -1,0 +1,200 @@
+{
+  "version": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "fingerprint": "9ff37cffeb76e34ebc41ef501936d82ff8539704bfb0c1443d563e1620e8006f",
+      "image": "/turn-maps/farewell-dinner/step-01.svg"
+    },
+    {
+      "id": "step-02",
+      "fingerprint": "ad4b9902ab43d9fbb826b21378f89437f83d5418a21ed38652ceb4890a2b911d",
+      "image": "/turn-maps/farewell-dinner/step-02.svg"
+    },
+    {
+      "id": "step-03",
+      "fingerprint": "d3fab000f3e6b6c66ca3ae70e710c0ad4706974d7fa3ec2bb48c90afd9088aec",
+      "image": "/turn-maps/farewell-dinner/step-03.svg"
+    },
+    {
+      "id": "step-04",
+      "fingerprint": "3a0ea1bd0653664b8c0e809f2c5550462b77997c1747e1dbbca754e9a1bff410",
+      "image": "/turn-maps/farewell-dinner/step-04.svg"
+    },
+    {
+      "id": "step-05",
+      "fingerprint": "31fbbc31cca680fef8717be86c1506089c30b65408bac5b2e49da43ef53f286c",
+      "image": "/turn-maps/farewell-dinner/step-05.svg"
+    },
+    {
+      "id": "step-06",
+      "fingerprint": "74763e58c57a85c30f295dc884262992ebfe7e352f67bd6c4f306c889e041f64",
+      "image": "/turn-maps/farewell-dinner/step-06.svg"
+    },
+    {
+      "id": "step-07",
+      "fingerprint": "49b98245a15128b549c3f48d3b092944c381a8052137e7824f01a9eeef1eeb44",
+      "image": "/turn-maps/farewell-dinner/step-07.svg"
+    },
+    {
+      "id": "step-08",
+      "fingerprint": "f1538951a80b5ba7e11f8cbe70f7fb4601089af8dcbb7a7c4db7145814fc21d6",
+      "image": "/turn-maps/farewell-dinner/step-08.svg"
+    },
+    {
+      "id": "step-09",
+      "fingerprint": "3336415ae148dc198da65e97f47db03822eeefbc4425032582e5de933434f534",
+      "image": null
+    },
+    {
+      "id": "step-10",
+      "fingerprint": "db2ff684b8688eb1447351325e760fb558a9031e151caaf3c23e8c816206eb9b",
+      "image": "/turn-maps/farewell-dinner/step-10.svg"
+    },
+    {
+      "id": "step-11",
+      "fingerprint": "e4434d4bf4d07406f56d0b15f250751d740a84a9809ff82d12cadaf7fdcf4a81",
+      "image": "/turn-maps/farewell-dinner/step-11.svg"
+    },
+    {
+      "id": "step-12",
+      "fingerprint": "5e53fce27a91e75b375f9f9c57549de38916ddb59085866df7dbaa2da9d442df",
+      "image": "/turn-maps/farewell-dinner/step-12.svg"
+    },
+    {
+      "id": "step-13",
+      "fingerprint": "d0e64e86121a0f2788c9bb6db384c6d1c76e8ef8079694082bbaac8a99b2bbe6",
+      "image": "/turn-maps/farewell-dinner/step-13.svg"
+    },
+    {
+      "id": "step-14",
+      "fingerprint": "89af676a804850a87040565307810373ed062569e8a01f421efcfeb00a2b310a",
+      "image": "/turn-maps/farewell-dinner/step-14.svg"
+    },
+    {
+      "id": "step-15",
+      "fingerprint": "36d0418c127143bc9be7491ac74196819056eaa47bc2f7ded70b7bd836f2bcad",
+      "image": "/turn-maps/farewell-dinner/step-15.svg"
+    },
+    {
+      "id": "step-16",
+      "fingerprint": "25791f3f141f2a45101d9c7c11897586727993d03ed6e6cc3307ae8a7ea13209",
+      "image": "/turn-maps/farewell-dinner/step-16.svg"
+    },
+    {
+      "id": "step-17",
+      "fingerprint": "b275611c6e6592252c82da4f04b4a3284d38abed3f6d594047f92872f2c0fd6a",
+      "image": "/turn-maps/farewell-dinner/step-17.svg"
+    },
+    {
+      "id": "step-18",
+      "fingerprint": "b3d4eb7b2f3055ae47b0993496f9b66ab895a142e47d09fe9348bca8058fa504",
+      "image": "/turn-maps/farewell-dinner/step-18.svg"
+    },
+    {
+      "id": "step-19",
+      "fingerprint": "77097e6e48e0bb48d4dff3102622b9b1d01ea3474ea6a7b0cf343067cafbbb6d",
+      "image": "/turn-maps/farewell-dinner/step-19.svg"
+    },
+    {
+      "id": "step-20",
+      "fingerprint": "035114830d5f52a1b925557822b74992989f39a71ecf67ec60cb7bc33afce880",
+      "image": "/turn-maps/farewell-dinner/step-20.svg"
+    },
+    {
+      "id": "step-21",
+      "fingerprint": "5b745e1481da8f37a07193bf0df45f8e118e1b4605565ea8a53825b444e93885",
+      "image": "/turn-maps/farewell-dinner/step-21.svg"
+    },
+    {
+      "id": "step-22",
+      "fingerprint": "37bd51c58f723d9b0897576d2a15d8c6b2982ee04678680ebb117e3ac3bf910e",
+      "image": "/turn-maps/farewell-dinner/step-22.svg"
+    },
+    {
+      "id": "step-23",
+      "fingerprint": "89acef79bbc420cef26f3dbc964fdae7cff8beb1be5d8dd2bbb92fd6c2fccc81",
+      "image": "/turn-maps/farewell-dinner/step-23.svg"
+    },
+    {
+      "id": "step-24",
+      "fingerprint": "dc60fd75d30cbf39e436262919a33d384f2e216e8ee693cf343e63ec9bd226b1",
+      "image": "/turn-maps/farewell-dinner/step-24.svg"
+    },
+    {
+      "id": "step-25",
+      "fingerprint": "deb7dd73bbf418318f93bd40d796efde28e14d9bf9541e525d41cc850306ae37",
+      "image": "/turn-maps/farewell-dinner/step-25.svg"
+    },
+    {
+      "id": "step-26",
+      "fingerprint": "a86c33920ad7de9dbe72da4ecefc07441afa7ac37f92b5d3b350f8e0e947b669",
+      "image": "/turn-maps/farewell-dinner/step-26.svg"
+    },
+    {
+      "id": "step-27",
+      "fingerprint": "2a16cfb76540ead7b06981c7feed2dd657d56053f8c44008e437b198bde6bbcb",
+      "image": "/turn-maps/farewell-dinner/step-27.svg"
+    },
+    {
+      "id": "step-28",
+      "fingerprint": "1be8a73bb4e9f42beb18a6c0f3bef09b1d634cb42254ad568f771fe782892787",
+      "image": "/turn-maps/farewell-dinner/step-28.svg"
+    },
+    {
+      "id": "step-29",
+      "fingerprint": "95bd4fc42f9f71cabaf6ad4fc374f7d126170f20c5ba7b991194f2d4e9eeaf31",
+      "image": "/turn-maps/farewell-dinner/step-29.svg"
+    },
+    {
+      "id": "step-30",
+      "fingerprint": "51c929fb01e9bcc8b7cfd14b2c11a31d4f0d8e605749abcde202b2f4fb8b1292",
+      "image": "/turn-maps/farewell-dinner/step-30.svg"
+    },
+    {
+      "id": "step-31",
+      "fingerprint": "e990fe2262793582c500d1dd9a58009a848affe1b373a278a7917a4c1d17edd4",
+      "image": "/turn-maps/farewell-dinner/step-31.svg"
+    },
+    {
+      "id": "step-32",
+      "fingerprint": "902eb0326d4834a6788ee234c90778d15eb634f15cc6b59b848a2842cbd51f64",
+      "image": "/turn-maps/farewell-dinner/step-32.svg"
+    },
+    {
+      "id": "step-33",
+      "fingerprint": "4b7a0d691b8fa4ac7e86ebd41f18957c2c07989e0a7b83ccf0488e303ffc82d7",
+      "image": "/turn-maps/farewell-dinner/step-33.svg"
+    },
+    {
+      "id": "step-34",
+      "fingerprint": "16d082132742d1ccf70dcea92f04a31c4eba15b3fd2f2402277460db4e553d55",
+      "image": "/turn-maps/farewell-dinner/step-34.svg"
+    },
+    {
+      "id": "step-35",
+      "fingerprint": "852b004508ec0d5c092c16a5591e7ed94f90fe22b5724a0f93f2090ff141350b",
+      "image": "/turn-maps/farewell-dinner/step-35.svg"
+    },
+    {
+      "id": "step-36",
+      "fingerprint": "f2f3144cb10178436f3aad22c3d847d653b061f7bffcc85e91cd95b0a9293331",
+      "image": "/turn-maps/farewell-dinner/step-36.svg"
+    },
+    {
+      "id": "step-37",
+      "fingerprint": "cab50dd42c3b2ee23237c20b80da729b2dbce7b5beb5f185fbdd9b3cf51c5116",
+      "image": "/turn-maps/farewell-dinner/step-37.svg"
+    },
+    {
+      "id": "step-38",
+      "fingerprint": "5fda5e5fef8f185800db1c7a4e24ac4666cf959a37586124e2ab5e6e265831e6",
+      "image": "/turn-maps/farewell-dinner/step-38.svg"
+    },
+    {
+      "id": "step-39",
+      "fingerprint": "cc154afb7fb19996addbf3c7b22cf28df0ed0593baf5f0c79a6cc9c24f2eafcd",
+      "image": "/turn-maps/farewell-dinner/step-39.svg"
+    }
+  ]
+}

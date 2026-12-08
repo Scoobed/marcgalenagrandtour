@@ -1,0 +1,117 @@
+.generated-directions {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.directions-review-notice {
+  border-left: 3px solid #a61c24;
+  padding: 12px;
+  background: #f4ead5;
+}
+.generated-route {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.direction-warnings {
+  padding-left: 19px;
+  font-size: 12px;
+  color: #6a4830;
+}
+.direction-warnings li {
+  margin-bottom: 5px;
+}
+.route-print-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.direction-gap {
+  border-left: 3px solid #a61c24;
+}
+.directions-attribution {
+  font-size: 11px !important;
+}
+.expanded-map-key li[hidden] {
+  display: none !important;
+}
+@media print {
+  .route-print-actions {
+    display: none !important;
+  }
+  tour-map[data-print-route='overview'] .generated-directions {
+    display: none !important;
+  }
+  tour-map[data-generated-directions='true']:not([data-print-route='overview'])
+    .directions
+    > :not(.generated-directions):not(.print-route-context),
+  tour-map[data-generated-directions='true']:not([data-print-route='overview'])
+    .map-column,
+  tour-map[data-generated-directions='true']:not([data-print-route='overview'])
+    .print-overview {
+    display: none !important;
+  }
+  body[data-print-route]:not([data-print-route='overview']) .tour-meta,
+  body[data-print-route]:not([data-print-route='overview']) .route-notice {
+    display: none !important;
+  }
+  .generated-route[data-print-selected='false'],
+  .turn-appendix-page[data-print-selected='false'] {
+    display: none !important;
+  }
+  .generated-directions {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .generated-directions > h2 {
+    font-size: 13pt !important;
+    margin: 5pt 0 !important;
+  }
+  .directions-review-notice {
+    padding: 5pt;
+    font-size: 8pt !important;
+    line-height: 1.2;
+    margin: 4pt 0;
+  }
+  .generated-route {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .generated-route h2 {
+    margin: 4pt 0 !important;
+    padding: 0 !important;
+    font-size: 12pt !important;
+  }
+  .generated-route-summary {
+    margin: 4pt 0;
+    font-size: 8pt !important;
+    line-height: 1.2;
+  }
+  .direction-warnings {
+    color: #000;
+    font-size: 8pt;
+    line-height: 1.2;
+    margin: 4pt 0 7pt;
+  }
+  .direction-warnings li {
+    margin-bottom: 2pt;
+  }
+  .generated-route .turn-list {
+    columns: 2;
+    column-gap: 20pt;
+  }
+  .generated-route .turn-list li {
+    break-inside: avoid;
+  }
+  .generated-route .turn-step {
+    padding: 3pt 1pt !important;
+  }
+  .directions-attribution {
+    font-size: 7pt !important;
+    line-height: 1.2;
+    margin: 5pt 0;
+  }
+}

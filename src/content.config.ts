@@ -19,6 +19,8 @@ const tours = defineCollection({
       kind: z.enum(['basecamp', 'driving']).default('driving'),
       demonstration: z.boolean().default(false),
       turnMapAppendix: z.boolean().default(false),
+      generatedDirections: z.boolean().default(false),
+      directionNotes: z.record(z.string(), z.array(z.string())).default({}),
       printLayout: z.enum(['standard', 'letter-landscape']).default('standard'),
       printMap: z
         .string()
@@ -26,6 +28,7 @@ const tours = defineCollection({
         .optional(),
       order: z.number().default(10),
       notice: z.string().min(1),
+      printNote: z.string().min(1).optional(),
       legendItems: z
         .array(
           z.object({
@@ -42,6 +45,7 @@ const tours = defineCollection({
               'warning',
             ]),
             color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+            lineStyle: z.enum(['solid', 'dashed']).optional(),
             // Maps source KML style IDs to this category; explicit ExtendedData category wins.
             kmlStyles: z.array(z.string()).default([]),
           }),

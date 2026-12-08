@@ -75,6 +75,9 @@ export function scaffoldTour(options: {
       iconType: route.lines.length ? 'flag' : 'pin',
       color: palette[index % palette.length],
       kmlStyles: [],
+      ...(route.lines.some((line) => line.category === id)
+        ? { lineStyle: id === 'return' ? 'dashed' : 'solid' }
+        : {}),
     })),
   };
   const content = `\n## Organizer review required\n\nThis guide was scaffolded from the supplied KML. No driving maneuvers have been inferred from line vertices or unordered pins.\n\nConfirm the title, mileage, travel time, navigation endpoints, legend categories and public access. Add your custom My Maps link as \`navigation.scenicMapUrl\` if available.\n\n## Verified directions\n\nCopy the reviewed \`.route-leg\` / \`.turn-list\` HTML structure from the Potosi guide. Give coordinate-backed turns \`data-turn\`, \`data-lat\` and \`data-lng\`; use a text-only \`.turn-step\` when a coordinate is not known. Set the leg's \`data-route-category\` to its KML category.\n\nAfter reviewing the directions, set \`turnMapAppendix: true\`, run \`make maps TOUR=${options.slug}\`, then \`make verify\`. Keep the generated maps and their cached road data with the project.\n`;
