@@ -1,40 +1,158 @@
-// Programme summaries from the supplied printed references, not live availability.
+// Public May schedule transcribed from IMG_1889.HEIC.
+// The internal meeting-agenda heading and old-business notes are not event copy.
 // Keep dates and summaries here separate from the independently authored tour guides.
-export const programme = [
+export const eventName = '2027 National Driving and Membership Meet';
+
+interface Activity {
+  title: string;
+  time?: string;
+  location?: string;
+  note?: string;
+}
+interface ProgramDay {
+  day: string;
+  date: string;
+  title: string;
+  activities: Activity[];
+}
+
+export const program: ProgramDay[] = [
   {
     day: 'Sunday',
     date: 'May 16',
-    title: 'Welcome to Galena',
-    detail:
-      'Arrive, register, and get acquainted with the town. Find your host hotel and event locations in the basecamp guide.',
+    title: 'Registration & committee meetings',
+    activities: [
+      {
+        title: 'Registration',
+        time: '12 PM–6 PM',
+        location: 'East Galena Building',
+      },
+      {
+        title: 'Board of Directors meeting',
+        time: '6 PM',
+        location: 'General Parker Room',
+      },
+      {
+        title: 'Judging Standards Committee meeting',
+        time: '6 PM',
+        location: 'General Smith Room',
+      },
+      {
+        title: 'Era Fashions Committee meeting',
+        time: '6 PM',
+        location: 'General Duer Room',
+      },
+      {
+        title: 'Touring Class Committee meeting',
+        time: '6 PM',
+        location: 'Ballroom Side Room',
+      },
+    ],
   },
   {
     day: 'Monday',
     date: 'May 17',
-    title: 'Dyersville & the Field of Dreams',
-    detail:
-      'The printed programme describes a Dyersville outing, the movie site, and the Basilica of St. Francis Xavier, followed by an evening welcome gathering.',
+    title: 'Driving tours & welcome party',
+    activities: [
+      {
+        title: 'Registration',
+        time: '8 AM–3 PM',
+        location: 'East Galena Building',
+      },
+      {
+        title: 'Hospitality room',
+        time: '8 AM–5 PM',
+        location: 'General Parker Room',
+      },
+      { title: 'Driving tours' },
+      {
+        title: 'Field of Dreams driving tour',
+        note: 'Group tour; departure time to be confirmed.',
+      },
+      {
+        title: 'Welcome party',
+        time: '6 PM',
+        location:
+          'Ballroom, Side Room, Courtyard, General Smith Room and General Duer Room',
+        note: 'End time to be confirmed.',
+      },
+    ],
   },
   {
     day: 'Tuesday',
     date: 'May 18',
-    title: 'The House on the Rock',
-    detail:
-      'A day for remarkable collections and a one-of-a-kind Wisconsin destination. Seminars are also listed in the printed programme.',
+    title: 'House on the Rock & evening seminars',
+    activities: [
+      {
+        title: 'Hospitality room',
+        time: '8 AM–5 PM',
+        location: 'General Parker Room',
+      },
+      {
+        title: 'House on the Rock driving tour',
+        time: '7:30 AM',
+        note: 'Group tour departure.',
+      },
+      { title: 'Driving tours' },
+      {
+        title: 'Judging Standards Committee seminar #1',
+        time: '6 PM–8 PM',
+        location: 'General Duer Room or Country Inn and Suites',
+      },
+      {
+        title: 'Touring Class “How To” seminar',
+        time: '6 PM–8 PM',
+        location: 'General Smith Room or Ballroom',
+      },
+    ],
   },
   {
     day: 'Wednesday',
     date: 'May 19',
-    title: 'Moline, history & a Galena day out',
-    detail:
-      'Printed options include John Deere Harvester Works, Rock Island Arsenal, and a separate historic-area shopping and luncheon outing.',
+    title: 'Rock Island Arsenal, John Deere & historic Galena',
+    activities: [
+      {
+        title: 'Hospitality room',
+        time: '8 AM–5 PM',
+        location: 'General Parker Room',
+      },
+      {
+        title: 'Rock Island Arsenal / John Deere driving tour',
+        time: '7 AM',
+        note: 'Group tour departure.',
+      },
+      { title: 'Driving tours' },
+      { title: 'Historic Galena Area Tour & Luncheon', time: '9 AM–4 PM' },
+    ],
   },
   {
     day: 'Thursday',
     date: 'May 20',
-    title: 'One more scenic road',
-    detail:
-      'Self-guided driving, the membership meeting, and a farewell dinner at Chestnut Mountain Resort round out the printed programme.',
+    title: 'Membership meeting, era fashion & farewell dinner',
+    activities: [
+      {
+        title: 'Hospitality room',
+        time: '8 AM–12 PM',
+        location: 'General Parker Room',
+      },
+      { title: 'Driving tours' },
+      {
+        title: 'General Membership Meeting',
+        time: '9 AM–11 AM',
+        location: 'Ballroom',
+      },
+      { title: 'Era Fashion Seminar', time: '1 PM–2 PM', location: 'Ballroom' },
+      {
+        title: 'Era Fashion Swap Meet',
+        time: '2 PM–3 PM',
+        location: 'Ballroom',
+      },
+      {
+        title: 'Farewell Dinner',
+        time: '6 PM–8:30 PM',
+        location: 'Chestnut Mountain Resort',
+      },
+    ],
   },
 ];
 

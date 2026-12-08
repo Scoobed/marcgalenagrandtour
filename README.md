@@ -2,6 +2,10 @@
 
 A static, multi-tour scenic-driving field guide built with Astro 7, validated Markdown content collections, Leaflet, and vanilla CSS. No server, Jekyll, paid APIs, map keys, externally hosted fonts, or Google Maps SDK. Google/Apple navigation links work without API keys.
 
+### Language conventions
+
+Use **American English (`en-US`)** for visitor text, printable guides, helper messages, and documentation—for example, **program, meter, color, center, organizer,** and **traveling**. Dates use month-day order and event times use AM/PM. Preserve official business/place names and original imported source documents. Unit tests check authored text for common non-US spellings; generated assets, dependencies, and original KML data are excluded.
+
 ## Run locally
 
 Use Node 24 LTS (see `.nvmrc`; minimum Node 22.23.4).
@@ -50,11 +54,13 @@ The import is a local snapshot; it is not refreshed automatically at build time.
 
 The handout's approximate distances/timing are retained as supplied; its segment totals do not exactly match its headline totals. One US-61 → CR-HH transition has no supplied coordinate and remains text-only. No independent road survey or current opening-hours verification is implied.
 
-## Visual references and programme content
+## Visual references and program content
 
 The supplied `IMG_1882.HEIC`–`IMG_1888.HEIC` booklet photographs informed the cream-paper newspaper design, serif masthead, ruled columns, burgundy/gold accents, Model A theme, and event overview for **May 16–20, 2027**. Only a web-sized, metadata-stripped crop of the supplied event poster is published at `public/images/galena-tour-poster.jpg`; full registration pages and contact details are not published.
 
-Edit `src/data/event.ts` for programme summaries and destination notes, `src/pages/index.astro` and `src/layouts/Layout.astro` for event branding/dates, and `src/styles/editorial.css` for the newspaper treatment. These are independent of the automatic tour collection. Programme summaries are based on the printed references, not a live schedule; confirm details with the organizer. Prices, availability, and registration/payment processing are intentionally omitted.
+Edit `src/data/event.ts` for program summaries and destination notes, `src/pages/index.astro` and `src/layouts/Layout.astro` for event branding/dates, and `src/styles/editorial.css` for the newspaper treatment. These are independent of the automatic tour collection. Program summaries are based on the printed references, not a live schedule; confirm details with the organizer. Prices, availability, and registration/payment processing are intentionally omitted.
+
+The official name is **2027 National Driving and Membership Meet**. The detailed May 16–20 schedule is transcribed from `IMG_1889.HEIC`, including registration hours, tour departures, committee meetings, seminars and venues. The internal meeting-agenda date and old-business notes are not published. Unspecified times and alternative rooms remain marked for confirmation.
 
 ## Add any number of tours
 
@@ -160,7 +166,7 @@ make verify
 
 Each map is north-up, with street labels, a scale bar, a circle at the supplied turn coordinate, and arrows following the saved KML point order. These are street diagrams—not Street View photos, live traffic, or independently surveyed turn verification. Review the supplied route/coordinates and written maneuvers together before distribution.
 
-The default view extends 250 metres north/south of the turn and proportionally farther east/west. To show more context, add `data-map-radius="400"` to that step’s button; values from 75 to 1500 metres are supported. The current framing supports latitudes within 85° of the equator. Regenerate after a framing change.
+The default view extends 250 meters north/south of the turn and proportionally farther east/west. To show more context, add `data-map-radius="400"` to that step’s button; values from 75 to 1500 meters are supported. The current framing supports latitudes within 85° of the equator. Regenerate after a framing change.
 
 Builds fail with an actionable message if a turn's text, coordinates, leg category, framing or KML has changed without regenerating its assets, or if a local map is missing. This prevents stale close-ups silently entering a PDF.
 

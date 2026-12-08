@@ -4,6 +4,7 @@ import '../styles/editorial.css';
 import '../styles/route-sheet.css';
 import '../styles/turn-appendix.css';
 import { withBase } from '../lib/tours';
+import { eventName } from '../data/event';
 interface Props {
   title: string;
   description: string;
@@ -14,7 +15,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -23,6 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <title>{title} · Galena Grand Tour</title>
@@ -51,7 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       <slot />
     </main>
     <footer class="site-footer">
-      <span>MARC Galena Grand Tour · Model A country, at a Model A pace.</span>
+      <span>{eventName} · Galena, Illinois</span>
       <span>Built for the road · Powered by open maps</span>
     </footer>
   </body>

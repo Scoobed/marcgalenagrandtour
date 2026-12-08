@@ -2,16 +2,17 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { withBase } from '../lib/tours';
-import { programme, excursions } from '../data/event';
+import { eventName, program, excursions } from '../data/event';
 const tours = (await getCollection('tours')).sort(
   (a, b) =>
-    a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+    a.data.order - b.data.order ||
+    a.data.title.localeCompare(b.data.title, 'en-US'),
 );
 ---
 
 <Layout
-  title="A Grand Tour in Galena"
-  description="MARC Galena Grand Tour, May 16–20, 2027. Event highlights, open-map tour guides, and printable route sheets for Model A adventures."
+  title={eventName}
+  description={`${eventName} in Galena, Illinois, May 16–20, 2027. Event schedule, open-map tour guides, and printable route sheets.`}
 >
   <div class="edition-line">
     <span>THE MODEL A TOURING EDITION</span>
@@ -30,12 +31,8 @@ const tours = (await getCollection('tours')).sort(
   </div>
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">NATIONAL TOUR & MEMBERSHIP MEET</p>
-      <h2>
-        “A” Grand Tour
-        <br />
-        <em>in Galena.</em>
-      </h2>
+      <p class="eyebrow">MODEL A RESTORERS CLUB · GALENA, ILLINOIS</p>
+      <h2>{eventName}</h2>
       <p class="hero-deck">
         Bring the Model A.
         <br />
@@ -63,7 +60,7 @@ const tours = (await getCollection('tours')).sort(
         width="1000"
         height="1061"
         fetchpriority="high"
-        alt="Vintage-style MARC National Tour and Membership Meeting poster for May 16–20, 2027, with Grant, Lincoln, and a Model A on Galena’s historic Main Street."
+        alt="Vintage-style MARC event poster for May 16–20, 2027, with Grant, Lincoln, and a Model A on Galena’s historic Main Street."
       />
       <figcaption>
         From the supplied Galena tour announcement · A little history. A grand
@@ -105,33 +102,51 @@ const tours = (await getCollection('tours')).sort(
       signs and local conditions.
     </aside>
   </section>
-  <section class="programme-section" aria-labelledby="programme-title">
+  <section class="program-section" aria-labelledby="program-title">
     <div class="section-heading">
       <div>
         <p class="eyebrow">FIVE DAYS · COUNTLESS STORIES</p>
-        <h2 id="programme-title">In good company.</h2>
+        <h2 id="program-title">Meet schedule.</h2>
       </div>
-      <span class="programme-stamp">
+      <span class="program-stamp">
         MAY 16–20
         <br />
         <b>2027</b>
       </span>
     </div>
-    <p class="programme-note">
-      A preview from the printed event programme you supplied. Confirm the final
-      schedule, registration, access, and reservations with the organizer. This
-      website does not accept registrations or payments.
+    <p class="program-note">
+      May 16–20, 2027 · All times local to Galena. Times and rooms are subject
+      to change; confirm final arrangements with the organizer. Alternative
+      rooms and unspecified times are noted below. This website does not accept
+      registrations or payments.
     </p>
-    <ol class="programme-list">
-      {programme.map((item) => (
+    <ol class="program-list">
+      {program.map((item) => (
         <li>
-          <div class="programme-day">
+          <div class="program-day">
             <span>{item.day}</span>
             <strong>{item.date}</strong>
           </div>
           <div>
             <h3>{item.title}</h3>
-            <p>{item.detail}</p>
+            <ul class="program-activities">
+              {item.activities.map((activity) => (
+                <li>
+                  <span class="activity-time">
+                    {activity.time ?? 'Time to be confirmed'}
+                  </span>
+                  <div>
+                    <strong>{activity.title}</strong>
+                    {activity.location && (
+                      <span class="activity-location">{activity.location}</span>
+                    )}
+                    {activity.note && (
+                      <span class="activity-note">{activity.note}</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </li>
       ))}

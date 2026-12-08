@@ -131,10 +131,34 @@ test('Galena prints the same two-page format with a tightly fitted locations map
 
 test('collection automatically lists all tours', async ({ page }) => {
   await page.goto(`${base}/`);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+    'content',
+    'en_US',
+  );
   await expect(
     page.getByRole('heading', { name: 'The Galena Touring Gazette' }),
   ).toBeVisible();
-  await expect(page.locator('.programme-list li')).toHaveCount(5);
+  await expect(page.locator('.program-list > li')).toHaveCount(5);
+  await expect(page.locator('.program-activities > li')).toHaveCount(25);
+  await expect(
+    page.getByRole('heading', {
+      name: '2027 National Driving and Membership Meet',
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle(/2027 National Driving and Membership Meet/);
+  await expect(page.locator('.program-list > li').first()).toContainText(
+    '12 PM–6 PM',
+  );
+  await expect(page.locator('.program-list > li').nth(2)).toContainText(
+    '7:30 AM',
+  );
+  await expect(page.locator('.program-list > li').nth(4)).toContainText(
+    '6 PM–8:30 PM',
+  );
+  await expect(page.locator('main')).not.toContainText('December 1, 2026');
+  await expect(page.locator('main')).not.toContainText('Old Business');
   await expect(page.locator('.event-poster img')).toBeVisible();
   expect(
     await page

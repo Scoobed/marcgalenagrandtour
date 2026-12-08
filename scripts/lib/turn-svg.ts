@@ -209,10 +209,10 @@ export function renderTurnSVG(
   parts.push(
     '<path d="M574 42V12m-5 8 5-8 5 8" fill="none" stroke="#222" stroke-width="2"/><text x="574" y="55" text-anchor="middle" font-family="sans-serif" font-size="12">N</text>',
   );
-  const scaleMetres = step.radius < 200 ? 50 : step.radius > 750 ? 250 : 100;
-  const scalePixels = (scaleMetres / (step.radius * 2)) * HEIGHT;
+  const scaleMeters = step.radius < 200 ? 50 : step.radius > 750 ? 250 : 100;
+  const scalePixels = (scaleMeters / (step.radius * 2)) * HEIGHT;
   parts.push(
-    `<path d="M18 190v7h${scalePixels}v-7" fill="none" stroke="#222" stroke-width="2"/><text x="18" y="186" font-family="sans-serif" font-size="11">${scaleMetres} m</text>`,
+    `<path d="M18 190v7h${scalePixels}v-7" fill="none" stroke="#222" stroke-width="2"/><text x="18" y="186" font-family="sans-serif" font-size="11">${scaleMeters} m</text>`,
   );
   parts.push(
     '<rect x="0" y="203" width="600" height="17" fill="#fff" fill-opacity=".9"/><text x="7" y="215" font-family="sans-serif" font-size="10">© OpenStreetMap contributors · ODbL · openstreetmap.org/copyright</text>',

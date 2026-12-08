@@ -57,7 +57,7 @@ export function extractTurns(markdown: string): TurnStep[] {
       const radius = Number(node.getAttribute('data-map-radius') ?? 250);
       if (!Number.isFinite(radius) || radius < 75 || radius > 1500) {
         throw new Error(
-          `Direction ${index + 1}: data-map-radius must be 75–1500 metres.`,
+          `Direction ${index + 1}: data-map-radius must be 75–1500 meters.`,
         );
       }
       const strong = node.querySelector('strong');
