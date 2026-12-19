@@ -58,7 +58,7 @@ describe('supplied KML integration', () => {
       ).toHaveLength(6);
     });
   }
-  it('preserves both full scenic route lines and deduplicates Potosi waypoints', () => {
+  it('preserves all three scenic route sections and deduplicates renamed Potosi directions pins', () => {
     const data = parseKML(
       readFileSync('public/routes/galena-to-potosi.kml', 'utf8'),
       legend,
@@ -67,26 +67,45 @@ describe('supplied KML integration', () => {
       readFileSync('public/routes/imports/potosi-my-maps-original.kml', 'utf8'),
       legend,
     );
-    expect(data.lines).toHaveLength(2);
+    expect(data.lines).toHaveLength(3);
     expect(data.lines.map((line) => line.coordinates)).toEqual(
       original.lines.map((line) => line.coordinates),
     );
     expect(data.lines.map((line) => line.category)).toEqual([
       'outbound',
+      'outbound',
       'return',
     ]);
-    expect(data.lines[0]?.coordinates).toHaveLength(1108);
-    expect(data.lines[1]?.coordinates).toHaveLength(978);
-    expect(data.waypoints).toHaveLength(17);
-    expect(new Set(data.waypoints.map((point) => point.name)).size).toBe(17);
+    expect(data.lines.map((line) => line.coordinates.length)).toEqual([
+      802, 932, 978,
+    ]);
+    expect(data.waypoints).toHaveLength(22);
+    expect(new Set(data.waypoints.map((point) => point.name)).size).toBe(22);
     expect(
       data.waypoints.filter((point) => point.category === 'club-sign'),
-    ).toHaveLength(3);
+    ).toHaveLength(6);
     expect(
-      data.waypoints.find(
-        (point) => point.name === 'Lunch Stop: Potosi Brewery & Pub',
-      )?.coordinate,
-    ).toEqual([42.676605, -90.725617]);
+      data.waypoints.find((point) => point.name === 'LUNCH: Potosi Brewery')
+        ?.coordinate,
+    ).toEqual([42.676605, -90.7256174]);
+    for (const point of data.waypoints)
+      expect(
+        original.waypoints.some(
+          (source) =>
+            source.name === point.name &&
+            source.coordinate[0] === point.coordinate[0] &&
+            source.coordinate[1] === point.coordinate[1],
+        ),
+      ).toBe(true);
+    expect(
+      data.waypoints.filter((point) => point.name === 'Banfield Bridge'),
+    ).toHaveLength(1);
+    expect(
+      data.waypoints.find((point) => point.name === 'Rustic Road 99'),
+    ).toMatchObject({ category: 'outbound' });
+    expect(
+      data.waypoints.filter((point) => point.category === 'stop'),
+    ).toHaveLength(3);
   });
   it('explains how to resolve the supplied NetworkLink-only export', () => {
     expect(() =>

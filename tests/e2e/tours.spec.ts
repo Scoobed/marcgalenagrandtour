@@ -21,12 +21,33 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('Potosi prints directions then an expanded map on two US Letter landscape pages', async ({
+test('Potosi prints directions, visitor details, and map on three US Letter landscape pages', async ({
   page,
 }) => {
   await page.goto(`${base}/tours/galena-to-potosi/`);
-  await expect(page.locator('.lunch-note p')).toHaveText(
-    'Potosi Pub & National Brewery Museum, 209 S Main St, Potosi, WI. Gift shops and the winery across the street are often closed mid-week, and guided brewery tours run Saturdays only. Confirm current hours before departure.',
+  await expect(page.locator('.lunch-note')).toContainText(
+    '209 S Main St, Potosi, WI.',
+  );
+  await expect(page.locator('.lunch-note')).toContainText(
+    '$10 general / $8 seniors',
+  );
+  await expect(page.locator('.lunch-note')).toContainText(
+    'Both list free admission',
+  );
+  await expect(page.locator('.lunch-note')).toContainText(
+    'Brewery tours are available Saturdays only',
+  );
+  await expect(page.locator('.route-notice').first()).toContainText(
+    'handout: right; KML note: left',
+  );
+  await expect(page.locator('.outbound-leg')).toContainText(
+    'Veer right onto Banfield Rd',
+  );
+  await expect(page.locator('.outbound-leg')).toContainText(
+    'River Lane Rd · 4.7 mi',
+  );
+  await expect(page.locator('.outbound-leg')).not.toContainText(
+    'Left on WI-133',
   );
   await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
   await page.getByRole('button', { name: 'CLUB SIGN!', exact: true }).click();
@@ -60,6 +81,12 @@ test('Potosi prints directions then an expanded map on two US Letter landscape p
   await expect(page.locator('.print-overview')).toBeVisible();
   await expect(page.locator('.print-qr svg')).toBeVisible();
   await expect(page.locator('.print-route-image')).toBeVisible();
+  expect(
+    await page
+      .locator('.potosi-visit p')
+      .first()
+      .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize)),
+  ).toBeGreaterThanOrEqual(14.5);
   for (const step of await page.locator('.route-leg li').all())
     await expect(step).toBeVisible();
   const pdf = await page.pdf({
@@ -70,7 +97,7 @@ test('Potosi prints directions then an expanded map on two US Letter landscape p
     scale: 1,
   });
   const document = await PDFDocument.load(pdf);
-  expect(document.getPageCount()).toBe(2);
+  expect(document.getPageCount()).toBe(3);
   await expect(page.locator('.expanded-print-map')).toBeVisible();
   await expect(page.locator('[data-print-map]')).toBeVisible();
   await expect(
@@ -241,8 +268,8 @@ test('Potosi preserves the scenic tour and warns about direct GPS shortcuts', as
 }) => {
   await page.goto(`${base}/tours/galena-to-potosi/`);
   await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
-  await expect(page.locator('.waypoint-marker')).toHaveCount(17);
-  await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(4);
+  await expect(page.locator('.waypoint-marker')).toHaveCount(22);
+  await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(6);
   await expect(page.locator('.route-notice').first()).toContainText(
     'CLUB SIGN!',
   );
@@ -253,7 +280,7 @@ test('Potosi preserves the scenic tour and warns about direct GPS shortcuts', as
   await expect(page.locator('.navigation-box')).toContainText(
     'shorter or faster route',
   );
-  await expect(page.locator('.outbound-leg li')).toHaveCount(9);
+  await expect(page.locator('.outbound-leg li')).toHaveCount(13);
   await expect(page.locator('.return-leg li')).toHaveCount(7);
   await page
     .getByRole('button', { name: 'Outbound route', exact: true })
@@ -262,7 +289,7 @@ test('Potosi preserves the scenic tour and warns about direct GPS shortcuts', as
   await page
     .getByRole('button', { name: 'Outbound route', exact: true })
     .click();
-  await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(4);
+  await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(6);
   await page.locator('.outbound-leg [data-turn]').nth(3).click();
   await expect(page.locator('.leaflet-popup-content')).toContainText(
     'CLUB SIGN!',
@@ -300,6 +327,16 @@ test('mobile stacks the map and directions without horizontal overflow', async (
     path: 'test-results/home-mobile.png',
     fullPage: true,
   });
+  await page.goto(`${base}/tours/galena-to-potosi/`);
+  await expect(page.locator('.outbound-leg li')).toHaveCount(13);
+  await expect(page.locator('.potosi-visit')).toContainText(
+    'National Brewery Museum',
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });
 
 test('print hides interactive map but keeps every direction and legend item', async ({

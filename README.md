@@ -8,7 +8,7 @@ Use **American English (`en-US`)** for visitor text, printable guides, helper me
 
 ## Run locally
 
-Use Node 24 LTS (see `.nvmrc`; minimum Node 22.23.4).
+Use Node **24.24.0 LTS** (see `.nvmrc`) and npm **12.2.3**. CI uses the same versions. With nvm installed, run `nvm install && nvm use`, then `npm install --global npm@12.2.3`.
 
 ```sh
 npm ci
@@ -28,7 +28,7 @@ make build                         # check local map assets, then build dist/
 make verify                        # type checks, unit tests, production build
 TEST_PORT=4337 make test            # browser/PDF smoke tests
 make browser-setup                 # install Chromium once for PDF previews
-make pdf TOUR=galena-to-potosi      # build + six-page PDF in artifacts/
+make pdf TOUR=galena-to-potosi      # build + eight-page PDF in artifacts/
 ```
 
 Routine builds do not contact Overpass or generate raster-tile archives. Checked-in source data and local close-up SVGs make site rebuilding reproducible. The full-page OpenStreetMap view still loads its normal viewport while preparing an actual print/PDF.
@@ -38,21 +38,23 @@ Routine builds do not contact Overpass or generate raster-tile archives. Checked
 - `public/routes/galena-basecamp.kml` is an unchanged copy of **Galena_Tour_Updated-v4.kml**. It powers **Welcome to Galena**, with all six source locations, original coordinates, addresses, and ExtendedData `Callout` labels.
 - Five earlier/original exports, including v4, are preserved byte-for-byte under `public/routes/source/`. They are downloadable static files, not duplicate tours.
 - The source contains **Point placemarks only**, not a road route. The site does not fabricate connecting lines. East Galena Town Hall is categorized as Registration; its popup and guide also describe limited trailer parking.
-- **Welcome to Galena** uses the same Letter-landscape two-page format as Potosi: location notes on page 1, then a full-width OpenStreetMap with all six category symbols on page 2. It does not invent a route between the locations.
+- **Welcome to Galena** has four Letter-landscape pages: arrival notes, a full-width locations map with two enlarged insets and location callouts, and the two supplied annotated pictures on separate pages. `make map-pdf TOUR=galena-basecamp` exports only the one-page composite map.
 - Source icon URLs, base64 images, KML balloons, and styles are not executed or fetched. Local SVG markers replace them. The `kmlStyles` mappings in Markdown associate each source `styleUrl` with a category.
-- **Potosi, WI Driving Tour** uses the supplied MARC 2027 handout and the actual My Maps route export, not the old illustrative line. It contains 17 unique source waypoints, three club-sign locations, and separate outbound/return road lines with all 2,086 geometry coordinates preserved.
+- **Potosi, WI Driving Tour** uses the updated **Potosi Tour.docx** and the newly supplied **On Your Own Tours - Tour Potosi Wisconsin (1).kml** link, resolved on December 19, 2026. It contains 22 retained source waypoints, six explicitly named club-sign pins, two outbound road sections via Indian Creek / Banfield / Long Branch / River Lane, and one return section. All **2,712 geometry coordinates** are preserved.
 
 ### Potosi route sources
 
-The supplied `On Your Own Tours - Tour Potosi Wisconsin.kml` is a **NetworkLink wrapper**, not embedded road geometry. Its link resolves to the same public My Maps tour referenced by the handout:
+The supplied `On Your Own Tours - Tour Potosi Wisconsin (1).kml` is a **NetworkLink wrapper**, not embedded road geometry. Its link resolves to the same public My Maps tour referenced by the handout:
 
 <https://www.google.com/maps/d/viewer?mid=1bf048lUM-oMMF1JI-GHd-OStpfyVhhI>
 
-`public/routes/imports/potosi-network-link.kml` preserves the supplied wrapper; `potosi-my-maps-original.kml` in that directory preserves the resolved export. The published `public/routes/galena-to-potosi.kml` removes duplicate directions-layer pins by name and adds explicit category metadata, without changing route-line coordinates or the original waypoint coordinates. Outbound is red, return is blue; each legend button toggles its route line and category pins.
+`public/routes/imports/potosi-network-link.kml` preserves the supplied wrapper; `potosi-my-maps-original.kml` in that directory preserves the resolved export byte-for-byte. The published `public/routes/galena-to-potosi.kml` removes duplicate directions-layer pins, including renamed/slightly snapped copies of authored points, and adds category metadata without changing any retained coordinates. Direction-only landmarks such as Rustic Road 99 remain. Outbound is red, return is blue dashed; the outbound legend button toggles both outbound sections together.
 
 The import is a local snapshot; it is not refreshed automatically at build time. To update it, download the link's full KML to a temporary file and run `python3 scripts/import-potosi.py /path/to/full-export.kml`. Python 3 is needed only for this optional authoring step, not normal builds. The importer also regenerates the tile-free SVG print overview. If the upstream map changes its place names or legs, review the import categories and Markdown directions before publishing.
 
-The handout's approximate distances/timing are retained as supplied; its segment totals do not exactly match its headline totals. One US-61 → CR-HH transition has no supplied coordinate and remains text-only. No independent road survey or current opening-hours verification is implied.
+The Word handout is authoritative for the written directions and visitor details, not for replacing KML geometry. It gives an approximate 30-mile outbound estimate, not a verified round-trip total or travel time. Its first ~2 miles conflicts with the KML's ~4 miles; CR-HH is 3.2 versus 3.3 miles; and the return junction is a **right turn from Main St** in Word but a **left turn from Brewery Hollow Rd** in the KML note. The guide prominently flags these for organizer review. The River Lane turn direction is unspecified in Word and is not guessed.
+
+Three instructions remain text-only because reliable maneuver coordinates are absent: Main St → Indian Creek, Indian Creek → Banfield, and US-61 → CR-HH. The Banfield Bridge and grotto landmarks are not substituted for road-fork coordinates. The Long Branch fork is described within the following coordinate-backed US-61 step. Admission prices ($10 general / $8 seniors), the lunch beverage offer, free museum details and availability are attributed to the handout and marked for confirmation. No road survey or current venue verification is implied.
 
 ### Farewell dinner routes
 
@@ -176,7 +178,7 @@ legendItems:
 
 Use `kind: basecamp` for a locations-only guide. `demonstration` defaults to `false`; `order` defaults to `10` and controls home-page ordering. Lower numbers come first. `notice` is required and appears both on screen and in print. All coordinates in Markdown and navigation metadata are **[latitude, longitude]**. Colors must be quoted six-digit hex strings; legend IDs must be unique. Supported icons: `star`, `flag`, `parking`, `camp`, `view`, `bed`, `pin`, `warning`.
 
-For scenic tours, add `navigation.scenicMapUrl` with the HTTPS custom map URL; it becomes the primary map link and generates a local QR code at build time. Add `printLayout: letter-landscape` and optionally `printMap: /images/your-route-overview.svg` for a compact static overview on page 1. Copy the Potosi `.route-columns` / `.route-leg` structure for outbound and return directions. The shared print layout keeps the route sheet compact on page 1 and adds a full-width OpenStreetMap with the saved KML route on page 2. Long guides may need additional pages; check every new tour's print preview rather than clipping or shrinking directions indiscriminately.
+For scenic tours, add `navigation.scenicMapUrl` with the HTTPS custom map URL; it becomes the primary map link and generates a local QR code at build time. Add `printLayout: letter-landscape` and optionally `printMap: /images/your-route-overview.svg` for a compact static overview. Copy the Potosi `.route-columns` / `.route-leg` structure for outbound and return directions. The shared print layout adds a full-width OpenStreetMap after the written guide. Long guides may need additional pages; check every new tour's print preview rather than clipping or shrinking directions indiscriminately.
 
 ### Directions in plain Markdown
 
@@ -202,8 +204,8 @@ The guide remains readable and printable without JavaScript. KML downloads and e
 
 Potosi now has two print choices:
 
-- **Print Letter landscape sheet** keeps the existing two-page directions and full-map export.
-- **Print with turn maps** adds four pages of numbered cards, four cards per landscape page: **six pages total**, suitable for printing and carrying without GPS. All 16 written steps remain present; 15 include a close-up, while the one step without coordinates is explicitly marked instead of guessing its location.
+- **Print Letter landscape sheet** produces three pages: all outbound/return directions, visitor details and source notes, then the full route map.
+- **Print with turn maps** adds five pages of numbered cards, four cards per landscape page: **eight pages total**. All 20 written steps remain present; 17 include a close-up, while the three steps without reliable coordinates are explicitly marked instead of guessing their locations.
 
 Cards are extracted from the same `.turn-list` HTML as the on-screen guide. There is no separate list of directions to keep synchronized. They retain leg order, instruction text, segment distances, and club-sign warnings.
 
@@ -244,9 +246,9 @@ make pdf TOUR=galena-to-potosi
 make pdf TOUR=galena-basecamp
 ```
 
-`make pdf` builds first, starts an isolated temporary preview server, waits for print assets, writes a PDF under ignored `artifacts/`, and shuts its server down. It does not interrupt an existing development server. Run `make browser-setup` once if Chromium is missing. The Potosi output is `artifacts/galena-to-potosi-turns.pdf`; Galena has no turn appendix and remains a two-page guide.
+`make pdf` builds first, starts an isolated temporary preview server, waits for print assets, writes a PDF under ignored `artifacts/`, and shuts its server down. It does not interrupt an existing development server. Run `make browser-setup` once if Chromium is missing. The eight-page Potosi output is `artifacts/galena-to-potosi-turns.pdf`; Galena has no turn appendix and is a four-page guide including its annotated pictures.
 
-The equivalent command after a build is `npm run pdf:preview -- --tour galena-to-potosi --turn-maps`. Omit `--turn-maps` for the compact export, use `--route` for a dinner direction sequence, or provide `--output /path/to/file.pdf`. Because page 2 still uses OpenStreetMap tiles, full PDF preparation needs internet access. The appendix itself uses only local SVG files and makes no map-service requests.
+The equivalent command after a build is `npm run pdf:preview -- --tour galena-to-potosi --turn-maps`. Omit `--turn-maps` for the standard three-page Potosi export, use `--route` for a dinner direction sequence, or provide `--output /path/to/file.pdf`. Because the expanded route map uses OpenStreetMap tiles, full PDF preparation needs internet access. The appendix itself uses only local SVG files and makes no map-service requests.
 
 ### KML categories and supported geometry
 
@@ -317,9 +319,9 @@ npm audit
 npm run format:check
 ```
 
-The browser suite uses a production preview and substitutes tiny fixture tiles by default; ordinary tests do not consume community map-server capacity. It verifies the two-page compact PDFs, six-page Potosi appendix, full text and image presence, no overflowing turn cards, correct leg order, visible attribution, and failure behavior. Its expanded fixture PDF is `test-results/potosi-turn-maps.pdf` (page-2 background tiles are intentionally fixtures; appendix street diagrams are the real local assets). Unit tests also cover extraction, framing, stale-map detection, SVG safety, and safe scaffolding.
+The browser suite uses a production preview and substitutes tiny fixture tiles by default; ordinary tests do not consume community map-server capacity. It verifies the three-page standard and eight-page expanded Potosi PDFs, four-page Welcome guide, one-page map-only sheet, dinner route exports, full text/image presence, no overflowing turn cards, correct leg order, visible attribution, and failure behavior. Its expanded fixture PDF is `test-results/potosi-turn-maps.pdf` (route-map background tiles are intentionally fixtures; appendix street diagrams are real local assets). Unit tests also cover geometry preservation, extraction, framing, stale-map detection, SVG safety, and safe scaffolding.
 
-Use `TEST_PORT=4337 npm run test:e2e` if port 4321 is already serving your development site. For an occasional visual verification with real tiles, run `LIVE_MAP_TILES=1 TEST_PORT=4337 npm run test:e2e -- --grep 'prints directions then'`. This renders a normal map for one PDF; do not run live-tile tests in a load test or routine CI.
+Use `TEST_PORT=4337 npm run test:e2e` if port 4321 is already serving your development site. For an occasional visual verification with real tiles, run `LIVE_MAP_TILES=1 TEST_PORT=4337 npm run test:e2e -- --grep 'Potosi prints directions'`. This renders a normal map for one PDF; do not run live-tile tests in a load test or routine CI.
 
 Map backgrounds are internet-dependent third-party services: OpenStreetMap, OpenTopoMap, and CARTO Positron. No availability guarantee or offline tile caching is provided. Keep required attributions visible and follow each provider’s usage policy; do not bulk-download tiles. Heavy traffic may require another compliant provider or self-hosted tiles, configured in `src/scripts/tour-map.ts`. On tile failure, route geometry and static directions remain available.
 
@@ -340,13 +342,13 @@ Map backgrounds are internet-dependent third-party services: OpenStreetMap, Open
 - `scripts/generate-directions.ts`, `scripts/lib/matching.ts`, `data/directions/` — cached route matching, integrity checks, and draft maneuvers
 - `.github/workflows/deploy.yml` — GitHub Pages deployment
 
-Both compact guides use **two US Letter landscape pages**. Potosi page 1 has the full outbound/return directions, compact static overview, stop notes and QR code; page 2 has a full-width OpenStreetMap with roads, place names, saved outbound/return KML lines, club-sign markers, and required attribution. **Print with turn maps** additionally appends four card pages for Potosi. Galena page 1 has the arrival notes and addresses, followed by its full-page locations map. All categories appear in print even if hidden on screen.
+Potosi's standard guide uses **three US Letter landscape pages**: driving directions; visitor details, source notes, static overview and QR code; then the full-width OpenStreetMap with all three saved line sections and attribution. **Print with turn maps** appends five card pages. Galena's four-page guide contains arrival notes, its composite locations map, and the two original annotated pictures. All categories appear in print even if hidden on screen.
 
-Interactive and print maps fit a bounding rectangle around the supplied route and waypoints. Fractional zoom avoids rounding down to an unnecessarily wide view; the print view keeps a small safety margin and does not crop points or stretch geography to fill the paper. A north–south route naturally leaves more context at its sides on a landscape sheet. The page-2 map is initialized only on demand for printing; there is no bulk tile download or offline tile cache.
+Interactive and print maps fit a bounding rectangle around the supplied route and waypoints. Fractional zoom avoids rounding down to an unnecessarily wide view; the print view keeps a small safety margin and does not crop points or stretch geography to fill the paper. A north–south route naturally leaves more context at its sides on a landscape sheet. The full-page map is initialized only on demand for printing; there is no bulk tile download or offline tile cache.
 
 **While online, use the website’s “Print Letter landscape sheet” button.** It waits for the OpenStreetMap tiles before opening the print dialog. If tiles fail or time out, it reports the problem and lets you retry rather than silently printing a blank map. Browser Ctrl+P cannot reliably wait for asynchronous tiles: use the site button first. Without JavaScript or internet access, the directions and compact static overview remain available, but the expanded OpenStreetMap cannot load.
 
-Choose **US Letter**, **Landscape**, **100% scale**, and turn browser **headers and footers off** in the print dialog. The named CSS page rule requests the paper size automatically where supported. Save as PDF or print both pages for the glovebox. This is not an offline navigation app.
+Choose **US Letter**, **Landscape**, **100% scale**, and turn browser **headers and footers off** in the print dialog. The named CSS page rule requests the paper size automatically where supported. Save as PDF or print the complete guide for the glovebox. This is not an offline navigation app.
 
 ## License
 

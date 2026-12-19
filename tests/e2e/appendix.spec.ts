@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('turn maps append four complete card pages and compact printing still stays two pages', async ({
+test('turn maps append five complete card pages and compact printing stays readable', async ({
   page,
 }) => {
   const externalDataRequests: string[] = [];
@@ -29,7 +29,7 @@ test('turn maps append four complete card pages and compact printing still stays
   });
   await page.goto(`${base}/tours/galena-to-potosi/`);
   await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
-  await expect(page.locator('.turn-card')).toHaveCount(16);
+  await expect(page.locator('.turn-card')).toHaveCount(20);
   await expect(page.locator('.turn-card img[src]')).toHaveCount(0);
   await page.evaluate(() => {
     window.print = () => {};
@@ -41,10 +41,10 @@ test('turn maps append four complete card pages and compact printing still stays
     { timeout: 25000 },
   );
   await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('.turn-appendix-page')).toHaveCount(4);
-  await expect(page.locator('.turn-card img[src]')).toHaveCount(15);
-  await expect(page.locator('.turn-map-unavailable')).toHaveCount(1);
-  await expect(page.locator('[data-turn-card="step-12"]')).toContainText(
+  await expect(page.locator('.turn-appendix-page')).toHaveCount(5);
+  await expect(page.locator('.turn-card img[src]')).toHaveCount(17);
+  await expect(page.locator('.turn-map-unavailable')).toHaveCount(3);
+  await expect(page.locator('[data-turn-card="step-16"]')).toContainText(
     'Turn location not supplied',
   );
   for (const step of source) {
@@ -76,7 +76,7 @@ test('turn maps append four complete card pages and compact printing still stays
     displayHeaderFooter: false,
   });
   const document = await PDFDocument.load(pdf);
-  expect(document.getPageCount()).toBe(6);
+  expect(document.getPageCount()).toBe(8);
   for (const pdfPage of document.getPages()) {
     expect(pdfPage.getWidth()).toBeCloseTo(792, 0);
     expect(pdfPage.getHeight()).toBeCloseTo(612, 0);
@@ -94,7 +94,7 @@ test('turn maps append four complete card pages and compact printing still stays
     (
       await PDFDocument.load(await page.pdf({ preferCSSPageSize: true }))
     ).getPageCount(),
-  ).toBe(2);
+  ).toBe(3);
 });
 
 test('missing local close-ups prevent an incomplete print dialog', async ({

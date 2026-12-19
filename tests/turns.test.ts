@@ -35,22 +35,35 @@ afterEach(() => {
 });
 
 describe('single-source turn extraction', () => {
-  it('keeps all 16 directions in order, including the text-only transition', () => {
-    expect(steps).toHaveLength(16);
-    expect(steps.filter((step) => step.coordinate)).toHaveLength(15);
+  it('keeps all 20 directions in order without inventing missing maneuver coordinates', () => {
+    expect(steps).toHaveLength(20);
+    expect(steps.filter((step) => step.coordinate)).toHaveLength(17);
     expect(steps[0]).toMatchObject({
       id: 'step-01',
       legNumber: 1,
       category: 'outbound',
       coordinate: [42.453356, -90.457252],
     });
-    expect(steps[9]).toMatchObject({ legNumber: 1, category: 'return' });
-    expect(steps[11]).toMatchObject({
+    expect(steps[13]).toMatchObject({ legNumber: 1, category: 'return' });
+    expect(steps[15]).toMatchObject({
       coordinate: null,
       title: 'US-61 South · 7.9 mi → Stay straight onto CR-HH',
     });
     expect(steps[3]?.note).toContain('CLUB SIGN! Just past Hyview');
-    expect(steps[15]?.title).toContain('Arrive back in Galena');
+    expect(steps[7]).toMatchObject({
+      coordinate: null,
+      title: 'US-61 N / Main St → Left on Indian Creek Rd',
+    });
+    expect(steps[8]).toMatchObject({
+      coordinate: null,
+      title: 'Indian Creek Rd · 3.8 mi → Veer right onto Banfield Rd',
+    });
+    expect(steps[9]?.note).toContain(
+      'Veer left onto Long Branch Rd past Marsha Lane',
+    );
+    expect(steps[14]?.note).toContain('Word handout: right; KML note: left');
+    expect(steps[16]?.title).toContain('3.2 mi');
+    expect(steps[19]?.title).toContain('Arrive back in Galena');
   });
   it('supports per-turn framing overrides and escaped source text', () => {
     const turns = extractTurns(
@@ -82,7 +95,7 @@ describe('saved turn map integrity', () => {
   it('validates all shipped maps without a network request', () => {
     expect(
       readTurnMapManifest('galena-to-potosi', steps, kml).steps,
-    ).toHaveLength(16);
+    ).toHaveLength(20);
   });
   it('detects changed notes, coordinates, category, framing and KML', () => {
     for (const change of [

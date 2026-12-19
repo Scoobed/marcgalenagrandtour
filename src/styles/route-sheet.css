@@ -304,7 +304,29 @@
   }
   [data-print-layout='letter-landscape'] .turn-list {
     margin: 3pt 0 !important;
-    padding-left: 14pt !important;
+    padding-left: 24pt !important;
+  }
+  [data-print-layout='letter-landscape'] .turn-list li::marker {
+    font-size: 11pt;
+  }
+  [data-print-layout='letter-landscape'] .potosi-route-columns .turn-step {
+    padding-top: 3pt !important;
+    padding-bottom: 3pt !important;
+  }
+  [data-print-layout='letter-landscape'] .potosi-visit.lunch-note {
+    break-before: page;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  [data-print-layout='letter-landscape'] .potosi-visit h2 {
+    font-size: 20pt !important;
+    margin: 0 0 12pt !important;
+  }
+  [data-print-layout='letter-landscape'] .potosi-visit.lunch-note p {
+    font-size: 11pt !important;
+    line-height: 1.4;
+    margin: 0 0 10pt;
   }
   [data-print-layout='letter-landscape'] .turn-list li {
     padding: 0;

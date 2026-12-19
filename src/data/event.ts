@@ -163,7 +163,7 @@ export const excursions = [
     kicker: 'RIVER COUNTRY · WISCONSIN',
     title: 'Potosi & the Great River Road',
     detail:
-      'A scenic backroads round trip with brewing history and time for lunch. Open the Potosi guide for the saved outbound and return routes, club-sign warnings, and a two-page landscape road book based on the supplied tour handout and My Maps export.',
+      'A scenic backroads round trip with brewing history and time for lunch. Open the Potosi guide for the updated farmland route, museum details, club-sign warnings, and a three-page landscape guide based on the supplied Word handout and My Maps export. Source conflicts are flagged for organizer review.',
   },
   {
     kicker: 'HISTORY & INGENUITY · MOLINE',
