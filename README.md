@@ -40,7 +40,7 @@ Routine builds do not contact Overpass or generate raster-tile archives. Checked
 - The source contains **Point placemarks only**, not a road route. The site does not fabricate connecting lines. East Galena Town Hall is categorized as Registration; its popup and guide also describe limited trailer parking.
 - **Welcome to Galena** has four Letter-landscape pages: arrival notes, a full-width locations map with two enlarged insets and location callouts, and the two supplied annotated pictures on separate pages. `make map-pdf TOUR=galena-basecamp` exports only the one-page composite map.
 - Source icon URLs, base64 images, KML balloons, and styles are not executed or fetched. Local SVG markers replace them. The `kmlStyles` mappings in Markdown associate each source `styleUrl` with a category.
-- **Potosi, WI Driving Tour** uses the updated **Potosi Tour.docx** and the newly supplied **On Your Own Tours - Tour Potosi Wisconsin (1).kml** link, resolved on December 19, 2026. It contains 22 retained source waypoints, six explicitly named club-sign pins, two outbound road sections via Indian Creek / Banfield / Long Branch / River Lane, and one return section. All **2,712 geometry coordinates** are preserved.
+- **An Independent Tour Thru Wisconsin Farmland to Potosi** uses the updated **Potosi Tour.docx** and the newly supplied **On Your Own Tours - Tour Potosi Wisconsin (1).kml** link, resolved on December 19, 2026. It contains 22 retained source waypoints, six explicitly named club-sign pins, two outbound road sections via Indian Creek / Banfield / Long Branch / River Lane, and one return section. All **2,712 geometry coordinates** are preserved.
 
 ### Potosi route sources
 

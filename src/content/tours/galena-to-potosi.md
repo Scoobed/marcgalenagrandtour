@@ -1,5 +1,5 @@
 ---
-title: 'Potosi, WI Driving Tour'
+title: 'An Independent Tour Thru Wisconsin Farmland to Potosi'
 subtitle: 'An independent tour through Wisconsin farmland to Potosi, with a different route back to Galena.'
 totalDistance: 'Approx. 30 mi outbound · handout estimate'
 estimatedTime: 'Allow time for lunch, museums & optional stops'

@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 const base = process.env.TEST_BASE_PATH?.replace(/\/$/, '') ?? '';
 const tour = `${base}/tours/galena-basecamp/`;
+const potosiTitle = 'An Independent Tour Thru Wisconsin Farmland to Potosi';
 const origin = `http://127.0.0.1:${process.env.TEST_PORT ?? '4321'}`;
 
 test.beforeEach(async ({ page }) => {
@@ -25,6 +26,7 @@ test('Potosi prints directions, visitor details, and map on three US Letter land
   page,
 }) => {
   await page.goto(`${base}/tours/galena-to-potosi/`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(potosiTitle);
   await expect(page.locator('.lunch-note')).toContainText(
     '209 S Main St, Potosi, WI.',
   );
@@ -81,6 +83,9 @@ test('Potosi prints directions, visitor details, and map on three US Letter land
   await expect(page.locator('.print-overview')).toBeVisible();
   await expect(page.locator('.print-qr svg')).toBeVisible();
   await expect(page.locator('.print-route-image')).toBeVisible();
+  await expect(page.locator('.expanded-print-map h2')).toContainText(
+    potosiTitle,
+  );
   expect(
     await page
       .locator('.potosi-visit p')
@@ -221,6 +226,9 @@ test('collection automatically lists all tours', async ({ page }) => {
     recursive: true,
   }).filter((file) => String(file).endsWith('.md')).length;
   await expect(page.locator('.tour-card')).toHaveCount(tourCount);
+  await expect(
+    page.locator('.tour-card').filter({ hasText: potosiTitle }),
+  ).toHaveCount(1);
   await page.getByRole('link', { name: /Welcome to Galena/ }).click();
   await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
 });
