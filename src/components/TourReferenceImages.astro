@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../lib/tours';
+interface Props {
+  images: CollectionEntry<'tours'>['data']['referenceImages'];
+}
+const { images } = Astro.props;
+---
+
+<section class="reference-images" aria-label="Annotated arrival maps">
+  <div class="reference-intro">
+    <h2>Annotated arrival maps</h2>
+    <p>
+      The supplied maps show hotel, registration, parking, and camping details.
+      Both pictures are included in the full printable guide.
+    </p>
+  </div>
+  {images.map((image) => (
+    <figure class="reference-image-page">
+      <figcaption>{image.caption}</figcaption>
+      <img
+        data-reference-image
+        src={withBase(image.src)}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+      />
+      <a
+        class="reference-full-size"
+        href={withBase(image.src)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open full-size picture ↗
+      </a>
+    </figure>
+  ))}
+</section>
+
+<style>
+  .reference-images {
+    margin-top: 40px;
+  }
+  .reference-intro p {
+    color: var(--muted);
+  }
+  .reference-image-page {
+    margin: 28px 0 0;
+  }
+  figcaption {
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    max-width: 1164px;
+    height: auto;
+  }
+  .reference-full-size {
+    display: inline-block;
+    margin-top: 12px;
+  }
+  @media print {
+    .reference-images {
+      margin: 0;
+    }
+    .reference-intro,
+    .reference-full-size {
+      display: none;
+    }
+    :global(body[data-print-map-only='true']) .reference-images {
+      display: none !important;
+    }
+    .reference-image-page {
+      page: tour-landscape;
+      break-before: page;
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      height: 7.85in;
+      margin: 0;
+    }
+    figcaption {
+      flex: 0 0 auto;
+      font-size: 15pt;
+      margin: 0 0 8pt;
+    }
+    img {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      max-width: none;
+      height: 0;
+      object-fit: contain;
+    }
+  }
+</style>

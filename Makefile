@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 export KML SLUG TITLE TOUR OUTPUT ROUTE
 
-.PHONY: help setup dev build check test verify maps refresh-maps directions refresh-directions add-tour resolve-kml browser-setup pdf
+.PHONY: help setup dev build check test verify maps refresh-maps directions refresh-directions add-tour resolve-kml browser-setup pdf map-pdf
 help:
 	@printf '%s\n' \
 	  'make setup                  Install locked npm dependencies' \
@@ -16,7 +16,8 @@ help:
 	  'make resolve-kml KML="wrapper.kml" OUTPUT="full.kml"' \
 	  'make browser-setup          Install Chromium for PDF previews/tests' \
 	  'make pdf TOUR=galena-to-potosi    Build and export PDF with turn maps' \
-	  'make pdf TOUR=farewell-dinner ROUTE=outbound-direct    Print one dinner route'
+	  'make pdf TOUR=farewell-dinner ROUTE=outbound-direct    Print one dinner route' \
+	  'make map-pdf TOUR=galena-basecamp    Export the one-page locations map sheet'
 setup:
 	npm ci
 dev:
@@ -45,3 +46,5 @@ browser-setup:
 	npx playwright install chromium
 pdf: build
 	@if [ -n "$$ROUTE" ]; then npm run pdf:preview -- --tour "$$TOUR" --route "$$ROUTE" --turn-maps; else npm run pdf:preview -- --tour "$$TOUR" --turn-maps; fi
+map-pdf: build
+	npm run pdf:preview -- --tour "$${TOUR:-galena-basecamp}" --map-only

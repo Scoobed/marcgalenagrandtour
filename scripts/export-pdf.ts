@@ -12,13 +12,20 @@ const { values } = parseArgs({
     output: { type: 'string' },
     'turn-maps': { type: 'boolean' },
     route: { type: 'string' },
+    'map-only': { type: 'boolean' },
   },
 });
 const id = values.tour || 'galena-to-potosi';
 const tour = loadTours().find((tour) => tour.id === id);
 if (!tour) throw new Error(`Unknown tour ${id}.`);
 const route = values.route;
+const mapOnly = Boolean(values['map-only']);
+if (mapOnly && (!tour.data.printInsets?.length || route))
+  throw new Error(
+    'Map-only export requires a guide with configured detail maps and no route selector.',
+  );
 const includeTurns = Boolean(
+  !mapOnly &&
   values['turn-maps'] &&
   tour.data.turnMapAppendix &&
   (!tour.data.generatedDirections || route),
@@ -38,7 +45,7 @@ if (
 const output = resolve(
   values.output ||
     process.env.OUTPUT ||
-    `artifacts/${id}-${route ? `${route}-` : ''}${includeTurns ? 'turns' : 'guide'}.pdf`,
+    `artifacts/${id}-${route ? `${route}-` : ''}${mapOnly ? 'map' : includeTurns ? 'turns' : 'guide'}.pdf`,
 );
 const port = await new Promise<number>((resolvePort, reject) => {
   const server = createServer();
@@ -104,11 +111,13 @@ try {
   await page.evaluate(() => {
     window.print = () => {};
   });
-  const printSelector = route
-    ? `button[data-print-route="${route}"]${includeTurns ? '[data-with-turn-maps]' : ':not([data-with-turn-maps])'}`
-    : includeTurns
-      ? '[data-print-turns]'
-      : '[data-print]';
+  const printSelector = mapOnly
+    ? 'button[data-print-map-only]'
+    : route
+      ? `button[data-print-route="${route}"]${includeTurns ? '[data-with-turn-maps]' : ':not([data-with-turn-maps])'}`
+      : includeTurns
+        ? '[data-print-turns]'
+        : '[data-print]';
   await page.locator(printSelector).click();
   await page.waitForFunction(
     () =>

@@ -4,6 +4,7 @@ import { navigationLinks, withBase } from '../lib/tours';
 import { iconSVG, routeSVG } from '../lib/icons';
 import QRCode from 'qrcode';
 import TurnAppendix from './TurnAppendix.astro';
+import TourReferenceImages from './TourReferenceImages.astro';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { directionsMarkup, readSavedDirections } from '../lib/directions';
@@ -42,6 +43,8 @@ const qr = scenicMap
   data-title={tour.title}
   data-print-route="overview"
   data-generated-directions={String(tour.generatedDirections)}
+  data-print-insets={JSON.stringify(tour.printInsets)}
+  data-print-callouts={JSON.stringify(tour.printCallouts)}
 >
   <div class="tour-toolbar">
     <div>
@@ -54,6 +57,11 @@ const qr = scenicMap
           ? 'Print Letter landscape sheet'
           : 'Print route sheet'}
       </button>
+      {tour.printInsets.length > 0 && (
+        <button type="button" class="button button-outline" data-print-map-only>
+          Print locations map only
+        </button>
+      )}
       {tour.turnMapAppendix && !tour.generatedDirections && (
         <button type="button" class="button button-outline" data-print-turns>
           Print with turn maps
@@ -100,6 +108,9 @@ const qr = scenicMap
           button[data-print-route] {
             display: none !important;
           }
+          button[data-print-map-only] {
+            display: none !important;
+          }
         </style>
         <p class="route-notice">
           Enable JavaScript for the interactive map. All locations and
@@ -107,6 +118,13 @@ const qr = scenicMap
           JavaScript.
         </p>
       </noscript>
+      {tour.printInsets.length > 0 && (
+        <p class="map-detail-hint">
+          The printed map sheet includes two enlarged detail maps and labeled
+          location callouts. Choose “Print locations map only” for a single
+          sheet.
+        </p>
+      )}
       <div class="map-key">
         <h2>Map legend</h2>
         <p class="legend-hint">Select a category to show or hide it.</p>
@@ -228,7 +246,10 @@ const qr = scenicMap
   )}
   {tour.printLayout === 'letter-landscape' && (
     <section
-      class="expanded-print-map"
+      class:list={[
+        'expanded-print-map',
+        { 'has-map-details': tour.printInsets.length > 0 },
+      ]}
       aria-label={
         tour.kind === 'basecamp'
           ? 'Full-page locations map'
@@ -271,7 +292,12 @@ const qr = scenicMap
           </div>
         )}
       </header>
-      <div class="print-map-wrapper">
+      <div
+        class:list={[
+          'print-map-wrapper',
+          { 'print-map-composite': tour.printInsets.length > 0 },
+        ]}
+      >
         <div
           data-print-map
           class="print-map-canvas"
@@ -282,6 +308,20 @@ const qr = scenicMap
               : 'Full-page OpenStreetMap with all saved scenic route lines and club waypoints'
           }
         ></div>
+        {tour.printInsets.map((inset) => (
+          <figure
+            class={`print-map-inset print-inset-${inset.position}`}
+            data-print-inset={inset.id}
+          >
+            <figcaption>{inset.title}</figcaption>
+            <div
+              class="print-inset-canvas"
+              data-print-inset-canvas={inset.id}
+              role="img"
+              aria-label={`${inset.title} enlarged OpenStreetMap detail`}
+            />
+          </figure>
+        ))}
         <p class="print-map-message" data-print-map-message>
           Use the website’s Print Letter landscape sheet button while online to
           load this OpenStreetMap before printing.
@@ -312,6 +352,9 @@ const qr = scenicMap
       groupByRoute={tour.generatedDirections}
       draft={tour.generatedDirections}
     />
+  )}
+  {tour.referenceImages.length > 0 && (
+    <TourReferenceImages images={tour.referenceImages} />
   )}
 </tour-map>
 <script>

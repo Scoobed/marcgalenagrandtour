@@ -99,7 +99,7 @@ test('Potosi prints directions then an expanded map on two US Letter landscape p
   expect(rows.every((height) => height > 0)).toBe(true);
 });
 
-test('Galena prints the same two-page format with a tightly fitted locations map', async ({
+test('Galena prints four pages including both annotated arrival pictures', async ({
   page,
 }) => {
   await page.goto(tour);
@@ -125,7 +125,7 @@ test('Galena prints the same two-page format with a tightly fitted locations map
     displayHeaderFooter: false,
   });
   const document = await PDFDocument.load(pdf);
-  expect(document.getPageCount()).toBe(2);
+  expect(document.getPageCount()).toBe(4);
   for (const pdfPage of document.getPages()) {
     expect(pdfPage.getWidth()).toBeCloseTo(792, 0);
     expect(pdfPage.getHeight()).toBeCloseTo(612, 0);

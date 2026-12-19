@@ -1,10 +1,15 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { mapDetailsValid } from './lib/map-details';
 
 const coordinate = z.tuple([
   z.number().min(-90).max(90),
   z.number().min(-180).max(180),
+]);
+const sheetPosition = z.tuple([
+  z.number().min(0).max(1),
+  z.number().min(0).max(1),
 ]);
 
 const tours = defineCollection({
@@ -29,6 +34,44 @@ const tours = defineCollection({
       order: z.number().default(10),
       notice: z.string().min(1),
       printNote: z.string().min(1).optional(),
+      referenceImages: z
+        .array(
+          z.object({
+            src: z
+              .string()
+              .regex(/^\/images\/[a-zA-Z0-9/_-]+\.(png|jpg|webp)$/),
+            alt: z.string().min(1),
+            caption: z.string().min(1),
+            width: z.number().int().positive(),
+            height: z.number().int().positive(),
+          }),
+        )
+        .default([]),
+      printInsets: z
+        .array(
+          z.object({
+            id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+            title: z.string().min(1).max(80),
+            position: z.enum(['top-right', 'bottom-left']),
+            categories: z.array(z.string()).min(1),
+            labelLocations: z.boolean().default(false),
+          }),
+        )
+        .max(2)
+        .default([]),
+      printCallouts: z
+        .array(
+          z.object({
+            category: z.string().min(1),
+            number: z.number().int().min(1).max(9),
+            label: z.string().min(1).max(60),
+            detail: z.string().min(1).max(80),
+            overviewPosition: sheetPosition,
+            detailPosition: sheetPosition,
+          }),
+        )
+        .max(6)
+        .default([]),
       legendItems: z
         .array(
           z.object({
@@ -65,6 +108,19 @@ const tours = defineCollection({
         waypoints: z.array(coordinate).max(3).default([]),
       }),
     })
+    .refine(
+      (data) =>
+        mapDetailsValid(
+          data.printInsets,
+          data.printCallouts,
+          data.legendItems.map((item) => item.id),
+        ),
+      {
+        message:
+          'Map details must use known categories and unique inset IDs, corner positions, and callout numbers/categories.',
+        path: ['printInsets'],
+      },
+    )
     .refine(
       (data) =>
         !data.turnMapAppendix ||

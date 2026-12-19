@@ -5,6 +5,16 @@ import { iconSVG } from '../lib/icons';
 import type { Coordinate, LegendItem } from '../lib/tours';
 import { routeStyle } from '../lib/tours';
 import { projectToLine } from '../lib/route-geometry';
+import type { PrintCallout, PrintInset } from '../lib/map-details';
+import {
+  addDetailExtents,
+  createInsetViews,
+  drawPrintCallouts,
+  insetObstacles,
+  loadPrintTiles,
+  PRINT_MAP_OPTIONS,
+  type InsetView,
+} from './print-map-details';
 
 class TourMap extends HTMLElement {
   private map?: L.Map;
@@ -17,6 +27,39 @@ class TourMap extends HTMLElement {
   private printPromise?: Promise<void>;
   private printReady = false;
   private printReadyFor = '';
+  private printInsets: PrintInset[] = [];
+  private printCallouts: PrintCallout[] = [];
+  private insetViews: InsetView[] = [];
+
+  private async prepareReferenceImages(): Promise<void> {
+    const images = Array.from(
+      this.querySelectorAll<HTMLImageElement>('[data-reference-image]'),
+    );
+    if (!images.length) return;
+    let timeout: number | undefined;
+    try {
+      await Promise.race([
+        Promise.all(
+          images.map(async (image) => {
+            image.loading = 'eager';
+            await image.decode();
+          }),
+        ),
+        new Promise<never>((_, reject) => {
+          timeout = window.setTimeout(
+            () => reject(new Error('Image timeout')),
+            20000,
+          );
+        }),
+      ]);
+    } catch {
+      throw new Error(
+        'An annotated arrival picture could not load. Reload the page and try again; the print dialog was not opened.',
+      );
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
 
   private async prepareTurnImages(scope = 'overview'): Promise<void> {
     const images = Array.from(
@@ -108,20 +151,10 @@ class TourMap extends HTMLElement {
     sheet.dataset.ready = 'false';
     this.printReady = false;
     message.textContent = 'Preparing printable OpenStreetMap…';
+    this.insetViews.forEach((view) => view.map.remove());
+    this.insetViews = [];
     this.printMap?.remove();
-    const map = L.map(canvas, {
-      zoomControl: false,
-      dragging: false,
-      scrollWheelZoom: false,
-      doubleClickZoom: false,
-      touchZoom: false,
-      boxZoom: false,
-      keyboard: false,
-      fadeAnimation: false,
-      zoomAnimation: false,
-      // Fit the route rectangle rather than rounding down to a much wider zoom.
-      zoomSnap: 0,
-    });
+    const map = L.map(canvas, PRINT_MAP_OPTIONS);
     this.printMap = map;
     const bounds = L.latLngBounds([]);
     const lines = this.routeData!.lines.filter(
@@ -205,46 +238,42 @@ class TourMap extends HTMLElement {
         }).addTo(map);
       }
     });
+    this.insetViews =
+      scope === 'overview'
+        ? createInsetViews(this, this.printInsets, waypoints, this.legend)
+        : [];
+    this.insetViews.forEach((view) => bounds.extend(view.map.getBounds()));
     map.fitBounds(bounds, { padding: [18, 18], maxZoom: 18, animate: false });
-    const tiles = L.tileLayer(
-      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      },
+    addDetailExtents(map, this.insetViews);
+    drawPrintCallouts(
+      map,
+      canvas,
+      scope === 'overview' ? this.printCallouts : [],
+      waypoints,
+      this.legend,
+      'overview',
+      insetObstacles(canvas, this.insetViews),
+    );
+    this.insetViews.forEach((view) =>
+      drawPrintCallouts(
+        view.map,
+        view.canvas,
+        this.printCallouts.filter((callout) =>
+          view.config.categories.includes(callout.category),
+        ),
+        view.waypoints,
+        this.legend,
+        view.config.id,
+      ),
     );
     try {
-      await new Promise<void>((resolve, reject) => {
-        const cleanup = () => {
-          window.clearTimeout(timeout);
-          tiles.off('load', loaded);
-          tiles.off('tileerror', failed);
-        };
-        const loaded = () => {
-          cleanup();
-          resolve();
-        };
-        const failed = () => {
-          cleanup();
-          reject(
-            new Error(
-              'OpenStreetMap print tiles could not load. Check your connection and click Print to retry.',
-            ),
-          );
-        };
-        const timeout = window.setTimeout(() => {
-          cleanup();
-          reject(
-            new Error(
-              'OpenStreetMap print tiles timed out. Check your connection and click Print to retry.',
-            ),
-          );
-        }, 20000);
-        tiles.on('load', loaded);
-        tiles.on('tileerror', failed);
-        tiles.addTo(map);
-      });
+      await Promise.all([
+        loadPrintTiles(map),
+        ...this.insetViews.map(async (view) => {
+          await loadPrintTiles(view.map, view.config.title);
+          view.panel.dataset.ready = 'true';
+        }),
+      ]);
       await new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       );
@@ -284,7 +313,7 @@ class TourMap extends HTMLElement {
     });
     const printButtons = Array.from(
       this.querySelectorAll<HTMLButtonElement>(
-        '[data-print], [data-print-turns], button[data-print-route]',
+        '[data-print], [data-print-turns], button[data-print-route], button[data-print-map-only]',
       ),
     );
     printButtons.forEach((printButton) =>
@@ -301,7 +330,12 @@ class TourMap extends HTMLElement {
         });
         printButton.textContent = 'Preparing print maps…';
         try {
+          document.body.dataset.printMapOnly = String(
+            printButton.hasAttribute('data-print-map-only'),
+          );
           this.applyPrintScope(scope);
+          if (!printButton.hasAttribute('data-print-map-only'))
+            await this.prepareReferenceImages();
           if (includeTurns) await this.prepareTurnImages(scope);
           await this.preparePrintMap(scope);
           this.dataset.printState = 'ready';
@@ -334,6 +368,8 @@ class TourMap extends HTMLElement {
     try {
       const legend: LegendItem[] = JSON.parse(this.dataset.legend ?? '[]');
       this.legend = legend;
+      this.printInsets = JSON.parse(this.dataset.printInsets ?? '[]');
+      this.printCallouts = JSON.parse(this.dataset.printCallouts ?? '[]');
       const map = L.map(canvas, {
         scrollWheelZoom: false,
         zoomSnap: 0,
@@ -513,6 +549,22 @@ class TourMap extends HTMLElement {
         else {
           marker.addTo(map);
           unclassified++;
+        }
+        const callout = this.printCallouts.find(
+          (item) => item.category === waypoint.category,
+        );
+        if (callout) {
+          const label = document.createElement('span');
+          label.textContent = callout.label;
+          marker
+            .bindTooltip(label, {
+              permanent: true,
+              direction: 'auto',
+              offset: [0, -7],
+              className: 'event-location-tooltip',
+              opacity: 1,
+            })
+            .openTooltip();
         }
         bounds.extend(waypoint.coordinate);
       });
