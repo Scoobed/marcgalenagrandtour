@@ -289,6 +289,16 @@
     grid-template-columns: 1fr 1fr;
     gap: 14pt;
   }
+  [data-print-layout='letter-landscape'] .field-route-options {
+    gap: 6pt;
+  }
+  .field-route-options .route-choice {
+    margin-bottom: 0;
+    padding: 4pt;
+  }
+  .field-tour-intro {
+    margin: 5pt 0;
+  }
   [data-print-layout='letter-landscape'] .route-leg h2 {
     font:
       bold 11pt/1.2 system-ui,

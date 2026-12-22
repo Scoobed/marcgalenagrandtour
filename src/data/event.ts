@@ -9,6 +9,7 @@ interface Activity {
   location?: string;
   note?: string;
   guideId?: string;
+  guideLabel?: string;
 }
 interface ProgramDay {
   day: string;
@@ -69,6 +70,8 @@ export const program: ProgramDay[] = [
       {
         title: 'Field of Dreams driving tour',
         note: 'Group tour; departure time to be confirmed.',
+        guideId: 'galena-to-field-of-dreams',
+        guideLabel: 'View Field of Dreams routes ↗',
       },
       {
         title: 'Welcome party',

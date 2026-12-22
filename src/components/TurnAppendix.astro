@@ -10,6 +10,7 @@ interface Props {
   kmlFile: string;
   groupByRoute?: boolean;
   draft?: boolean;
+  approximateLocations?: boolean;
 }
 const {
   tourId,
@@ -18,6 +19,7 @@ const {
   kmlFile,
   groupByRoute = false,
   draft = false,
+  approximateLocations = false,
 } = Astro.props;
 const steps = extractTurns(markdown);
 const manifest = readTurnMapManifest(
@@ -48,9 +50,13 @@ const pages = groups.flatMap((group) =>
       data-appendix-route={page.category}
     >
       <header class="turn-appendix-header">
-        <h2>{title} · Turn-by-turn maps</h2>
+        <h2>
+          {title} ·{' '}
+          {approximateLocations ? page.steps[0]?.leg : 'Turn-by-turn maps'}
+        </h2>
         <span>
-          {draft ? 'DRAFT · ' : ''}Appendix {page.number} / {page.total}
+          {draft ? 'DRAFT · ' : approximateLocations ? 'REVIEW · ' : ''}Appendix{' '}
+          {page.number} / {page.total}
         </span>
       </header>
       <div class="turn-card-grid">
@@ -71,7 +77,7 @@ const pages = groups.flatMap((group) =>
                   data-turn-map-route={step.category}
                   width="600"
                   height="220"
-                  alt={`North-up street close-up for ${step.title}. The circle marks ${draft ? 'a map-matched draft location requiring review' : 'the supplied turn location'}.`}
+                  alt={`North-up street close-up for ${step.title}. The circle marks ${step.location === 'estimated' ? 'an approximate maneuver area requiring review, not a verified intersection' : draft ? 'a map-matched draft location requiring review' : 'the supplied turn location'}.`}
                 />
               ) : (
                 <div class="turn-map-unavailable">
@@ -99,8 +105,12 @@ const pages = groups.flatMap((group) =>
           </strong>
         )}
         North is up · Circle ={' '}
-        {draft ? 'map-matched draft location' : 'supplied turn coordinate'} ·
-        Arrows follow saved KML geometry, not a recalculated route · Streets ©
+        {approximateLocations
+          ? 'approximate maneuver area — verify location'
+          : draft
+            ? 'map-matched draft location'
+            : 'supplied turn coordinate'}{' '}
+        · Arrows follow saved KML geometry, not a recalculated route · Streets ©
         OpenStreetMap contributors (ODbL), openstreetmap.org/copyright · Follow
         posted signs and current conditions.
       </footer>

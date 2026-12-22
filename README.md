@@ -56,6 +56,40 @@ The Word handout is authoritative for the written directions and visitor details
 
 Three instructions remain text-only because reliable maneuver coordinates are absent: Main St → Indian Creek, Indian Creek → Banfield, and US-61 → CR-HH. The Banfield Bridge and grotto landmarks are not substituted for road-fork coordinates. The Long Branch fork is described within the following coordinate-backed US-61 step. Admission prices ($10 general / $8 seniors), the lunch beverage offer, free museum details and availability are attributed to the handout and marked for confirmation. No road survey or current venue verification is implied.
 
+### Galena to Field of Dreams
+
+`src/content/tours/galena-to-field-of-dreams.md` adds the guide at `/tours/galena-to-field-of-dreams/`, with a home-page card and a link from Monday's existing group-tour schedule entry. The supplied KMZ's embedded KML is preserved byte-for-byte at `public/routes/imports/field-of-dreams-original.kml`. The working `public/routes/galena-to-field-of-dreams.kml` adds categories, removes exact duplicate named pins, and applies the explicitly requested removal of unintended reversals.
+
+The original archive retains all **10,392 line coordinates**. The corrected working map retains **10,074** of those coordinates across six alternatives, plus all 24 distinct source pins. `scripts/lib/field-route-corrections.ts` records source fingerprints and exact shared-coordinate splice points. No replacement road segment is invented. Inbound 1 loses its two road U-turns and roughly 6.15 miles of retracing; Outbound 1 and 2 end at their first arrival instead of continuing on 0.08-mile and 0.06-mile out-and-backs. The intended New Melleray Abbey visit and access road are retained.
+
+- **Outbound 1–3:** three separate solid-color alternatives from DeSoto House Hotel to Field of Dreams.
+- **Inbound 1:** a purple dashed line from Field of Dreams via the source Dyersville, Epworth and New Melleray Abbey waypoints to Galena.
+- **Inbound 2:** an orange dashed line starting at 110 11th St NE in **Dyersville**, not the movie site.
+- **Inbound 3 · Direct:** a teal dashed line starting in **Dyersville**, not the movie site. “Direct” is the source label, not a live fastest-route calculation.
+
+Choose one alternative per direction; matching option numbers do not imply paired round trips. No Field of Dreams → Dyersville connector has been invented. Activities are mapped places, not a required stop sequence. Confirm admission, opening hours, access and your chosen departure points with the organizer.
+
+The six **Show … on map** buttons isolate one working line; **Show all locations** restores the complete map. The top print button produces the two-page comparison guide. Each **Print … map** button produces one Letter-landscape sheet with that route and nearby source places. The original Google map has not been edited and may still contain the old reversals, so this guide no longer links to it as the active route. Use the corrected local KML download; direct Google/Apple GPS links can still recalculate different roads.
+
+The provided Word document is extracted into `data/provided-directions/galena-to-field-of-dreams.json`, preserving its original 125 instructions, distances, summaries and paragraph references. The active guide omits ten redundant instructions and renders **115** corrected maneuvers (19/18/14 outbound, 36/21/7 inbound). Changed routes show corrected source-line distance estimates and withdraw obsolete document travel-time estimates. The Word document and its office lock file are not modified.
+
+Each route's provided-directions section offers **Print these directions** and **Print directions with turn maps**. Turn cards are grouped by alternative, four per landscape page; another route's instructions never enter the selected packet. All 115 local street diagrams label the circle **APPROXIMATE MANEUVER AREA — VERIFY LOCATION**, because centers are derived from document distances and source-waypoint anchors rather than supplied intersection coordinates. Unresolvable steps retain review cards instead of guessed positions. The existing Potosi and dinner map labels remain unchanged.
+
+To refresh the guide from another full KML export:
+
+```sh
+node scripts/import-field-of-dreams.ts --source "/path/to/full.kml"
+python3 scripts/import-field-directions.py --source "Driving Directions for Galena to Field of Dreams.docx"
+node scripts/field-directions.ts
+make maps TOUR=galena-to-field-of-dreams
+make verify
+TEST_PORT=4337 make test
+make pdf TOUR=galena-to-field-of-dreams
+make pdf TOUR=galena-to-field-of-dreams ROUTE=inbound-2
+```
+
+The importer rejects unexpected layers or changed correction source fingerprints instead of silently restoring removed reversals. Review correction anchors when importing a revised export. Keep both KMLs, the provided-directions JSON, cached road geometry and generated SVGs in the repository. `routeMapPrint: true`, `providedDirections: true` and `turnMapAppendix: true` preserve map-only printing while adding selected-route instruction packets. `npm run provided-directions:check` checks document/KML/rendered-content freshness during builds; Python is only required for explicit Word imports. `npm run pdf:preview -- --tour galena-to-field-of-dreams --route inbound-1 --directions` exports instructions and map without cards; `make pdf TOUR=galena-to-field-of-dreams ROUTE=inbound-1` includes the cards. A route's `data-route-summary` supplies its printed map note. Existing dinner PDFs retain their draft labels and turn-map options.
+
 ### Farewell dinner routes
 
 `src/content/tours/farewell-dinner.md` adds the Thursday, May 20 farewell dinner at Chestnut Mountain Resort, 6 PM–8:30 PM, with a link from the event schedule. Its saved map has **two alternative outbound routes**, not two consecutive legs:

@@ -25,6 +25,8 @@ const tours = defineCollection({
       demonstration: z.boolean().default(false),
       turnMapAppendix: z.boolean().default(false),
       generatedDirections: z.boolean().default(false),
+      providedDirections: z.boolean().default(false),
+      routeMapPrint: z.boolean().default(false),
       directionNotes: z.record(z.string(), z.array(z.string())).default({}),
       printLayout: z.enum(['standard', 'letter-landscape']).default('standard'),
       printMap: z
@@ -108,6 +110,31 @@ const tours = defineCollection({
         waypoints: z.array(coordinate).max(3).default([]),
       }),
     })
+    .refine(
+      (data) =>
+        !data.routeMapPrint ||
+        (data.kind === 'driving' &&
+          data.printLayout === 'letter-landscape' &&
+          !data.generatedDirections &&
+          (!data.turnMapAppendix || data.providedDirections)),
+      {
+        message:
+          'Route-map printing requires a landscape driving guide without generated directions; an appendix must use providedDirections.',
+        path: ['routeMapPrint'],
+      },
+    )
+    .refine(
+      (data) =>
+        !data.providedDirections ||
+        (data.routeMapPrint &&
+          data.turnMapAppendix &&
+          !data.generatedDirections),
+      {
+        message:
+          'Provided directions require route-map printing and a route-grouped turn appendix, without generated directions.',
+        path: ['providedDirections'],
+      },
+    )
     .refine(
       (data) =>
         mapDetailsValid(

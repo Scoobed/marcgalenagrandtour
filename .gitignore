@@ -7,3 +7,4 @@ dist/
 playwright-report/
 artifacts/
 test-results/
+.~lock.*#

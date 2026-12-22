@@ -1,0 +1,580 @@
+{
+  "version": 2,
+  "steps": [
+    {
+      "id": "step-01",
+      "fingerprint": "c7a57e336e556fb689c1b9d618546d264ec4a0b2303e5558d42b79351ae677c4",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-01.svg"
+    },
+    {
+      "id": "step-02",
+      "fingerprint": "2c1a6f539a3521e0770b7909095709a0c2d28ce74be3bc644bea58f250ea4614",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-02.svg"
+    },
+    {
+      "id": "step-03",
+      "fingerprint": "1633df8118755223e559730227805e2cced0c16f585b89db97623f909a89d47f",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-03.svg"
+    },
+    {
+      "id": "step-04",
+      "fingerprint": "0a4d1fdf378e66e786b3289a41408a0a9e70b76861e95499f38119b9ef06614e",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-04.svg"
+    },
+    {
+      "id": "step-05",
+      "fingerprint": "58966e773f8192cf1ce4bd1894a262c1e913f7a83071cd7d19d0f388f51c0eef",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-05.svg"
+    },
+    {
+      "id": "step-06",
+      "fingerprint": "954704373c4dd6b05b103ad3ad47f2a797a8534a610655104ac5cc59af5aeb48",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-06.svg"
+    },
+    {
+      "id": "step-07",
+      "fingerprint": "85bac839a15e04e5613c4e3122e14eff494acc5f1afd60106f174c0cb72a9cf4",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-07.svg"
+    },
+    {
+      "id": "step-08",
+      "fingerprint": "ca097751ac4d1f25a7b3f60519e41bc91b1bc160029c6fb0b66b685af9f788f5",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-08.svg"
+    },
+    {
+      "id": "step-09",
+      "fingerprint": "a6f640a761b9e5f17e12e7474b4839f56f747098f2bbb37022d991f1835b5121",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-09.svg"
+    },
+    {
+      "id": "step-10",
+      "fingerprint": "a027eddec6db7c75b8857776fc40577b7d9571f751622d1f735597950c61fa34",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-10.svg"
+    },
+    {
+      "id": "step-11",
+      "fingerprint": "b66ffe520408d79cab0617c2cd036e15ae6aceb6495ef050c9bd27ac74a10894",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-11.svg"
+    },
+    {
+      "id": "step-12",
+      "fingerprint": "08f89a300d26a83a982dde5a3626cd37e73541cfd66905682f3b9e304d2e8232",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-12.svg"
+    },
+    {
+      "id": "step-13",
+      "fingerprint": "055496d5df0775cbacc8ca546330b136f115f49900adde0dc97a216af05d9d20",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-13.svg"
+    },
+    {
+      "id": "step-14",
+      "fingerprint": "e7fef0ed30ae45d30a06c746214e76857d48de0fcbba8ebb69c5eb8ea5ed83d1",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-14.svg"
+    },
+    {
+      "id": "step-15",
+      "fingerprint": "a360991f9709f28f80ca23d7b19a9242c6fca927ec873250f9e360639caa024b",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-15.svg"
+    },
+    {
+      "id": "step-16",
+      "fingerprint": "4172dbe092ff4489571ffa91424997fff128f66b092e2b2e83dad47822931194",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-16.svg"
+    },
+    {
+      "id": "step-17",
+      "fingerprint": "b41cbe27b087ac99ce117b56c970721dcfa1196fad323287a0f5e1e6c8e1831b",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-17.svg"
+    },
+    {
+      "id": "step-18",
+      "fingerprint": "695a4d66fcb2749a12388bdac2ef4edec83303ee92cc9605faf752c0fa54520f",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-18.svg"
+    },
+    {
+      "id": "step-19",
+      "fingerprint": "f43098c4bed6e08296d0c54e1c5096ead738ccf569d67eca2874952c0761776c",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-19.svg"
+    },
+    {
+      "id": "step-20",
+      "fingerprint": "3310cb1a3d3f948e7d566ea14b0528b92ee6ef7784b38e9dd6f1215b595ed4d7",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-20.svg"
+    },
+    {
+      "id": "step-21",
+      "fingerprint": "4c93679b21eaf3d49cf3a19d79a3d9c01bedda22203c5b4d42e5008f0c066cf4",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-21.svg"
+    },
+    {
+      "id": "step-22",
+      "fingerprint": "634a44047ff8a204a3355dcee921ea2a56cf8327f4d98d117fbad93c2e354fc0",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-22.svg"
+    },
+    {
+      "id": "step-23",
+      "fingerprint": "70464b59ad7250397e7456dd08d88f4beae99bafef3ebeca83fa8f753c116667",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-23.svg"
+    },
+    {
+      "id": "step-24",
+      "fingerprint": "024c6a992917896d62aa2c62186e35871ba05f04069c8b619fcc86a65c1aa123",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-24.svg"
+    },
+    {
+      "id": "step-25",
+      "fingerprint": "a302ace1e18af3e6b2be194fd0967a5cfcdf678e1d329d8347c4621545eefd3b",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-25.svg"
+    },
+    {
+      "id": "step-26",
+      "fingerprint": "bdd34699d085950564e8b9be37a12c4224383cf890f0a60921a641382d8c7bbd",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-26.svg"
+    },
+    {
+      "id": "step-27",
+      "fingerprint": "7330ab1bba0ddc0da35af265400994b52ff91421381a642599d82dbf5caf032d",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-27.svg"
+    },
+    {
+      "id": "step-28",
+      "fingerprint": "102941158b6756bc5aaadddb6d9e94fb14e7fbdc3a1c14ced1ef2b5f91392979",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-28.svg"
+    },
+    {
+      "id": "step-29",
+      "fingerprint": "2433ca89c9bb8eab770a3964af8999b57b09e79474a15d8428f16f693e833e9d",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-29.svg"
+    },
+    {
+      "id": "step-30",
+      "fingerprint": "952188cf9244b2c60b902fb954be6cf557a466b6196aac0a0e378c236ed56ff4",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-30.svg"
+    },
+    {
+      "id": "step-31",
+      "fingerprint": "df53f93ae35c4a834bfab78f1d4de2028d36dd335c5048dab98d64c14350ad91",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-31.svg"
+    },
+    {
+      "id": "step-32",
+      "fingerprint": "9123de238cb8c5e37147d7f6418f4c8c3e7dfac53c438ec722249a63dccc40e3",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-32.svg"
+    },
+    {
+      "id": "step-33",
+      "fingerprint": "828ff5cd7c5ddf77431042e2be45a60c9ee6d2ffddec73faa509664196bcad95",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-33.svg"
+    },
+    {
+      "id": "step-34",
+      "fingerprint": "0dac43a922442a16a4c39a56e34edd938c8183fe0a17a8175773b6cf970c561e",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-34.svg"
+    },
+    {
+      "id": "step-35",
+      "fingerprint": "97686c026823c3c86d0e96d90b19965724ccd3af83b02c59f1e572320ab1deec",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-35.svg"
+    },
+    {
+      "id": "step-36",
+      "fingerprint": "53e9d29624f90c52dda305d1f2a74bb6bc5da842c749479d5593fb734d41a042",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-36.svg"
+    },
+    {
+      "id": "step-37",
+      "fingerprint": "65d0d096a14c50ceee92f342eb3bc596f5e69eb312fe18a11215b528c1399a2b",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-37.svg"
+    },
+    {
+      "id": "step-38",
+      "fingerprint": "1d034073a6dd9dd2cd8cdb9c7f8cdefdea8594808fa842cf589cb518b69adb83",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-38.svg"
+    },
+    {
+      "id": "step-39",
+      "fingerprint": "ccde4ae0653a720d1f6e7a7c8768f12190bee985e6e3c71e0138e841e0f82530",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-39.svg"
+    },
+    {
+      "id": "step-40",
+      "fingerprint": "23377e3aa0c339fcdd23090f7a852d29b241cb98c605d160c889a5f4dce03a9e",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-40.svg"
+    },
+    {
+      "id": "step-41",
+      "fingerprint": "c26560b41befb958040144adead83f4d92a98356efe4aaacdd7f51444c32a56a",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-41.svg"
+    },
+    {
+      "id": "step-42",
+      "fingerprint": "7ce28700ecf6d21ed81255b71ee7325a699e93f1e648479c0b4e2ceb500c22a2",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-42.svg"
+    },
+    {
+      "id": "step-43",
+      "fingerprint": "48caafe0d2cc5c6edba7556c07eee2ad65ef80847cfad09c72e7967c7e626857",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-43.svg"
+    },
+    {
+      "id": "step-44",
+      "fingerprint": "78c27fd5027c7c4ba29b38700b9023a3ac2416605a983d5839e69408f8f9d260",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-44.svg"
+    },
+    {
+      "id": "step-45",
+      "fingerprint": "aa192eda08aca27d1b2e26141dad4be45c6c1f23e47400940b6622c6656be15c",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-45.svg"
+    },
+    {
+      "id": "step-46",
+      "fingerprint": "48b9af946b3e5a8d28fd5da5cc03b2574605190f8d8a8766b38b2e5ccbae4772",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-46.svg"
+    },
+    {
+      "id": "step-47",
+      "fingerprint": "dda5f95883bee79952a1bcc4c2b6603b2a4a41a278ec74e3966ec806f4532d8c",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-47.svg"
+    },
+    {
+      "id": "step-48",
+      "fingerprint": "abe49fe987279502675cf5db3c175022242f7a6d26042a59a32e2b182cbba4c1",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-48.svg"
+    },
+    {
+      "id": "step-49",
+      "fingerprint": "0352affc02be5f3fd6e399087231a54416e7dc594fd023a1af6a91f8cc68fa1e",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-49.svg"
+    },
+    {
+      "id": "step-50",
+      "fingerprint": "40b13e300a7dda9352d3518db0566f3453409609329676bb573c8b59e2ebb587",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-50.svg"
+    },
+    {
+      "id": "step-51",
+      "fingerprint": "167b4b62fb91303785ccaf65ac3e9bc32c9e2aa2b2013a31d964f522beca50bb",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-51.svg"
+    },
+    {
+      "id": "step-52",
+      "fingerprint": "307c3dc23ac3c597cbc7a0824386d31d824421199a05e62e2a6b6821035781b6",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-52.svg"
+    },
+    {
+      "id": "step-53",
+      "fingerprint": "73ca778b36bb4d10ccf86d218629a79bb8de6bf56d597441dbd30b65c2ba39c6",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-53.svg"
+    },
+    {
+      "id": "step-54",
+      "fingerprint": "9d724b1419181e1067257f8c294b1f5bde78b0182393220890b8645f0872df0e",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-54.svg"
+    },
+    {
+      "id": "step-55",
+      "fingerprint": "f0726328ee06e9c712037453b129be34ff8a109b4ebfd616a33352e210d63fa1",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-55.svg"
+    },
+    {
+      "id": "step-56",
+      "fingerprint": "5bd7320b9e6d4ad5d7694d48f75752e2cb55420a997c39383a13bda3af5ce8d2",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-56.svg"
+    },
+    {
+      "id": "step-57",
+      "fingerprint": "bd73921afc255f2e3b0cb782c9d7c60a4d472b62d8949627520d751f2cfb59fd",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-57.svg"
+    },
+    {
+      "id": "step-58",
+      "fingerprint": "de2988ea0c335e98f97ad2ec476af91f78cd6f57daf4cb2b6b31c385f83f1bdc",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-58.svg"
+    },
+    {
+      "id": "step-59",
+      "fingerprint": "16a43a6e5e97ab5bdcb34fa5e12ffb7a08681de93d536fcefa6b90f297af25e1",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-59.svg"
+    },
+    {
+      "id": "step-60",
+      "fingerprint": "57056d107c54087f6f71ecb461aa658f245f4cb9d0a33b5082d4ca9b7e6464f5",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-60.svg"
+    },
+    {
+      "id": "step-61",
+      "fingerprint": "13f1cee67a6addc42a4f0406b5e11718802be21c71ec38a9e79fc62448466154",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-61.svg"
+    },
+    {
+      "id": "step-62",
+      "fingerprint": "1a2928561a312e867051d3c6fcda96bb0d0716af5d7b2f34a34bde5a0ebb46ca",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-62.svg"
+    },
+    {
+      "id": "step-63",
+      "fingerprint": "3957ed0997ca6dfb2eb825520ec95c3b7c807bafafc3f27ac4396a3db7f409ef",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-63.svg"
+    },
+    {
+      "id": "step-64",
+      "fingerprint": "4e7cfcb9e438b7f771391912b92dc566b27741b0dea52265b8170c47eaa91819",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-64.svg"
+    },
+    {
+      "id": "step-65",
+      "fingerprint": "e6ab59b99c4db30105150a3893f4aed23c0b7197b61eb5248d6998ca2c885f43",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-65.svg"
+    },
+    {
+      "id": "step-66",
+      "fingerprint": "245b7e70cf81cae7a8a11856de81836deb722a4f29268ed0bf43ba8dcae7984f",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-66.svg"
+    },
+    {
+      "id": "step-67",
+      "fingerprint": "c72c7e93b1201ca2d2f74cc9393edadf943a8eb54d9ffa210b584102e5d195e5",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-67.svg"
+    },
+    {
+      "id": "step-68",
+      "fingerprint": "3df12f29c1816f17465b5e0bce48117d4d9e9fcfcc2b9bd4fcb543b08b647d2a",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-68.svg"
+    },
+    {
+      "id": "step-69",
+      "fingerprint": "2b95bb86e22ad0a219ee1ba925e5b4b350630e2224b714d8ccc09f779d6cebd0",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-69.svg"
+    },
+    {
+      "id": "step-70",
+      "fingerprint": "6f54354f3d2bf68203d8c7507c10f7d0bcb7c96b5e61750d862b2908f1b0d0fd",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-70.svg"
+    },
+    {
+      "id": "step-71",
+      "fingerprint": "97e5d3483c362efc4efffb192be1807ed5a1e2b4d49d218767ed9481b52b2e0c",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-71.svg"
+    },
+    {
+      "id": "step-72",
+      "fingerprint": "c8fb952b4bcf5b6f69a16d8c54a2699d38cd810ab134ca5733875171e6fb290f",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-72.svg"
+    },
+    {
+      "id": "step-73",
+      "fingerprint": "432be46f65aa065c24f85141ea7bc7cdb11c07c8cad8f3524187e1efee3896a1",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-73.svg"
+    },
+    {
+      "id": "step-74",
+      "fingerprint": "e0cc3febd421c07e505e5f0d1613be592879ae87ebe693b89cc3299adc4193f1",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-74.svg"
+    },
+    {
+      "id": "step-75",
+      "fingerprint": "b68cb56a13baad12a8578059dc3c69cf619569b63a93c5d8fa11d3b36288d841",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-75.svg"
+    },
+    {
+      "id": "step-76",
+      "fingerprint": "5527ea97775666eed62060b8db730aa0e1ce4c025b67ecf30bb4110cc5433b7f",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-76.svg"
+    },
+    {
+      "id": "step-77",
+      "fingerprint": "ed5d166872cdb12076947c0938d570e61c18f90ae12fd221f77e8914db5be458",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-77.svg"
+    },
+    {
+      "id": "step-78",
+      "fingerprint": "630029ace9aebb530f4ea1b002c7db13b3459285fb314d60f57be7c788479f11",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-78.svg"
+    },
+    {
+      "id": "step-79",
+      "fingerprint": "ada2ca23b4ddaad4b3c09dcd74235297c8ae5d2e4a6b883d583c9b2c61f2cb43",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-79.svg"
+    },
+    {
+      "id": "step-80",
+      "fingerprint": "648f9db1a65ed233a068601935a10be7b07a4c95aff4df6b471f4a293962c8e6",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-80.svg"
+    },
+    {
+      "id": "step-81",
+      "fingerprint": "d4c2aeff9d0127f26f4b2f6b92169d61a0e09300ff19feb607208f9ae82c70ec",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-81.svg"
+    },
+    {
+      "id": "step-82",
+      "fingerprint": "6ff8a378ec3ad0083c79bad806697646cc6eefcadba479a9dfd4e0d88ae021ba",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-82.svg"
+    },
+    {
+      "id": "step-83",
+      "fingerprint": "4b87f2e12835de39f95dd6199241d7f6337c248cb350144e7b85832925f0ec6a",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-83.svg"
+    },
+    {
+      "id": "step-84",
+      "fingerprint": "18dd678c7571409c856a08b53441bea5cf65e423d69ee8ae3965fc490df452f5",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-84.svg"
+    },
+    {
+      "id": "step-85",
+      "fingerprint": "74a55fd32b5ab2439c24e3c676eab3c32bacaf77885568e63774a421c4835c74",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-85.svg"
+    },
+    {
+      "id": "step-86",
+      "fingerprint": "3d81b9601202ffccbcf6579361927b42f3b177e576a5465853ed9ecd9539cf4b",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-86.svg"
+    },
+    {
+      "id": "step-87",
+      "fingerprint": "76a2100600c2491ed57590d2dd5786ba2b85071d3ebf21c737cb2922b115deb9",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-87.svg"
+    },
+    {
+      "id": "step-88",
+      "fingerprint": "05faa930cd60c89b86b835575135786665bb1ae262c64f34aa85d17d30559421",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-88.svg"
+    },
+    {
+      "id": "step-89",
+      "fingerprint": "3d6df44ed0e2ac5de4a6985f0a022c60eabf856da46f8052b0bd8fccf35bd8fc",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-89.svg"
+    },
+    {
+      "id": "step-90",
+      "fingerprint": "0cce3bf144d4f32f996a36e6c0b25c4806e376d7d73fdbfe652f42cfbac7982c",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-90.svg"
+    },
+    {
+      "id": "step-91",
+      "fingerprint": "8ab8e0ae6e2c02414a276c26a2fd333f092566b3650f2cde47f051adb6a07b7d",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-91.svg"
+    },
+    {
+      "id": "step-92",
+      "fingerprint": "ce87e8711fa14f6ca8a6c974e3ed01d8fb73d0ac569b430a71b53ea2bdd0c656",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-92.svg"
+    },
+    {
+      "id": "step-93",
+      "fingerprint": "7d03dd1bcefe21efec8afd86dcadf75804bf5657d3837c043a79a715088440f5",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-93.svg"
+    },
+    {
+      "id": "step-94",
+      "fingerprint": "f6580cd8648d02df8b4827aac4210c3dcdabd1afab9bdeaa8c7ed35b8f273092",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-94.svg"
+    },
+    {
+      "id": "step-95",
+      "fingerprint": "a8a42f12f75c91ee5081e6d9624b52774127ce1fb1796adf02f547ebcec7770e",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-95.svg"
+    },
+    {
+      "id": "step-96",
+      "fingerprint": "4f33a75efc081a05fc2f31b968505bac1270791431e30d8e2b7f655156036460",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-96.svg"
+    },
+    {
+      "id": "step-97",
+      "fingerprint": "c94d8ef763dfda23ff5a4b7b69dec5c5ef76cdba86c49533651f6e30158c369b",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-97.svg"
+    },
+    {
+      "id": "step-98",
+      "fingerprint": "674a33d874c37709d4ae7e8469a873787dc080e176244c05c5e081d17fa8a9ca",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-98.svg"
+    },
+    {
+      "id": "step-99",
+      "fingerprint": "d7c6e11a83bbfbaa6e940ed1658cabd0b64daf9f0a15a282ee3d3e2afc51558f",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-99.svg"
+    },
+    {
+      "id": "step-100",
+      "fingerprint": "57dd3c962d302d36f69a661365a92f09de0f91020770c834ea23af66701fe7ef",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-100.svg"
+    },
+    {
+      "id": "step-101",
+      "fingerprint": "06cb7212660c55b40bc7b41f6abb7fdfdf31d375493104b656acbb1cebd260a5",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-101.svg"
+    },
+    {
+      "id": "step-102",
+      "fingerprint": "372a08e4166464136902fa832d44f5b696482a97dbf2e0f8d3a3c91149c3ef55",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-102.svg"
+    },
+    {
+      "id": "step-103",
+      "fingerprint": "3c8f5af276ce90e5430cd26e6927ad3620d58fd55e330f275b36bb0176dc25c2",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-103.svg"
+    },
+    {
+      "id": "step-104",
+      "fingerprint": "9712dcaa6caeed129fa8c18db6f6a3e8cb829eb677d31dd4a5feab173fa83c58",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-104.svg"
+    },
+    {
+      "id": "step-105",
+      "fingerprint": "b6c7eef8443298a66f7aaffbd4f10d558d90feaf2aeb3f135cfd6f8470b7f8bc",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-105.svg"
+    },
+    {
+      "id": "step-106",
+      "fingerprint": "a2c20945384bd4ac4e15d45c5795714d5ae8394abc46e5e0205700cceca15360",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-106.svg"
+    },
+    {
+      "id": "step-107",
+      "fingerprint": "a598326ab6425a64744b8de319b80f5848d136c8b3ebd3d2489f85047d4aedff",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-107.svg"
+    },
+    {
+      "id": "step-108",
+      "fingerprint": "4c64902c3d7ab7a115babc7c2035a721275a4d20bed92e887f5b358c2cf8df04",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-108.svg"
+    },
+    {
+      "id": "step-109",
+      "fingerprint": "0d15288e31076c19a94dab1f0adf910ac4c5503cf7d6060e3257df6170f92744",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-109.svg"
+    },
+    {
+      "id": "step-110",
+      "fingerprint": "b92bfbdceb923c34d8bb94eb79860d4018f05cf5c48627e506a19fd97746a123",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-110.svg"
+    },
+    {
+      "id": "step-111",
+      "fingerprint": "36f8f6affeffc553b43718f541145382a320764f9c66db89013e6e9e4f4c7e02",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-111.svg"
+    },
+    {
+      "id": "step-112",
+      "fingerprint": "08020b5eb976541e8cdbfade540b15a1512085d1eedb55c5fdb64f35782f756b",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-112.svg"
+    },
+    {
+      "id": "step-113",
+      "fingerprint": "2cfd8cbae2609e5fe9d38074c73e19433584e397d9164ef6f48a3a30262d9ebe",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-113.svg"
+    },
+    {
+      "id": "step-114",
+      "fingerprint": "3afe36bc30032006dd1a838a39abd59fdb602fdb7656423aeacc4d7ca4d5aabb",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-114.svg"
+    },
+    {
+      "id": "step-115",
+      "fingerprint": "0cb4598f1ed82659042527051dda5286418ff641f4dc07cfa6595a46bd6054d9",
+      "image": "/turn-maps/galena-to-field-of-dreams/step-115.svg"
+    }
+  ]
+}

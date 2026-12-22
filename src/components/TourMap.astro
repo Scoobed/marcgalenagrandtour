@@ -43,6 +43,8 @@ const qr = scenicMap
   data-title={tour.title}
   data-print-route="overview"
   data-generated-directions={String(tour.generatedDirections)}
+  data-provided-directions={String(tour.providedDirections)}
+  data-route-map-print={String(tour.routeMapPrint)}
   data-print-insets={JSON.stringify(tour.printInsets)}
   data-print-callouts={JSON.stringify(tour.printCallouts)}
 >
@@ -62,11 +64,13 @@ const qr = scenicMap
           Print locations map only
         </button>
       )}
-      {tour.turnMapAppendix && !tour.generatedDirections && (
-        <button type="button" class="button button-outline" data-print-turns>
-          Print with turn maps
-        </button>
-      )}
+      {tour.turnMapAppendix &&
+        !tour.generatedDirections &&
+        !tour.providedDirections && (
+          <button type="button" class="button button-outline" data-print-turns>
+            Print with turn maps
+          </button>
+        )}
       <a class="button button-outline" href={withBase(tour.kmlFile)} download>
         Download KML ↓
       </a>
@@ -349,8 +353,9 @@ const qr = scenicMap
       title={tour.title}
       markdown={markdown + generatedMarkup}
       kmlFile={tour.kmlFile}
-      groupByRoute={tour.generatedDirections}
+      groupByRoute={tour.generatedDirections || tour.providedDirections}
       draft={tour.generatedDirections}
+      approximateLocations={tour.providedDirections}
     />
   )}
   {tour.referenceImages.length > 0 && (

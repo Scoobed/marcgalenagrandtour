@@ -13,6 +13,7 @@ const { values } = parseArgs({
     'turn-maps': { type: 'boolean' },
     route: { type: 'string' },
     'map-only': { type: 'boolean' },
+    directions: { type: 'boolean' },
   },
 });
 const id = values.tour || 'galena-to-potosi';
@@ -28,24 +29,31 @@ const includeTurns = Boolean(
   !mapOnly &&
   values['turn-maps'] &&
   tour.data.turnMapAppendix &&
-  (!tour.data.generatedDirections || route),
+  ((!tour.data.generatedDirections && !tour.data.providedDirections) || route),
 );
+const includeDirections = Boolean(
+  route && tour.data.providedDirections && (values.directions || includeTurns),
+);
+if (values.directions && (!includeDirections || mapOnly))
+  throw new Error(
+    '--directions requires a provided-directions guide and a selected route.',
+  );
 if (
   route &&
-  (!tour.data.generatedDirections ||
+  ((!tour.data.generatedDirections && !tour.data.routeMapPrint) ||
     !tour.data.legendItems.some(
       (item: { id: string; lineStyle?: string }) =>
         item.id === route && item.lineStyle,
     ))
 ) {
   throw new Error(
-    'Choose a generated direction route category, such as outbound-scenic, outbound-direct, or return.',
+    'Choose a saved route category from a guide with generated directions or routeMapPrint enabled.',
   );
 }
 const output = resolve(
   values.output ||
     process.env.OUTPUT ||
-    `artifacts/${id}-${route ? `${route}-` : ''}${mapOnly ? 'map' : includeTurns ? 'turns' : 'guide'}.pdf`,
+    `artifacts/${id}-${route ? `${route}-` : ''}${mapOnly ? 'map' : includeTurns ? 'turns' : includeDirections ? 'directions' : 'guide'}.pdf`,
 );
 const port = await new Promise<number>((resolvePort, reject) => {
   const server = createServer();
@@ -114,7 +122,7 @@ try {
   const printSelector = mapOnly
     ? 'button[data-print-map-only]'
     : route
-      ? `button[data-print-route="${route}"]${includeTurns ? '[data-with-turn-maps]' : ':not([data-with-turn-maps])'}`
+      ? `button[data-print-route="${route}"]${includeTurns ? '[data-with-turn-maps]' : includeDirections ? '[data-with-directions]:not([data-with-turn-maps])' : ':not([data-with-turn-maps]):not([data-with-directions])'}`
       : includeTurns
         ? '[data-print-turns]'
         : '[data-print]';

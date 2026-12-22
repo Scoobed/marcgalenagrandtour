@@ -52,6 +52,15 @@
     .print-overview {
     display: none !important;
   }
+  tour-map[data-provided-directions='true'][data-print-directions='true']
+    .directions
+    > :not(.provided-directions),
+  tour-map[data-provided-directions='true'][data-print-directions='true']
+    .map-column,
+  tour-map[data-provided-directions='true'][data-print-directions='true']
+    .print-overview {
+    display: none !important;
+  }
   body[data-print-route]:not([data-print-route='overview']) .tour-meta,
   body[data-print-route]:not([data-print-route='overview']) .route-notice {
     display: none !important;

@@ -180,14 +180,31 @@ class TourMap extends HTMLElement {
       },
     );
     const label = this.legend.find((item) => item.id === scope)?.label ?? scope;
-    const labels: Record<string, string> = {
-      'data-print-map-title': `${this.dataset.title} · ${label} — DRAFT`,
-      'data-print-map-summary':
-        'Saved route only · Draft instructions — organizer approval required',
-      'data-print-map-note':
-        'DRAFT — organizer review required. Confirm access, entrances, parking, and any marked maneuver before travel.',
-      'data-print-map-context': `Only ${label} and nearby source locations are shown. Other route options are omitted from this printout. Matching uses cached OpenStreetMap data, not a field survey.`,
-    };
+    const labels: Record<string, string> =
+      this.dataset.generatedDirections === 'true'
+        ? {
+            'data-print-map-title': `${this.dataset.title} · ${label} — DRAFT`,
+            'data-print-map-summary':
+              'Saved route only · Draft instructions — organizer approval required',
+            'data-print-map-note':
+              'DRAFT — organizer review required. Confirm access, entrances, parking, and any marked maneuver before travel.',
+            'data-print-map-context': `Only ${label} and nearby source locations are shown. Other route options are omitted from this printout. Matching uses cached OpenStreetMap data, not a field survey.`,
+          }
+        : {
+            'data-print-map-title': `${this.dataset.title} · ${label}`,
+            'data-print-map-summary':
+              this.dataset.providedDirections === 'true'
+                ? 'Selected working route · Approximate map areas require review'
+                : 'Selected saved route · Source geometry preserved',
+            'data-print-map-note':
+              this.querySelector<HTMLElement>(
+                `[data-route-option="${scope}"] [data-route-summary]`,
+              )?.textContent?.trim() ?? `Only ${label} is shown.`,
+            'data-print-map-context':
+              this.dataset.providedDirections === 'true'
+                ? `Only ${label} and nearby source places are shown. Use the supplied written directions. Turn-map centers are approximate, not verified intersections; confirm access and current road conditions.`
+                : `Only ${label} and nearby source places are shown. No turn-by-turn instructions were supplied. Confirm access, parking and current road conditions with the organizer.`,
+          };
     for (const [attribute, text] of Object.entries(labels)) {
       const node = this.querySelector<HTMLElement>(`[${attribute}]`);
       if (node)
@@ -324,6 +341,9 @@ class TourMap extends HTMLElement {
           printButton.hasAttribute('data-with-turn-maps');
         const scope = printButton.dataset.printRoute ?? 'overview';
         this.dataset.printAppendix = String(includeTurns);
+        this.dataset.printDirections = String(
+          printButton.hasAttribute('data-with-directions'),
+        );
         this.dataset.printState = 'loading';
         printButtons.forEach((button) => {
           button.disabled = true;
@@ -331,7 +351,10 @@ class TourMap extends HTMLElement {
         printButton.textContent = 'Preparing print maps…';
         try {
           document.body.dataset.printMapOnly = String(
-            printButton.hasAttribute('data-print-map-only'),
+            printButton.hasAttribute('data-print-map-only') ||
+              (this.dataset.routeMapPrint === 'true' &&
+                scope !== 'overview' &&
+                !printButton.hasAttribute('data-with-directions')),
           );
           this.applyPrintScope(scope);
           if (!printButton.hasAttribute('data-print-map-only'))

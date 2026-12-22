@@ -93,7 +93,7 @@ export function renderTurnSVG(
   const parts = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-labelledby="title desc">`,
     `<title id="title">${escape(step.leg)} · Turn ${step.legNumber}: ${escape(step.title)}</title>`,
-    '<desc id="desc">North-up OpenStreetMap street diagram. The highlighted circle is the supplied turn coordinate. Colored arrows follow the saved route; no route has been recalculated.</desc>',
+    `<desc id="desc">North-up OpenStreetMap street diagram. The highlighted circle is ${step.location === 'estimated' ? 'an approximate maneuver area derived from document distances, not a verified intersection' : 'the supplied turn coordinate'}. Colored arrows follow the saved route; no route has been recalculated.</desc>`,
     '<defs><clipPath id="frame"><rect width="600" height="220"/></clipPath></defs>',
     '<rect width="600" height="220" fill="#f4f1e7"/>',
     '<g clip-path="url(#frame)" stroke-linecap="round" stroke-linejoin="round">',
@@ -152,6 +152,7 @@ export function renderTurnSVG(
     [550, 0, 600, 65],
     [0, 165, 95, 202],
   ];
+  if (step.location === 'estimated') occupied.push([0, 0, 510, 24]);
   const ordered = [...relevant].sort(
     (a, b) =>
       Number(
@@ -204,6 +205,10 @@ export function renderTurnSVG(
     }
   }
   parts.push('</g>');
+  if (step.location === 'estimated')
+    parts.push(
+      '<rect width="510" height="22" fill="#fff" fill-opacity=".95"/><text x="8" y="15" font-family="sans-serif" font-size="11" fill="#763a13">APPROXIMATE MANEUVER AREA — VERIFY LOCATION</text>',
+    );
   parts.push(
     '<circle cx="300" cy="110" r="13" fill="#fff1a8" fill-opacity=".8" stroke="#181d1b" stroke-width="2"/><circle cx="300" cy="110" r="4" fill="#181d1b"/>',
   );

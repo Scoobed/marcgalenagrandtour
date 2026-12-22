@@ -148,7 +148,7 @@ const tours = (await getCollection('tours')).sort(
                         class="activity-guide"
                         href={withBase(`/tours/${activity.guideId}/`)}
                       >
-                        View dinner routes ↗
+                        {activity.guideLabel ?? 'View dinner routes ↗'}
                       </a>
                     )}
                   </div>

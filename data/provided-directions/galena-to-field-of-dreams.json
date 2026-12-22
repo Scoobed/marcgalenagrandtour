@@ -1,0 +1,872 @@
+{
+  "version": 1,
+  "document": "Driving Directions for Galena to Field of Dreams.docx",
+  "documentSha256": "1ff276c09ab2fd4c3269c1a97f6daea98b5e5e650a8c4f7755f4cf010d612946",
+  "routes": [
+    {
+      "category": "outbound-1",
+      "heading": "Outbound - Option #1 - Directions from DeSoto House Hotel, South Main Street, Galena, IL to Field of Dreams Movie Site",
+      "summary": "Drive 44 mi, 1 hour, 8 minutes",
+      "legs": [
+        {
+          "address": "101 Green St, Galena, IL 61036, USA",
+          "summary": "23 ft,",
+          "steps": [
+            {
+              "instruction": "Head northeast on S Commerce St",
+              "sourceText": "Head northeast on S Commerce St",
+              "distanceAfter": "23 ft",
+              "paragraph": 185
+            }
+          ]
+        },
+        {
+          "address": "216 S Commerce St, Galena, IL 61036, USA",
+          "summary": "43.6 mi, 1 hour, 8 minutes",
+          "steps": [
+            {
+              "instruction": "Head northeast on S Commerce St toward Washington St",
+              "sourceText": "Head northeast on S Commerce St toward Washington St",
+              "distanceAfter": "0.268 mi",
+              "paragraph": 190
+            },
+            {
+              "instruction": "Turn left onto Franklin St",
+              "sourceText": "Turn left onto Franklin St",
+              "distanceAfter": "1.37 mi",
+              "paragraph": 192
+            },
+            {
+              "instruction": "Turn right onto US-20 W/US Hwy 20 W\nEntering Iowa",
+              "sourceText": "Turn right onto US-20 W/US Hwy 20 WEntering Iowa",
+              "distanceAfter": "17.6 mi",
+              "paragraph": 194
+            },
+            {
+              "instruction": "Turn right onto Old Hwy Rd",
+              "sourceText": "Turn right onto Old Hwy Rd",
+              "distanceAfter": "9.38 mi",
+              "paragraph": 196
+            },
+            {
+              "instruction": "Continue onto E Main St",
+              "sourceText": "Continue onto E Main St",
+              "distanceAfter": "1.71 mi",
+              "paragraph": 198
+            },
+            {
+              "instruction": "Continue onto Old Hwy Rd",
+              "sourceText": "Continue onto Old Hwy Rd",
+              "distanceAfter": "2.61 mi",
+              "paragraph": 200
+            },
+            {
+              "instruction": "Continue onto 1st Ave E",
+              "sourceText": "Continue onto 1st Ave E",
+              "distanceAfter": "1.52 mi",
+              "paragraph": 202
+            },
+            {
+              "instruction": "Slight right toward US-20 W/US-52",
+              "sourceText": "Slight right toward US-20 W/US-52",
+              "distanceAfter": "157 ft",
+              "paragraph": 204
+            },
+            {
+              "instruction": "Slight right onto US-20 W/US-52",
+              "sourceText": "Slight right onto US-20 W/US-52",
+              "distanceAfter": "3.22 mi",
+              "paragraph": 206
+            },
+            {
+              "instruction": "Turn right onto Wuchter Rd",
+              "sourceText": "Turn right onto Wuchter Rd",
+              "distanceAfter": "761 ft",
+              "paragraph": 208
+            },
+            {
+              "instruction": "Turn left onto Olde Hawkeye Rd",
+              "sourceText": "Turn left onto Olde Hawkeye Rd",
+              "distanceAfter": "0.969 mi",
+              "paragraph": 210
+            },
+            {
+              "instruction": "Continue onto 2nd Ave SE",
+              "sourceText": "Continue onto 2nd Ave SE",
+              "distanceAfter": "1.05 mi",
+              "paragraph": 212
+            },
+            {
+              "instruction": "Turn right onto 11th St SE",
+              "sourceText": "Turn right onto 11th St SE",
+              "distanceAfter": "915 ft",
+              "paragraph": 214
+            },
+            {
+              "instruction": "Turn right onto 12th St NE/3rd Ave NE",
+              "sourceText": "Turn right onto 12th St NE/3rd Ave NE",
+              "distanceAfter": "0.370 mi",
+              "paragraph": 216
+            },
+            {
+              "instruction": "Continue onto 5th Ave NE",
+              "sourceText": "Continue onto 5th Ave NE",
+              "distanceAfter": "0.467 mi",
+              "paragraph": 218
+            },
+            {
+              "instruction": "Continue onto Dyersville East Rd",
+              "sourceText": "Continue onto Dyersville East Rd",
+              "distanceAfter": "2.02 mi",
+              "paragraph": 220
+            },
+            {
+              "instruction": "Turn right onto Lansing Rd",
+              "sourceText": "Turn right onto Lansing Rd",
+              "distanceAfter": "0.496 mi",
+              "paragraph": 222
+            },
+            {
+              "instruction": "Turn left onto Field of Dreams Way",
+              "sourceText": "Turn left onto Field of Dreams Way",
+              "distanceAfter": null,
+              "paragraph": 224
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outbound-2",
+      "heading": "Outbound - Option #2 - Directions from DeSoto House Hotel, South Main Street, Galena, IL to Field of Dreams Movie Site",
+      "summary": "Drive 41 mi, 1 hour, 4 minutes",
+      "legs": [
+        {
+          "address": "101 Green St, Galena, IL 61036, USA",
+          "summary": "16.3 mi, 22 minutes",
+          "steps": [
+            {
+              "instruction": "Head southwest on S Commerce St toward Green St",
+              "sourceText": "Head southwest on S Commerce St toward Green St",
+              "distanceAfter": "72 ft",
+              "paragraph": 234
+            },
+            {
+              "instruction": "Turn right onto Green St",
+              "sourceText": "Turn right onto Green St",
+              "distanceAfter": "164 ft",
+              "paragraph": 236
+            },
+            {
+              "instruction": "Turn left onto S Main St",
+              "sourceText": "Turn left onto S Main St",
+              "distanceAfter": "0.273 mi",
+              "paragraph": 238
+            },
+            {
+              "instruction": "Turn right onto US-20 W/Spring St/US Hwy 20 W\nContinue to follow US-20 W/US Hwy 20 W\nEntering Iowa",
+              "sourceText": "Turn right onto US-20 W/Spring St/US Hwy 20 WContinue to follow US-20 W/US Hwy 20 WEntering Iowa",
+              "distanceAfter": "15.7 mi",
+              "paragraph": 240
+            },
+            {
+              "instruction": "Take the Grandview Avenue exit toward College Grandview Dist/Fremont Avenue",
+              "sourceText": "Take the Grandview Avenue exit toward College Grandview Dist/Fremont Avenue",
+              "distanceAfter": "1,299 ft",
+              "paragraph": 242
+            },
+            {
+              "instruction": "Turn right onto N Grandview Ave",
+              "sourceText": "Turn right onto N Grandview Ave",
+              "distanceAfter": "10 ft",
+              "paragraph": 244
+            }
+          ]
+        },
+        {
+          "address": "10 N Grandview Ave, Dubuque, IA 52001, USA",
+          "summary": "25.0 mi, 42 minutes",
+          "steps": [
+            {
+              "instruction": "Head northwest on N Grandview Ave toward Hale St",
+              "sourceText": "Head northwest on N Grandview Ave toward Hale St",
+              "distanceAfter": "0.332 mi",
+              "paragraph": 249
+            },
+            {
+              "instruction": "At the traffic circle, take the 3rd exit onto Delhi St",
+              "sourceText": "At the traffic circle, take the 3rd exit onto Delhi St",
+              "distanceAfter": "958 ft",
+              "paragraph": 251
+            },
+            {
+              "instruction": "Continue straight onto University Ave",
+              "sourceText": "Continue straight onto University Ave",
+              "distanceAfter": "0.318 mi",
+              "paragraph": 253
+            },
+            {
+              "instruction": "Turn right onto Asbury Rd",
+              "sourceText": "Turn right onto Asbury Rd",
+              "distanceAfter": "3.24 mi",
+              "paragraph": 255
+            },
+            {
+              "instruction": "At the traffic circle, continue straight to stay on Asbury Rd",
+              "sourceText": "At the traffic circle, continue straight to stay on Asbury Rd",
+              "distanceAfter": "12.3 mi",
+              "paragraph": 257
+            },
+            {
+              "instruction": "Turn left onto Bankston Park Rd",
+              "sourceText": "Turn left onto Bankston Park Rd",
+              "distanceAfter": "0.492 mi",
+              "paragraph": 259
+            },
+            {
+              "instruction": "Turn left onto Gun Club Rd",
+              "sourceText": "Turn left onto Gun Club Rd",
+              "distanceAfter": "0.889 mi",
+              "paragraph": 261
+            },
+            {
+              "instruction": "Turn right onto Dyersville East Rd",
+              "sourceText": "Turn right onto Dyersville East Rd",
+              "distanceAfter": "1.86 mi",
+              "paragraph": 263
+            },
+            {
+              "instruction": "Turn left to stay on Dyersville East Rd",
+              "sourceText": "Turn left to stay on Dyersville East Rd",
+              "distanceAfter": "948 ft",
+              "paragraph": 265
+            },
+            {
+              "instruction": "Turn right to stay on Dyersville East Rd",
+              "sourceText": "Turn right to stay on Dyersville East Rd",
+              "distanceAfter": "4.42 mi",
+              "paragraph": 267
+            },
+            {
+              "instruction": "Turn left onto Lansing Rd",
+              "sourceText": "Turn left onto Lansing Rd",
+              "distanceAfter": "0.496 mi",
+              "paragraph": 269
+            },
+            {
+              "instruction": "Turn left onto Field of Dreams Wy",
+              "sourceText": "Turn left onto Field of Dreams Wy",
+              "distanceAfter": "715 ft",
+              "paragraph": 271
+            },
+            {
+              "instruction": "Keep right",
+              "sourceText": "Keep right",
+              "distanceAfter": "308 ft",
+              "paragraph": 273
+            },
+            {
+              "instruction": "Turn left",
+              "sourceText": "Turn left",
+              "distanceAfter": null,
+              "paragraph": 275
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "outbound-3",
+      "heading": "Outbound - Option #3 - Directions from DeSoto House Hotel, South Main Street, Galena, IL to Field of Dreams Movie Site",
+      "summary": "Drive 45 mi, 57 minutes",
+      "legs": [
+        {
+          "address": "101 Green St, Galena, IL 61036, USA",
+          "summary": "41.0 mi, 49 minutes",
+          "steps": [
+            {
+              "instruction": "Head southwest on S Commerce St toward Green St",
+              "sourceText": "Head southwest on S Commerce St toward Green St",
+              "distanceAfter": "72 ft",
+              "paragraph": 291
+            },
+            {
+              "instruction": "Turn right onto Green St",
+              "sourceText": "Turn right onto Green St",
+              "distanceAfter": "164 ft",
+              "paragraph": 293
+            },
+            {
+              "instruction": "Turn left onto S Main St",
+              "sourceText": "Turn left onto S Main St",
+              "distanceAfter": "0.273 mi",
+              "paragraph": 295
+            },
+            {
+              "instruction": "Turn right onto US-20 W/Spring St/US Hwy 20 W\nContinue to follow US-20 W/US Hwy 20 W\nEntering Iowa",
+              "sourceText": "Turn right onto US-20 W/Spring St/US Hwy 20 WContinue to follow US-20 W/US Hwy 20 WEntering Iowa",
+              "distanceAfter": "38.5 mi",
+              "paragraph": 297
+            },
+            {
+              "instruction": "Turn right onto Wuchter Rd",
+              "sourceText": "Turn right onto Wuchter Rd",
+              "distanceAfter": "761 ft",
+              "paragraph": 299
+            },
+            {
+              "instruction": "Turn left onto Olde Hawkeye Rd",
+              "sourceText": "Turn left onto Olde Hawkeye Rd",
+              "distanceAfter": "0.969 mi",
+              "paragraph": 301
+            },
+            {
+              "instruction": "Continue onto 2nd Ave SE",
+              "sourceText": "Continue onto 2nd Ave SE",
+              "distanceAfter": "1.05 mi",
+              "paragraph": 303
+            },
+            {
+              "instruction": "Turn left onto 11th St SE",
+              "sourceText": "Turn left onto 11th St SE",
+              "distanceAfter": "13 ft",
+              "paragraph": 305
+            }
+          ]
+        },
+        {
+          "address": "1104 2nd Ave SE, Dyersville, IA 52040, USA",
+          "summary": "3.75 mi, 7 minutes",
+          "steps": [
+            {
+              "instruction": "Head northeast on 11th St SE toward 2nd Ave SE",
+              "sourceText": "Head northeast on 11th St SE toward 2nd Ave SE",
+              "distanceAfter": "925 ft",
+              "paragraph": 310
+            },
+            {
+              "instruction": "Turn right onto 12th St NE/3rd Ave NE",
+              "sourceText": "Turn right onto 12th St NE/3rd Ave NE",
+              "distanceAfter": "0.370 mi",
+              "paragraph": 312
+            },
+            {
+              "instruction": "Continue onto 5th Ave NE",
+              "sourceText": "Continue onto 5th Ave NE",
+              "distanceAfter": "0.467 mi",
+              "paragraph": 314
+            },
+            {
+              "instruction": "Continue onto Dyersville East Rd",
+              "sourceText": "Continue onto Dyersville East Rd",
+              "distanceAfter": "2.02 mi",
+              "paragraph": 316
+            },
+            {
+              "instruction": "Turn right onto Lansing Rd",
+              "sourceText": "Turn right onto Lansing Rd",
+              "distanceAfter": "0.496 mi",
+              "paragraph": 318
+            },
+            {
+              "instruction": "Turn left onto Field of Dreams Wy",
+              "sourceText": "Turn left onto Field of Dreams Wy",
+              "distanceAfter": null,
+              "paragraph": 320
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "inbound-1",
+      "heading": "Inbound - Option #1 - Directions from Field of Dreams Movie Site to 230 S Main St, Galena, IL 61036, USA",
+      "summary": "Drive 62 mi, 1 hour, 27 minutes",
+      "legs": [
+        {
+          "address": "28995 Lansing Rd, Dyersville, IA 52040, USA",
+          "summary": "3.75 mi, 7 minutes",
+          "steps": [
+            {
+              "instruction": "Head southwest",
+              "sourceText": "Head southwest",
+              "distanceAfter": "128 ft",
+              "paragraph": 6
+            },
+            {
+              "instruction": "Turn right",
+              "sourceText": "Turn right",
+              "distanceAfter": "118 ft",
+              "paragraph": 8
+            },
+            {
+              "instruction": "Slight left",
+              "sourceText": "Slight left",
+              "distanceAfter": "906 ft",
+              "paragraph": 10
+            },
+            {
+              "instruction": "Turn right onto Lansing Rd",
+              "sourceText": "Turn right onto Lansing Rd",
+              "distanceAfter": "0.496 mi",
+              "paragraph": 12
+            },
+            {
+              "instruction": "Turn left onto Dyersville East Rd",
+              "sourceText": "Turn left onto Dyersville East Rd",
+              "distanceAfter": "2.02 mi",
+              "paragraph": 14
+            },
+            {
+              "instruction": "Continue onto 5th Ave NE",
+              "sourceText": "Continue onto 5th Ave NE",
+              "distanceAfter": "0.446 mi",
+              "paragraph": 16
+            },
+            {
+              "instruction": "Continue onto 12th St NE/3rd Ave NE",
+              "sourceText": "Continue onto 12th St NE/3rd Ave NE",
+              "distanceAfter": "0.392 mi",
+              "paragraph": 18
+            },
+            {
+              "instruction": "Turn left onto 11th St NE",
+              "sourceText": "Turn left onto 11th St NE",
+              "distanceAfter": "915 ft",
+              "paragraph": 20
+            },
+            {
+              "instruction": "Turn right onto 2nd Ave SE",
+              "sourceText": "Turn right onto 2nd Ave SE",
+              "distanceAfter": "7 ft",
+              "paragraph": 22
+            }
+          ]
+        },
+        {
+          "address": "1028 2nd Ave SE, Dyersville, IA 52040, USA",
+          "summary": "11.8 mi, 13 minutes",
+          "steps": [
+            {
+              "instruction": "Head southeast on 2nd Ave SE toward 11th St SE",
+              "sourceText": "Head southeast on 2nd Ave SE toward 11th St SE",
+              "distanceAfter": "1.06 mi",
+              "paragraph": 27
+            },
+            {
+              "instruction": "Continue onto Olde Hawkeye Rd",
+              "sourceText": "Continue onto Olde Hawkeye Rd",
+              "distanceAfter": "0.969 mi",
+              "paragraph": 29
+            },
+            {
+              "instruction": "Turn right onto Wuchter Rd",
+              "sourceText": "Turn right onto Wuchter Rd",
+              "distanceAfter": "761 ft",
+              "paragraph": 31
+            },
+            {
+              "instruction": "Turn left onto US-20 E/US-52",
+              "sourceText": "Turn left onto US-20 E/US-52",
+              "distanceAfter": "3.95 mi",
+              "paragraph": 33
+            },
+            {
+              "instruction": "Take exit 300 toward 1st St SW",
+              "sourceText": "Take exit 300 toward 1st St SW",
+              "distanceAfter": "0.345 mi",
+              "paragraph": 35
+            },
+            {
+              "instruction": "Turn right onto 1st St SW",
+              "sourceText": "Turn right onto 1st St SW",
+              "distanceAfter": "0.372 mi",
+              "paragraph": 37
+            },
+            {
+              "instruction": "Continue onto N Pleasant Grove Rd",
+              "sourceText": "Continue onto N Pleasant Grove Rd",
+              "distanceAfter": "4.96 mi",
+              "paragraph": 39
+            }
+          ]
+        },
+        {
+          "address": "24245 E Pleasant Grove Rd, Epworth, IA 52045, USA",
+          "summary": "8.52 mi, 10 minutes",
+          "steps": [
+            {
+              "instruction": "Head east on E Pleasant Grove Rd",
+              "sourceText": "Head east on E Pleasant Grove Rd",
+              "distanceAfter": "5.60 mi",
+              "paragraph": 44
+            },
+            {
+              "instruction": "Turn left onto N Cascade Rd/Sundown Rd",
+              "sourceText": "Turn left onto N Cascade Rd/Sundown Rd",
+              "distanceAfter": "0.508 mi",
+              "paragraph": 46
+            },
+            {
+              "instruction": "Turn right onto Monastery Rd",
+              "sourceText": "Turn right onto Monastery Rd",
+              "distanceAfter": "2.28 mi",
+              "paragraph": 48
+            },
+            {
+              "instruction": "Turn left onto Melleray Cir",
+              "sourceText": "Turn left onto Melleray Cir",
+              "distanceAfter": "49 ft",
+              "paragraph": 50
+            },
+            {
+              "instruction": "Slight right",
+              "sourceText": "Slight right",
+              "distanceAfter": "633 ft",
+              "paragraph": 52
+            }
+          ]
+        },
+        {
+          "address": "6632 New Melleray Rd, Peosta, IA 52068, USA",
+          "summary": "37.5 mi, 54 minutes",
+          "steps": [
+            {
+              "instruction": "Head south toward Melleray Cir",
+              "sourceText": "Head south toward Melleray Cir",
+              "distanceAfter": "633 ft",
+              "paragraph": 57
+            },
+            {
+              "instruction": "Slight left onto Melleray Cir",
+              "sourceText": "Slight left onto Melleray Cir",
+              "distanceAfter": "49 ft",
+              "paragraph": 59
+            },
+            {
+              "instruction": "Turn left onto Monastery Rd",
+              "sourceText": "Turn left onto Monastery Rd",
+              "distanceAfter": "1.89 mi",
+              "paragraph": 61
+            },
+            {
+              "instruction": "Turn left onto US-151 N",
+              "sourceText": "Turn left onto US-151 N",
+              "distanceAfter": "4.89 mi",
+              "paragraph": 63
+            },
+            {
+              "instruction": "Merge onto US-151 N/US-61 N via the ramp to Dubuque\nEntering Wisconsin",
+              "sourceText": "Merge onto US-151 N/US-61 N via the ramp to DubuqueEntering Wisconsin",
+              "distanceAfter": "9.66 mi",
+              "paragraph": 65
+            },
+            {
+              "instruction": "Take exit 1 to merge onto WI-11 E/WI-35 S/Wisconsin Trunk Hwy 11 E toward Hazel Green/Janesville\nContinue to follow WI-11 E/Wisconsin Trunk Hwy 11 E",
+              "sourceText": "Take exit 1 to merge onto WI-11 E/WI-35 S/Wisconsin Trunk Hwy 11 E toward Hazel Green/JanesvilleContinue to follow WI-11 E/Wisconsin Trunk Hwy 11 E",
+              "distanceAfter": "1.84 mi",
+              "paragraph": 67
+            },
+            {
+              "instruction": "Turn right onto Co Rd Z",
+              "sourceText": "Turn right onto Co Rd Z",
+              "distanceAfter": "2.29 mi",
+              "paragraph": 69
+            },
+            {
+              "instruction": "Turn right onto Sinsinawa Rd\nEntering Illinois",
+              "sourceText": "Turn right onto Sinsinawa RdEntering Illinois",
+              "distanceAfter": "1.96 mi",
+              "paragraph": 71
+            },
+            {
+              "instruction": "Turn right onto N High Ridge Rd",
+              "sourceText": "Turn right onto N High Ridge Rd",
+              "distanceAfter": "2.28 mi",
+              "paragraph": 73
+            },
+            {
+              "instruction": "Slight right onto W Valley Rd",
+              "sourceText": "Slight right onto W Valley Rd",
+              "distanceAfter": "56 ft",
+              "paragraph": 75
+            },
+            {
+              "instruction": "Continue straight onto N High Ridge Rd",
+              "sourceText": "Continue straight onto N High Ridge Rd",
+              "distanceAfter": "659 ft",
+              "paragraph": 77
+            },
+            {
+              "instruction": "Make a U-turn",
+              "sourceText": "Make a U-turn",
+              "distanceAfter": "659 ft",
+              "paragraph": 79
+            },
+            {
+              "instruction": "Turn right onto W Valley Rd",
+              "sourceText": "Turn right onto W Valley Rd",
+              "distanceAfter": "56 ft",
+              "paragraph": 81
+            },
+            {
+              "instruction": "Slight left onto N High Ridge Rd",
+              "sourceText": "Slight left onto N High Ridge Rd",
+              "distanceAfter": "2.28 mi",
+              "paragraph": 83
+            },
+            {
+              "instruction": "Turn left onto W Doyle Rd/Sinsinawa Rd\nContinue to follow Sinsinawa Rd\nEntering Wisconsin",
+              "sourceText": "Turn left onto W Doyle Rd/Sinsinawa RdContinue to follow Sinsinawa RdEntering Wisconsin",
+              "distanceAfter": "0.657 mi",
+              "paragraph": 85
+            },
+            {
+              "instruction": "Make a U-turn\nEntering Illinois",
+              "sourceText": "Make a U-turnEntering Illinois",
+              "distanceAfter": "0.657 mi",
+              "paragraph": 87
+            },
+            {
+              "instruction": "Turn right onto N High Ridge Rd",
+              "sourceText": "Turn right onto N High Ridge Rd",
+              "distanceAfter": "2.28 mi",
+              "paragraph": 89
+            },
+            {
+              "instruction": "Slight right onto W Valley Rd",
+              "sourceText": "Slight right onto W Valley Rd",
+              "distanceAfter": "56 ft",
+              "paragraph": 91
+            },
+            {
+              "instruction": "Continue straight onto N High Ridge Rd",
+              "sourceText": "Continue straight onto N High Ridge Rd",
+              "distanceAfter": "2.34 mi",
+              "paragraph": 93
+            },
+            {
+              "instruction": "Turn right onto IL-84 S",
+              "sourceText": "Turn right onto IL-84 S",
+              "distanceAfter": "0.320 mi",
+              "paragraph": 95
+            },
+            {
+              "instruction": "Turn left onto US-20 E/US Hwy 20 W",
+              "sourceText": "Turn left onto US-20 E/US Hwy 20 W",
+              "distanceAfter": "3.42 mi",
+              "paragraph": 97
+            },
+            {
+              "instruction": "Turn left onto S Main St",
+              "sourceText": "Turn left onto S Main St",
+              "distanceAfter": "735 ft",
+              "paragraph": 99
+            },
+            {
+              "instruction": "Slight right onto S Water St",
+              "sourceText": "Slight right onto S Water St",
+              "distanceAfter": null,
+              "paragraph": 101
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "inbound-2",
+      "heading": "Inbound - Option #2 - Directions from Dyersville, IA to Galena, IL",
+      "summary": "Drive 52 mi, 1 hour, 18 minutes",
+      "legs": [
+        {
+          "address": "110 11th St NE, Dyersville, IA 52040, USA",
+          "summary": "",
+          "steps": [
+            {
+              "instruction": "Head northeast on 11th St SE toward Beltline Rd",
+              "sourceText": "Head northeast on 11th St SE toward Beltline Rd",
+              "distanceAfter": "663 ft",
+              "paragraph": 110
+            },
+            {
+              "instruction": "Turn right onto 12th St NE/3rd Ave NE",
+              "sourceText": "Turn right onto 12th St NE/3rd Ave NE",
+              "distanceAfter": "0.370 mi",
+              "paragraph": 112
+            },
+            {
+              "instruction": "Continue onto 5th Ave NE",
+              "sourceText": "Continue onto 5th Ave NE",
+              "distanceAfter": "0.467 mi",
+              "paragraph": 114
+            },
+            {
+              "instruction": "Continue onto Dyersville East Rd",
+              "sourceText": "Continue onto Dyersville East Rd",
+              "distanceAfter": "6.44 mi",
+              "paragraph": 116
+            },
+            {
+              "instruction": "Turn left to stay on Dyersville East Rd",
+              "sourceText": "Turn left to stay on Dyersville East Rd",
+              "distanceAfter": "948 ft",
+              "paragraph": 118
+            },
+            {
+              "instruction": "Continue onto Holy Cross Rd",
+              "sourceText": "Continue onto Holy Cross Rd",
+              "distanceAfter": "2.00 mi",
+              "paragraph": 120
+            },
+            {
+              "instruction": "Turn right onto N Bankston Rd",
+              "sourceText": "Turn right onto N Bankston Rd",
+              "distanceAfter": "1.52 mi",
+              "paragraph": 122
+            },
+            {
+              "instruction": "Turn left onto Bankston Park Rd",
+              "sourceText": "Turn left onto Bankston Park Rd",
+              "distanceAfter": "1.89 mi",
+              "paragraph": 124
+            },
+            {
+              "instruction": "Continue straight onto Park Hollow Rd",
+              "sourceText": "Continue straight onto Park Hollow Rd",
+              "distanceAfter": "4.95 mi",
+              "paragraph": 126
+            },
+            {
+              "instruction": "Turn right onto IA-3 E",
+              "sourceText": "Turn right onto IA-3 E",
+              "distanceAfter": "12.4 mi",
+              "paragraph": 128
+            },
+            {
+              "instruction": "Continue straight onto Central Ave",
+              "sourceText": "Continue straight onto Central Ave",
+              "distanceAfter": "2.97 mi",
+              "paragraph": 130
+            },
+            {
+              "instruction": "Turn left onto E 11th St",
+              "sourceText": "Turn left onto E 11th St",
+              "distanceAfter": "0.379 mi",
+              "paragraph": 132
+            },
+            {
+              "instruction": "Turn left to merge onto US-151 N/US-61 N\nEntering Wisconsin",
+              "sourceText": "Turn left to merge onto US-151 N/US-61 NEntering Wisconsin",
+              "distanceAfter": "2.75 mi",
+              "paragraph": 134
+            },
+            {
+              "instruction": "Take exit 1 to merge onto WI-11 E/WI-35 S/Wisconsin Trunk Hwy 11 E toward Hazel Green/Janesville",
+              "sourceText": "Take exit 1 to merge onto WI-11 E/WI-35 S/Wisconsin Trunk Hwy 11 E toward Hazel Green/Janesville",
+              "distanceAfter": "0.510 mi",
+              "paragraph": 136
+            },
+            {
+              "instruction": "Turn right onto WI-35 S\nEntering Illinois",
+              "sourceText": "Turn right onto WI-35 SEntering Illinois",
+              "distanceAfter": "0.942 mi",
+              "paragraph": 138
+            },
+            {
+              "instruction": "Turn left onto Rte 5 W\nEntering Wisconsin",
+              "sourceText": "Turn left onto Rte 5 WEntering Wisconsin",
+              "distanceAfter": "2.53 mi",
+              "paragraph": 140
+            },
+            {
+              "instruction": "Turn right to stay on Rte 5 W\nEntering Illinois",
+              "sourceText": "Turn right to stay on Rte 5 WEntering Illinois",
+              "distanceAfter": "1.34 mi",
+              "paragraph": 142
+            },
+            {
+              "instruction": "Turn right onto N Menominee Rd",
+              "sourceText": "Turn right onto N Menominee Rd",
+              "distanceAfter": "3.70 mi",
+              "paragraph": 144
+            },
+            {
+              "instruction": "Turn left onto US-20 E/US Hwy 20 W",
+              "sourceText": "Turn left onto US-20 E/US Hwy 20 W",
+              "distanceAfter": "6.50 mi",
+              "paragraph": 146
+            },
+            {
+              "instruction": "Turn left onto S Main St",
+              "sourceText": "Turn left onto S Main St",
+              "distanceAfter": "735 ft",
+              "paragraph": 148
+            },
+            {
+              "instruction": "Slight right onto S Water St",
+              "sourceText": "Slight right onto S Water St",
+              "distanceAfter": null,
+              "paragraph": 150
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "inbound-3",
+      "heading": "Inbound - Option #3 - Direct - Directions from Dyersville to DeSoto House Hotel, South Main Street, Galena, IL",
+      "summary": "Drive 41 mi, 50 minutes",
+      "legs": [
+        {
+          "address": "1028 2nd Ave SE, Dyersville, IA 52040, USA",
+          "summary": "",
+          "steps": [
+            {
+              "instruction": "Head southeast on 2nd Ave SE toward 11th St SE",
+              "sourceText": "Head southeast on 2nd Ave SE toward 11th St SE",
+              "distanceAfter": "1.06 mi",
+              "paragraph": 159
+            },
+            {
+              "instruction": "Continue onto Olde Hawkeye Rd",
+              "sourceText": "Continue onto Olde Hawkeye Rd",
+              "distanceAfter": "0.969 mi",
+              "paragraph": 161
+            },
+            {
+              "instruction": "Turn right onto Wuchter Rd",
+              "sourceText": "Turn right onto Wuchter Rd",
+              "distanceAfter": "761 ft",
+              "paragraph": 163
+            },
+            {
+              "instruction": "Turn left onto US-20 E/US-52/US Hwy 20 W\nContinue to follow US-20 E/US Hwy 20 W\nEntering Illinois",
+              "sourceText": "Turn left onto US-20 E/US-52/US Hwy 20 WContinue to follow US-20 E/US Hwy 20 WEntering Illinois",
+              "distanceAfter": "38.7 mi",
+              "paragraph": 165
+            },
+            {
+              "instruction": "Turn left onto S Main St",
+              "sourceText": "Turn left onto S Main St",
+              "distanceAfter": "1,224 ft",
+              "paragraph": 167
+            },
+            {
+              "instruction": "Turn right onto Warren St",
+              "sourceText": "Turn right onto Warren St",
+              "distanceAfter": "167 ft",
+              "paragraph": 169
+            },
+            {
+              "instruction": "Turn left onto S Commerce St",
+              "sourceText": "Turn left onto S Commerce St",
+              "distanceAfter": "292 ft",
+              "paragraph": 171
+            }
+          ]
+        }
+      ],
+      "destination": "101 Green St, Galena, IL 61036, USA"
+    }
+  ]
+}

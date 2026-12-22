@@ -15,6 +15,7 @@ export interface TurnStep {
   coordinate: Coordinate | null;
   radius: number;
   color?: string;
+  location?: 'estimated';
 }
 export interface TurnMapManifest {
   version: number;
@@ -59,6 +60,11 @@ export function extractTurns(markdown: string): TurnStep[] {
         coordinate = [Number(lat), Number(lng)];
       }
       const radius = Number(node.getAttribute('data-map-radius') ?? 250);
+      const location = node.getAttribute('data-map-location');
+      if (location !== null && location !== 'estimated')
+        throw new Error(
+          `Direction ${index + 1} has an unknown map-location provenance.`,
+        );
       if (!Number.isFinite(radius) || radius < 75 || radius > 1500) {
         throw new Error(
           `Direction ${index + 1}: data-map-radius must be 75–1500 meters.`,
@@ -85,6 +91,7 @@ export function extractTurns(markdown: string): TurnStep[] {
         coordinate,
         radius,
         ...(color ? { color } : {}),
+        ...(location === 'estimated' ? { location } : {}),
       };
     });
   } finally {
