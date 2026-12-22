@@ -12,6 +12,138 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+test('locations sheet loads on screen with its insets and reuses the same one-page print map', async ({
+  page,
+}) => {
+  await page.goto(url);
+  await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
+  const preview = page.locator('[data-map-sheet-preview]');
+  await expect(preview).toHaveCount(1);
+  await expect(page.locator('[data-print-map].leaflet-container')).toHaveCount(
+    0,
+  );
+  await page.evaluate(() => {
+    window.print = () => {
+      document.body.dataset.printCalled = 'true';
+    };
+  });
+  await page.locator('a[href="#locations-map-sheet"]').click();
+  await expect(preview).toHaveAttribute('data-state', 'ready', {
+    timeout: 25000,
+  });
+  await expect(preview.locator('[data-print-map-title]')).toBeVisible();
+  await expect(preview.locator('[data-print-map-title]')).toContainText(
+    'Welcome to Galena',
+  );
+  await expect(preview.locator('[data-print-inset]')).toHaveCount(2);
+  await expect(preview.locator('[data-print-map] .print-waypoint')).toHaveCount(
+    6,
+  );
+  for (const name of ['Host Hotel', 'Registration', 'Trailer Parking'])
+    await expect(
+      preview.locator('[data-print-map] .print-callout-layer'),
+    ).toContainText(name);
+  await expect(page.locator('body')).not.toHaveAttribute('data-print-called');
+  await expect(preview.locator('.map-sheet-viewport')).toHaveAttribute(
+    'aria-busy',
+    'false',
+  );
+  await page.locator('button[data-print-map-only]').click();
+  await expect(page.locator('tour-map')).toHaveAttribute(
+    'data-print-state',
+    'ready',
+  );
+  await page.emulateMedia({ media: 'print' });
+  await expect(preview.locator('.map-sheet-intro')).toBeHidden();
+  expect(
+    (
+      await PDFDocument.load(await page.pdf({ preferCSSPageSize: true }))
+    ).getPageCount(),
+  ).toBe(1);
+  await page.emulateMedia({ media: 'screen' });
+  await expect(preview.locator('[data-print-map-title]')).toBeVisible();
+  await expect(
+    preview.locator('[data-print-map] .print-location-callout'),
+  ).toHaveCount(3);
+  await expect(
+    preview.locator('[data-print-inset="downtown"] .print-location-callout'),
+  ).toHaveCount(3);
+});
+
+test('locations sheet scrolls within a mobile page without shrinking labels or overflowing the document', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url);
+  await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
+  const preview = page.locator('[data-map-sheet-preview]');
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toHaveAttribute('data-state', 'ready', {
+    timeout: 25000,
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  const viewport = preview.locator('.map-sheet-viewport');
+  expect(
+    await viewport.evaluate((node) => node.scrollWidth > node.clientWidth),
+  ).toBe(true);
+  expect(
+    await preview
+      .locator('.expanded-print-map')
+      .evaluate((node) => node.getBoundingClientRect().width),
+  ).toBeCloseTo(998.4, 0);
+  await viewport.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect
+    .poll(() => viewport.evaluate((node) => node.scrollLeft))
+    .toBeGreaterThan(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test('a visible locations-sheet failure can be retried without opening print or duplicating maps', async ({
+  page,
+}) => {
+  let fail = true;
+  await page.route('https://tile.openstreetmap.org/**', (route) => {
+    if (fail && /\/15\//.test(route.request().url())) return route.abort();
+    return route.fulfill({ contentType: 'image/png', body: tile });
+  });
+  await page.goto(url);
+  await expect(page.locator('tour-map')).toHaveAttribute('data-loaded', 'true');
+  await page.evaluate(() => {
+    window.print = () => {
+      document.body.dataset.printCalled = 'true';
+    };
+  });
+  const preview = page.locator('[data-map-sheet-preview]');
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview).toHaveAttribute('data-state', 'error', {
+    timeout: 25000,
+  });
+  await expect(preview.locator('[data-map-sheet-status]')).toContainText(
+    'detail map',
+  );
+  await expect(preview.locator('[data-retry-map-sheet]')).toBeVisible();
+  fail = false;
+  await preview.locator('[data-retry-map-sheet]').click();
+  await expect(preview).toHaveAttribute('data-state', 'ready', {
+    timeout: 25000,
+  });
+  await expect(preview.locator('[data-retry-map-sheet]')).toBeHidden();
+  await expect(preview.locator('.leaflet-container')).toHaveCount(3);
+  await expect(
+    preview.locator('[data-print-map] .print-location-callout'),
+  ).toHaveCount(3);
+  await expect(page.locator('body')).not.toHaveAttribute('data-print-called');
+});
+
 test('original annotated pictures load at full resolution and fit mobile screens', async ({
   page,
 }) => {

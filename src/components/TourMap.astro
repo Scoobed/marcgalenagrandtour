@@ -16,6 +16,10 @@ interface Props {
 const { tour, tourId, markdown } = Astro.props;
 const links = navigationLinks(tour.navigation);
 const scenicMap = tour.navigation.scenicMapUrl;
+const showLocationsSheet =
+  tour.kind === 'basecamp' &&
+  tour.printLayout === 'letter-landscape' &&
+  tour.printInsets.length > 0;
 const savedDirections = tour.generatedDirections
   ? readSavedDirections(
       tourId,
@@ -127,6 +131,9 @@ const qr = scenicMap
           The printed map sheet includes two enlarged detail maps and labeled
           location callouts. Choose “Print locations map only” for a single
           sheet.
+          {showLocationsSheet && (
+            <a href="#locations-map-sheet">View the locations map sheet ↓</a>
+          )}
         </p>
       )}
       <div class="map-key">
@@ -249,103 +256,146 @@ const qr = scenicMap
     </div>
   )}
   {tour.printLayout === 'letter-landscape' && (
-    <section
+    <div
       class:list={[
-        'expanded-print-map',
-        { 'has-map-details': tour.printInsets.length > 0 },
+        'map-sheet-host',
+        { 'locations-map-preview': showLocationsSheet },
       ]}
-      aria-label={
-        tour.kind === 'basecamp'
-          ? 'Full-page locations map'
-          : 'Full-page scenic route map'
-      }
+      data-map-sheet-preview={showLocationsSheet ? 'true' : undefined}
+      id={showLocationsSheet ? 'locations-map-sheet' : undefined}
     >
-      <header>
-        <div>
-          <h2 data-print-map-title>
-            {tour.title} ·{' '}
-            {tour.kind === 'basecamp' ? 'Locations map' : 'Route map'}
-          </h2>
-          <p data-print-map-summary>
-            {tour.totalDistance} ·{' '}
-            {tour.kind === 'basecamp'
-              ? 'Hotels, registration, parking and camping'
-              : 'Saved route options — not recalculated GPS'}
+      {showLocationsSheet && (
+        <div class="map-sheet-intro">
+          <h2>Locations map sheet</h2>
+          <p id="locations-map-sheet-help">
+            The same locations sheet appears here and in your PDF, including
+            both enlarged maps and the hotel, registration, and trailer-parking
+            callouts. Scroll sideways on smaller screens to read the full sheet.
           </p>
-          <ul class="expanded-map-key" aria-label="Printed map legend">
-            {tour.legendItems.map((item) => (
-              <li data-key-category={item.id}>
-                <span
-                  class="expanded-key-icon"
-                  style={`color:${item.color}`}
-                  set:html={
-                    item.lineStyle
-                      ? routeSVG(item.lineStyle)
-                      : iconSVG(item.iconType)
-                  }
-                />
-                <span>{item.label}</span>
-              </li>
-            ))}
-          </ul>
+          <p data-map-sheet-status role="status">
+            The locations sheet loads when it comes into view.
+          </p>
+          <button
+            type="button"
+            class="button button-outline"
+            data-retry-map-sheet
+            hidden
+          >
+            Retry locations map
+          </button>
         </div>
-        {qr && (
-          <div class="expanded-map-qr">
-            <div set:html={qr} />
-            <span>Open custom My Maps route</span>
-          </div>
-        )}
-      </header>
+      )}
       <div
-        class:list={[
-          'print-map-wrapper',
-          { 'print-map-composite': tour.printInsets.length > 0 },
-        ]}
+        class="map-sheet-viewport"
+        role={showLocationsSheet ? 'region' : undefined}
+        aria-label={
+          showLocationsSheet ? 'Scrollable locations map sheet' : undefined
+        }
+        aria-describedby={
+          showLocationsSheet ? 'locations-map-sheet-help' : undefined
+        }
+        tabindex={showLocationsSheet ? 0 : undefined}
       >
-        <div
-          data-print-map
-          class="print-map-canvas"
-          role="img"
+        <section
+          class:list={[
+            'expanded-print-map',
+            { 'has-map-details': tour.printInsets.length > 0 },
+          ]}
           aria-label={
             tour.kind === 'basecamp'
-              ? 'Full-page OpenStreetMap with all event locations'
-              : 'Full-page OpenStreetMap with all saved scenic route lines and club waypoints'
+              ? 'Full-page locations map'
+              : 'Full-page scenic route map'
           }
-        ></div>
-        {tour.printInsets.map((inset) => (
-          <figure
-            class={`print-map-inset print-inset-${inset.position}`}
-            data-print-inset={inset.id}
+        >
+          <header>
+            <div>
+              <h2 data-print-map-title>
+                {tour.title} ·{' '}
+                {tour.kind === 'basecamp' ? 'Locations map' : 'Route map'}
+              </h2>
+              <p data-print-map-summary>
+                {tour.totalDistance} ·{' '}
+                {tour.kind === 'basecamp'
+                  ? 'Hotels, registration, parking and camping'
+                  : 'Saved route options — not recalculated GPS'}
+              </p>
+              <ul class="expanded-map-key" aria-label="Printed map legend">
+                {tour.legendItems.map((item) => (
+                  <li data-key-category={item.id}>
+                    <span
+                      class="expanded-key-icon"
+                      style={`color:${item.color}`}
+                      set:html={
+                        item.lineStyle
+                          ? routeSVG(item.lineStyle)
+                          : iconSVG(item.iconType)
+                      }
+                    />
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {qr && (
+              <div class="expanded-map-qr">
+                <div set:html={qr} />
+                <span>Open custom My Maps route</span>
+              </div>
+            )}
+          </header>
+          <div
+            class:list={[
+              'print-map-wrapper',
+              { 'print-map-composite': tour.printInsets.length > 0 },
+            ]}
           >
-            <figcaption>{inset.title}</figcaption>
             <div
-              class="print-inset-canvas"
-              data-print-inset-canvas={inset.id}
+              data-print-map
+              class="print-map-canvas"
               role="img"
-              aria-label={`${inset.title} enlarged OpenStreetMap detail`}
-            />
-          </figure>
-        ))}
-        <p class="print-map-message" data-print-map-message>
-          Use the website’s Print Letter landscape sheet button while online to
-          load this OpenStreetMap before printing.
-        </p>
+              aria-label={
+                tour.kind === 'basecamp'
+                  ? 'Full-page OpenStreetMap with all event locations'
+                  : 'Full-page OpenStreetMap with all saved scenic route lines and club waypoints'
+              }
+            ></div>
+            {tour.printInsets.map((inset) => (
+              <figure
+                class={`print-map-inset print-inset-${inset.position}`}
+                data-print-inset={inset.id}
+              >
+                <figcaption>{inset.title}</figcaption>
+                <div
+                  class="print-inset-canvas"
+                  data-print-inset-canvas={inset.id}
+                  role="img"
+                  aria-label={`${inset.title} enlarged OpenStreetMap detail`}
+                />
+              </figure>
+            ))}
+            <p class="print-map-message" data-print-map-message>
+              {showLocationsSheet
+                ? 'The locations map will load here when in view. JavaScript and an internet connection are required; the addresses and annotated pictures remain available on this page.'
+                : 'Use the website’s Print Letter landscape sheet button while online to load this OpenStreetMap before printing.'}
+            </p>
+          </div>
+          <footer>
+            <strong data-print-map-note>
+              {tour.printNote ??
+                (tour.kind === 'basecamp'
+                  ? 'Use the location notes on page 1 for addresses and arrival information.'
+                  : 'Overview only — use the route notes on page 1 and follow current road signs.')}
+            </strong>
+            <p data-print-map-context>
+              {tour.kind === 'basecamp'
+                ? 'OpenStreetMap roads and place names with the supplied event locations. Independent destinations — no connecting driving route is implied.'
+                : 'OpenStreetMap roads and place names with the saved KML routes. Use the map legend above to identify each line. Shared roads can overlap; all saved route lines are included in print.'}
+            </p>
+            {scenicMap && <a href={scenicMap}>{scenicMap}</a>}
+          </footer>
+        </section>
       </div>
-      <footer>
-        <strong data-print-map-note>
-          {tour.printNote ??
-            (tour.kind === 'basecamp'
-              ? 'Use the location notes on page 1 for addresses and arrival information.'
-              : 'Overview only — use the route notes on page 1 and follow current road signs.')}
-        </strong>
-        <p data-print-map-context>
-          {tour.kind === 'basecamp'
-            ? 'OpenStreetMap roads and place names with the supplied event locations. Independent destinations — no connecting driving route is implied.'
-            : 'OpenStreetMap roads and place names with the saved KML routes. Use the map legend above to identify each line. Shared roads can overlap; all saved route lines are included in print.'}
-        </p>
-        {scenicMap && <a href={scenicMap}>{scenicMap}</a>}
-      </footer>
-    </section>
+    </div>
   )}
   {tour.turnMapAppendix && (
     <TurnAppendix

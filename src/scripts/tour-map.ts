@@ -101,6 +101,61 @@ class TourMap extends HTMLElement {
     void this.initialize();
   }
 
+  private setMapSheetState(state: 'loading' | 'ready' | 'error', text: string) {
+    const preview = this.querySelector<HTMLElement>('[data-map-sheet-preview]');
+    if (!preview) return;
+    preview.dataset.state = state;
+    const status = preview.querySelector<HTMLElement>(
+      '[data-map-sheet-status]',
+    );
+    if (status) status.textContent = text;
+    preview
+      .querySelector('.map-sheet-viewport')
+      ?.setAttribute('aria-busy', String(state === 'loading'));
+    const retry = preview.querySelector<HTMLButtonElement>(
+      '[data-retry-map-sheet]',
+    );
+    if (retry) {
+      retry.hidden = state !== 'error' || !this.routeData;
+      retry.disabled = state === 'loading';
+    }
+  }
+
+  private observeMapSheet() {
+    const preview = this.querySelector<HTMLElement>('[data-map-sheet-preview]');
+    if (!preview) return;
+    const load = () => {
+      void this.preparePrintMap('overview').catch((error: unknown) => {
+        this.setMapSheetState(
+          'error',
+          error instanceof Error
+            ? error.message
+            : 'Locations map unavailable. Use Retry locations map.',
+        );
+      });
+    };
+    const retry = preview.querySelector<HTMLButtonElement>(
+      '[data-retry-map-sheet]',
+    );
+    retry?.addEventListener('click', load);
+    this.cleanup.push(() => retry?.removeEventListener('click', load));
+    if (!('IntersectionObserver' in window)) {
+      load();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (this.isConnected && entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(preview);
+    this.cleanup.push(() => observer.disconnect());
+  }
+
   private preparePrintMap(scope = 'overview'): Promise<void> {
     if (!this.querySelector('[data-print-map]')) return Promise.resolve();
     if (this.printReady && this.printReadyFor === scope)
@@ -112,9 +167,19 @@ class TourMap extends HTMLElement {
           'Wait for the tour route to finish loading, then try Print again.',
         ),
       );
-    this.printPromise = this.loadPrintMap(scope).finally(() => {
-      this.printPromise = undefined;
-    });
+    this.printPromise = this.loadPrintMap(scope)
+      .catch((error: unknown) => {
+        this.setMapSheetState(
+          'error',
+          error instanceof Error
+            ? error.message
+            : 'Locations map unavailable. Use Retry locations map.',
+        );
+        throw error;
+      })
+      .finally(() => {
+        this.printPromise = undefined;
+      });
     return this.printPromise;
   }
 
@@ -150,6 +215,10 @@ class TourMap extends HTMLElement {
     )!;
     sheet.dataset.ready = 'false';
     this.printReady = false;
+    this.setMapSheetState(
+      'loading',
+      'Loading the locations map and both enlarged detail maps…',
+    );
     message.textContent = 'Preparing printable OpenStreetMap…';
     this.insetViews.forEach((view) => view.map.remove());
     this.insetViews = [];
@@ -297,6 +366,10 @@ class TourMap extends HTMLElement {
       this.printReady = true;
       this.printReadyFor = scope;
       sheet.dataset.ready = 'true';
+      this.setMapSheetState(
+        'ready',
+        'Locations map ready. This same sheet is included in the PDF.',
+      );
     } catch (error) {
       message.textContent =
         error instanceof Error
@@ -310,6 +383,8 @@ class TourMap extends HTMLElement {
     this.observer?.disconnect();
     this.cleanup.forEach((fn) => fn());
     this.cleanup = [];
+    this.insetViews.forEach((view) => view.map.remove());
+    this.insetViews = [];
     this.map?.remove();
     this.printMap?.remove();
     this.printMap = undefined;
@@ -672,6 +747,7 @@ class TourMap extends HTMLElement {
         status.textContent = `${route.waypoints.length} locations loaded. ${route.lines.length ? `${route.lines.length} route line(s).` : 'Locations only — no driving route supplied.'}${unclassified ? ` ${unclassified} uncategorized location(s) shown as dark pins.` : ''}`;
       }
       this.dataset.loaded = 'true';
+      this.observeMapSheet();
       const refresh = () => map.invalidateSize();
       window.addEventListener('afterprint', refresh);
       this.cleanup.push(() =>
@@ -681,6 +757,10 @@ class TourMap extends HTMLElement {
       status.textContent = `Map data unavailable. ${error instanceof Error ? error.message : 'Please try again.'} You can still read the guide or download the KML.`;
       status.classList.add('map-error');
       this.dataset.loaded = 'error';
+      this.setMapSheetState(
+        'error',
+        'Locations map data could not load. Reload the page to retry; the addresses and annotated pictures remain available.',
+      );
     } finally {
       window.clearTimeout(timeout);
     }
