@@ -234,6 +234,14 @@ Keep each HTML list block unindented, with a blank line before and after it. HTM
 
 The guide remains readable and printable without JavaScript. KML downloads and external navigation links also work without JavaScript. Markdown is trusted repository content: do not accept unreviewed HTML from public submissions.
 
+### View turn-by-turn maps on the website
+
+The left pane of Potosi, Field of Dreams and Farewell Dinner includes **View turn-by-turn maps** below the interactive map. The panel is hidden and its street diagrams are not requested until opened. Potosi can show the complete tour or either direction; guides with alternatives show one selected route at a time. Opening follows the currently highlighted route when possible, and the selector lets you choose another set of cards.
+
+The viewer and PDF appendix share the same extracted instructions, map manifest and card renderer. Draft/approximate-location warnings and missing-location review cards are retained. Street diagrams can be opened at full size; Escape closes the panel and returns focus to its toggle. Failed image loads offer a retry, and old requests cannot reopen a closed panel or replace the state of a newly selected route.
+
+This screen viewer does not open the print dialog or change print-route selection. Its panel is hidden during printing so it cannot duplicate appendix pages. Print preparation remains separate and still waits for the PDF's own images. Welcome to Galena remains locations-only, with its on-screen composite locations sheet rather than invented driving turns.
+
 ### Printable step-by-step maps
 
 Potosi now has two print choices:

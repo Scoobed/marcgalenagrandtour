@@ -6,6 +6,8 @@ import type { Coordinate, LegendItem } from '../lib/tours';
 import { routeStyle } from '../lib/tours';
 import { projectToLine } from '../lib/route-geometry';
 import type { PrintCallout, PrintInset } from '../lib/map-details';
+import { prepareLocalTurnImages } from './turn-map-images';
+import { initializeTurnMapViewer } from './turn-map-viewer';
 import {
   addDetailExtents,
   createInsetViews,
@@ -67,33 +69,12 @@ class TourMap extends HTMLElement {
     ).filter(
       (image) => scope === 'overview' || image.dataset.turnMapRoute === scope,
     );
-    let timeout: number | undefined;
     try {
-      await Promise.race([
-        Promise.all(
-          images.map(async (image) => {
-            image.src = image.dataset.turnMapSrc!;
-            await image.decode();
-          }),
-        ),
-        new Promise<never>((_, reject) => {
-          timeout = window.setTimeout(
-            () =>
-              reject(
-                new Error(
-                  'Turn maps timed out. Check your connection and retry.',
-                ),
-              ),
-            20000,
-          );
-        }),
-      ]);
+      await prepareLocalTurnImages(images, 'turnMapSrc');
     } catch {
       throw new Error(
         'A local turn-map image could not load. Reload the page and try again; the print dialog was not opened.',
       );
-    } finally {
-      window.clearTimeout(timeout);
     }
   }
 
@@ -395,6 +376,7 @@ class TourMap extends HTMLElement {
 
   private async initialize() {
     if (this.map) return;
+    this.cleanup.push(initializeTurnMapViewer(this));
     const canvas = this.querySelector<HTMLElement>('[data-map]')!;
     const status = this.querySelector<HTMLElement>('[data-status]')!;
     this.querySelectorAll<HTMLElement>(

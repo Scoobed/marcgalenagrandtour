@@ -1,32 +1,22 @@
 ---
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { extractTurns, readTurnMapManifest } from '../lib/turns';
-import { withBase } from '../lib/tours';
+import type { TurnStep, TurnMapManifest } from '../lib/turns';
+import TurnMapCard from './TurnMapCard.astro';
 interface Props {
-  tourId: string;
   title: string;
-  markdown: string;
-  kmlFile: string;
+  steps: TurnStep[];
+  manifest: TurnMapManifest;
   groupByRoute?: boolean;
   draft?: boolean;
   approximateLocations?: boolean;
 }
 const {
-  tourId,
   title,
-  markdown,
-  kmlFile,
+  steps,
+  manifest,
   groupByRoute = false,
   draft = false,
   approximateLocations = false,
 } = Astro.props;
-const steps = extractTurns(markdown);
-const manifest = readTurnMapManifest(
-  tourId,
-  steps,
-  readFileSync(resolve(`public${kmlFile}`), 'utf8'),
-);
 const groups = groupByRoute
   ? [...new Set(steps.map((step) => step.category))].map((category) =>
       steps.filter((step) => step.category === category),
@@ -62,39 +52,7 @@ const pages = groups.flatMap((group) =>
       <div class="turn-card-grid">
         {page.steps.map((step) => {
           const image = manifest.steps[step.number - 1]?.image;
-          return (
-            <article class="turn-card" data-turn-card={step.id}>
-              <div class="turn-card-copy">
-                <p class="turn-card-leg">
-                  {step.leg} · Turn {step.legNumber}
-                </p>
-                <h3>{step.title}</h3>
-                {step.note && <p class="turn-card-note">{step.note}</p>}
-              </div>
-              {image ? (
-                <img
-                  data-turn-map-src={withBase(image)}
-                  data-turn-map-route={step.category}
-                  width="600"
-                  height="220"
-                  alt={`North-up street close-up for ${step.title}. The circle marks ${step.location === 'estimated' ? 'an approximate maneuver area requiring review, not a verified intersection' : draft ? 'a map-matched draft location requiring review' : 'the supplied turn location'}.`}
-                />
-              ) : (
-                <div class="turn-map-unavailable">
-                  <strong>
-                    {draft
-                      ? 'Manual route instruction required'
-                      : 'Turn location not supplied'}
-                  </strong>
-                  <p>
-                    {draft
-                      ? 'The matching result does not provide a reliable maneuver for this step. Obtain organizer-reviewed instructions; no turn or intersection has been guessed.'
-                      : 'No coordinate was provided for this step. Follow the written instruction and road signs; no intersection has been guessed.'}
-                  </p>
-                </div>
-              )}
-            </article>
-          );
+          return <TurnMapCard step={step} image={image} draft={draft} />;
         })}
       </div>
       <footer class="turn-appendix-footer">

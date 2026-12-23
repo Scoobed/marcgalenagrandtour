@@ -1,0 +1,75 @@
+---
+import type { TurnStep } from '../lib/turns';
+import { withBase } from '../lib/tours';
+interface Props {
+  step: TurnStep;
+  image: string | null | undefined;
+  draft?: boolean;
+  presentation?: 'print' | 'screen';
+}
+const { step, image, draft = false, presentation = 'print' } = Astro.props;
+const screen = presentation === 'screen';
+const imageURL = image ? withBase(image) : undefined;
+const alt = `North-up street close-up for ${step.title}. The circle marks ${step.location === 'estimated' ? 'an approximate maneuver area requiring review, not a verified intersection' : draft ? 'a map-matched draft location requiring review' : 'the supplied turn location'}.`;
+---
+
+<article
+  class={screen ? 'screen-turn-card' : 'turn-card'}
+  data-turn-card={screen ? undefined : step.id}
+  data-screen-turn-card={screen ? step.id : undefined}
+  data-screen-turn-route={screen ? step.category : undefined}
+>
+  <div class={screen ? 'screen-turn-card-copy' : 'turn-card-copy'}>
+    <p class={screen ? 'screen-turn-card-leg' : 'turn-card-leg'}>
+      {step.leg} · Turn {step.legNumber}
+    </p>
+    <h3>{step.title}</h3>
+    {step.note && (
+      <p class={screen ? 'screen-turn-card-note' : 'turn-card-note'}>
+        {step.note}
+      </p>
+    )}
+  </div>
+  {imageURL ? (
+    screen ? (
+      <a
+        class="screen-turn-map-link"
+        href={imageURL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open full-size street map for ${step.leg}, turn ${step.legNumber}`}
+      >
+        <img
+          data-screen-turn-src={imageURL}
+          width="600"
+          height="220"
+          alt={alt}
+        />
+        <span>Open full-size street map ↗</span>
+      </a>
+    ) : (
+      <img
+        data-turn-map-src={imageURL}
+        data-turn-map-route={step.category}
+        width="600"
+        height="220"
+        alt={alt}
+      />
+    )
+  ) : (
+    <div
+      class={screen ? 'screen-turn-map-unavailable' : 'turn-map-unavailable'}
+    >
+      <strong>
+        {draft
+          ? 'Manual route instruction required'
+          : 'Turn location not supplied'}
+      </strong>
+      <p>
+        {draft
+          ? 'The matching result does not provide a reliable maneuver for this step. Obtain organizer-reviewed instructions; no turn or intersection has been guessed.'
+          : 'No coordinate was provided for this step. Follow the written instruction and road signs; no intersection has been guessed.'}
+      </p>
+    </div>
+  )}
+</article>

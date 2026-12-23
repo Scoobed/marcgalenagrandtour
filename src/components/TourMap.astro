@@ -4,10 +4,12 @@ import { navigationLinks, withBase } from '../lib/tours';
 import { iconSVG, routeSVG } from '../lib/icons';
 import QRCode from 'qrcode';
 import TurnAppendix from './TurnAppendix.astro';
+import TurnMapViewer from './TurnMapViewer.astro';
 import TourReferenceImages from './TourReferenceImages.astro';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { directionsMarkup, readSavedDirections } from '../lib/directions';
+import { extractTurns, readTurnMapManifest } from '../lib/turns';
 interface Props {
   tour: CollectionEntry<'tours'>['data'];
   tourId: string;
@@ -31,6 +33,16 @@ const savedDirections = tour.generatedDirections
 const generatedMarkup = savedDirections
   ? directionsMarkup(savedDirections)
   : '';
+const turnSteps = tour.turnMapAppendix
+  ? extractTurns(markdown + generatedMarkup)
+  : [];
+const turnManifest = tour.turnMapAppendix
+  ? readTurnMapManifest(
+      tourId,
+      turnSteps,
+      readFileSync(resolve(`public${tour.kmlFile}`), 'utf8'),
+    )
+  : undefined;
 const qr = scenicMap
   ? await QRCode.toString(scenicMap, {
       type: 'svg',
@@ -99,11 +111,23 @@ const qr = scenicMap
       <p class="map-status" data-status role="status">
         Loading map and locations…
       </p>
+      {turnManifest && (
+        <TurnMapViewer
+          tourId={tourId}
+          steps={turnSteps}
+          manifest={turnManifest}
+          legend={tour.legendItems}
+          grouped={tour.generatedDirections || tour.providedDirections}
+          draft={tour.generatedDirections}
+          approximateLocations={tour.providedDirections}
+        />
+      )}
       <noscript>
         <style is:inline>
           .map-canvas,
           .map-tools,
           .map-status,
+          [data-turn-viewer],
           [data-print] {
             display: none !important;
           }
@@ -397,12 +421,11 @@ const qr = scenicMap
       </div>
     </div>
   )}
-  {tour.turnMapAppendix && (
+  {turnManifest && (
     <TurnAppendix
-      tourId={tourId}
       title={tour.title}
-      markdown={markdown + generatedMarkup}
-      kmlFile={tour.kmlFile}
+      steps={turnSteps}
+      manifest={turnManifest}
       groupByRoute={tour.generatedDirections || tour.providedDirections}
       draft={tour.generatedDirections}
       approximateLocations={tour.providedDirections}

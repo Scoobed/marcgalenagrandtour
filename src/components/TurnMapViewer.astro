@@ -1,0 +1,102 @@
+---
+import type { TurnStep, TurnMapManifest } from '../lib/turns';
+import type { LegendItem } from '../lib/tours';
+import TurnMapCard from './TurnMapCard.astro';
+interface Props {
+  tourId: string;
+  steps: TurnStep[];
+  manifest: TurnMapManifest;
+  legend: LegendItem[];
+  grouped?: boolean;
+  draft?: boolean;
+  approximateLocations?: boolean;
+}
+const {
+  tourId,
+  steps,
+  manifest,
+  legend,
+  grouped = false,
+  draft = false,
+  approximateLocations = false,
+} = Astro.props;
+const panelId = `${tourId}-turn-map-viewer`;
+const routes = legend.filter((item) =>
+  steps.some((step) => step.category === item.id),
+);
+const choices = [
+  ...(!grouped || !routes.length
+    ? [{ id: 'all', label: 'All tour steps' }]
+    : []),
+  ...routes.map(({ id, label }) => ({ id, label })),
+];
+---
+
+<div class="turn-map-viewer" data-turn-viewer>
+  <button
+    type="button"
+    class="button button-outline"
+    data-toggle-turn-viewer
+    aria-expanded="false"
+    aria-controls={panelId}
+    disabled
+  >
+    View turn-by-turn maps
+  </button>
+  <section
+    id={panelId}
+    class="turn-viewer-panel"
+    data-turn-viewer-panel
+    hidden
+    aria-label="Turn-by-turn maps"
+  >
+    <h2>Turn-by-turn maps</h2>
+    <label for={`${panelId}-route`}>Choose the turn-map route</label>
+    <select id={`${panelId}-route`} data-turn-viewer-route>
+      {choices.map((item) => (
+        <option value={item.id}>{item.label}</option>
+      ))}
+    </select>
+    <p class="turn-viewer-help">
+      These are the same turn cards used in the PDF. This viewer does not open
+      the print dialog or change your PDF selection. Select a street diagram to
+      open it at full size.
+    </p>
+    {(draft || approximateLocations) && (
+      <p class="turn-viewer-warning">
+        <strong>
+          {draft
+            ? 'DRAFT — organizer review required.'
+            : 'Approximate maneuver areas — verify locations.'}
+        </strong>{' '}
+        Map centers are not field-verified intersections. Follow the written
+        instructions, current signs, and organizer guidance.
+      </p>
+    )}
+    <p class="turn-viewer-status" data-turn-viewer-status role="status"></p>
+    <button
+      type="button"
+      class="button button-outline"
+      data-retry-turn-viewer
+      hidden
+    >
+      Retry turn maps
+    </button>
+    <div
+      class="screen-turn-list"
+      data-screen-turn-list
+      tabindex="0"
+      role="region"
+      aria-label="Scrollable turn-by-turn map cards"
+    >
+      {steps.map((step) => (
+        <TurnMapCard
+          step={step}
+          image={manifest.steps[step.number - 1]?.image}
+          draft={draft}
+          presentation="screen"
+        />
+      ))}
+    </div>
+  </section>
+</div>
